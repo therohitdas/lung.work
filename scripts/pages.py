@@ -125,9 +125,19 @@ for row in guides:
     page(path,title,desc,body,{'@type':'Article','headline':title,'description':desc,'author':publisher,
          'image':base+'/media/'+image,'datePublished':date,'mainEntityOfPage':base+path},image)
 
+previews = []
+for key, label, duration, rhythm in presets:
+    image = f'/images/preview-{key}.webp'
+    url = f'{base}/play/?preset={key}'
+    previews.append(f"""<div>
+      <a class="preview-shot" href="{image}"><img loading="lazy" width="1688" height="780" src="{image}" alt="View the {label} flight preview screenshot"></a>
+      <h3>{label} <small>{duration}</small></h3>
+      <a class="preset-url" href="{url}">{url}</a>
+    </div>""")
+
 page('/agents/', 'Install the lung.work breathing game skill',
      'Install the lung.work skill so your assistant can offer a fun breathing game when you feel nervous, need a break or want a quiet flight before bed.',
-     Path('site/agents.html').read_text(), {'@type':'WebPage','name':'lung.work agent skill','url':base+'/agents/'})
+     Path('site/agents.html').read_text().replace('<!-- preset previews -->', ''.join(previews)), {'@type':'WebPage','name':'lung.work agent skill','url':base+'/agents/'})
 
 for slug,note in notes.items():
     title,desc = note['title'],note['description']

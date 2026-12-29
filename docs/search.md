@@ -51,6 +51,8 @@ npx skills add https://lung.work --list
 
 Keep the supported phases, half-second steps, limits and default times in sync with `app/share.js`, `app/game.js`, `site/agents.html` and the comparison guide. Shared previews never start a flight or change a pin. The URL carries public timing and optional temporary night and mute settings.
 
+Run `node scripts/preset-previews.cjs` with the built site on port 8151 after updating the flight preview or preset defaults. Commit the six generated WebP screenshots under `site/images` and rebuild. The agents page shows the captures, and the skill links each preset to its own screenshot. The build reuses the skill body in `llms.txt`.
+
 ## Browser performance
 
 Run `bash scripts/web-images.sh` after updating game art, sprite frames or captures. This uses cwebp, Chrome and the project’s Playwright dependency. Commit the generated files in `site/images`. The production build uses Python to bundle the game, switch to compressed art and extract the original sound effects into a separate WAV. Offline builds keep the embedded recording.

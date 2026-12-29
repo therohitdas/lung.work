@@ -142,6 +142,37 @@ fs.mkdirSync(folder,{recursive:true})
   for(const url of ['/skills.md',index.skills[0].url,'/.well-known/skills/lung-work/SKILL.md']){
    assert.equal(await p.evaluate(link=>fetch(link).then(r=>r.text()),url),skill)
   }
+  // Every preset in the public skill must match the game, gallery and screenshot.
+  const entries=skill.split('\n').filter(row=>row.includes('| <https://lung.work/play/?preset='))
+  const gallery=await p.locator('.flight-links>div').evaluateAll(nodes=>nodes.map(n=>[
+   n.querySelector('.preset-url').getAttribute('href'),n.querySelector('small').textContent,
+   n.querySelector('.preview-shot').getAttribute('href')
+  ]))
+  assert.equal(entries.length,6)
+  assert.equal(gallery.length,6)
+  const catalog=await p.evaluate(()=>fetch('/llms.txt').then(r=>r.text()))
+  assert.ok(catalog.includes(skill.split('\n---\n')[1].trim()))
+  for(const match of skill.matchAll(/https:\/\/lung\.work\/(?:media|images|guides)\/[^)\s]+/g)){
+   const target=new URL(match[0]).pathname
+   assert.ok(target.endsWith('/')?routes.includes(target):fs.existsSync(path.join(dir,target)),target)
+  }
+  for(const [i,row] of entries.entries()){
+   const [,name,seconds,count,time,play,shot]=row.split('|').map(s=>s.trim())
+   const url=new URL(play.slice(1,-1))
+   const file='/images/preview-'+url.searchParams.get('preset')+'.webp'
+   assert.equal(shot,'[Screenshot](https://lung.work'+file+')')
+   assert.deepEqual(gallery[i],[url.href,time,file])
+   await open(url.pathname+url.search)
+   assert.deepEqual(await p.evaluate(()=>linkedRoutine.slice(1)),[...seconds.split('/').map(Number),Number(count)],name)
+   assert.ok((await p.locator('[data-action=fly]').innerText()).endsWith(time),name)
+  }
+  const variants=[...skill.matchAll(/\]\(https:\/\/lung\.work(\/play\/\?[^)]+)\)/g)]
+  const durations=['0:30','1:00','2:00','1:00','2:00','3:00']
+  assert.equal(variants.length,durations.length)
+  for(const [i,match] of variants.entries()){
+   await open(match[1])
+   assert.ok((await p.locator('[data-action=fly]').innerText()).endsWith(durations[i]),match[1])
+  }
   await open('/play/?preset=669&rounds=2')
   assert.match(await p.locator('[data-action=fly]').innerText(),/0:42/)
   await p.locator('[data-action=fly]').click()
@@ -150,6 +181,6 @@ fs.mkdirSync(folder,{recursive:true})
   await p.locator('[data-action=pause]').click()
   await p.locator('[data-action=end]').click()
   assert.deepEqual(errors,[])
-  console.log('13 pages, metadata, internal links, layout, prompt fallback, guide previews, skill discovery, audio and shared flight OK')
+  console.log('13 pages, metadata, internal links, layout, prompt fallback, guide previews, skill discovery, 12 flight links, audio and shared flight OK')
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})
