@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#042b41">
+  <meta name="description" content="A pixel art breathing game for Android and the web. Follow a flying fox through the clouds, build your own breathing routine and unlock new routes.">
+  <title>lung.work · A breathing game</title>
+  <link rel="icon" href="./play/assets/fox.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="./play/assets/sky.png">
+  <link rel="stylesheet" href="./site.css">
+  <script defer src="./play/links.js"></script>
+  <script defer src="./play/sprites.js"></script>
+  <script defer src="./site.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="download" viewBox="0 0 24 24"><path d="M10 2h4v9h4v2h-2v2h-2v2h-4v-2H8v-2H6v-2h4ZM3 16h3v3h12v-3h3v6H3Z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M5 2h3v2h4v2h3v2h3v2h3v4h-3v2h-3v2h-3v2H8v2H5Z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5Z"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 3h7v3H6v4H3zm11 0h7v7h-3V6h-4zM3 14h3v4h4v3H3zm15 0h3v7h-7v-3h4z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4" stroke="currentColor" stroke-width="3"/></symbol>
+</svg>
+<main>
+  <section class="sky" id="top" aria-labelledby="pitch">
+    <header class="container">
+      <a class="logo" href="#top" aria-label="lung.work home"><img src="./play/assets/fox.svg" alt="" width="42" height="42"><span>lung<i>.</i>work</span></a>
+      <nav aria-label="On this page">
+        <a href="#flights">Flights</a>
+        <a href="#screens">Screens</a>
+        <a href="#source">Code</a>
+      </nav>
+    </header>
+    <div class="container lead">
+      <div class="headline">
+        <h1 id="pitch">Take <span data-fox>Kito</span><br><em>for a flight.</em></h1>
+        <p>A breathing game with a flying fox. Breathe in as you climb, hold at the top and breathe out as you glide.</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="pilot">
+          <div class="trail"></div>
+          <img src="./play/assets/pip.svg" alt="">
+        </div>
+      </div>
+      <div class="actions">
+        <div class="buttons">
+          <a class="btn gold" download href="./lung-work.apk"><svg aria-hidden="true"><use href="#download"/></svg>Download APK</a>
+          <a class="btn" href="./play/"><svg aria-hidden="true"><use href="#play"/></svg>Play in browser</a>
+        </div>
+        <p>Android 12+ · Optional reminders · No login</p>
+      </div>
+    </div>
+    <button class="square" id="motion" aria-label="Pause animation" hidden><svg aria-hidden="true"><use href="#pause"/></svg></button>
+  </section>
+
+  <section id="flights" class="container" aria-labelledby="routes-title">
+    <div class="routes">
+      <h2 id="routes-title">Windmill Isle</h2>
+      <p>Start at Mill Run. Finish 3 flights to open Cherry Orchard and 7 to reach Lantern Lake.</p>
+      <div class="choose" role="group" aria-label="Choose a flight preview">
+        <button data-route="mill" aria-pressed="true"><img loading="lazy" src="./play/assets/mill.png" alt="">Mill Run</button>
+        <button data-route="cherry" aria-pressed="false"><img loading="lazy" src="./play/assets/cherry.png" alt="">Cherry Orchard</button>
+        <button data-route="lake" aria-pressed="false"><img loading="lazy" src="./play/assets/lake.png" alt="">Lantern Lake</button>
+      </div>
+    </div>
+    <div class="watch">
+      <figure class="frame">
+        <video id="clip" controls loop muted playsinline preload="none" poster="./media/mill.png" src="./media/mill.mp4" aria-label="Mill Run climb"></video>
+      </figure>
+      <a id="whole" href="./media/full-session.mp4"><svg aria-hidden="true"><use href="#play"/></svg>Watch a full round with sound</a>
+    </div>
+  </section>
+
+  <section id="screens" aria-labelledby="screens-title">
+    <div class="container">
+      <div class="intro">
+        <h2 id="screens-title">Inside the game</h2>
+        <p>Try box breathing or set your own timing in half-second steps. Each flight earns 8 coins. Your first pick in the hangar costs 7.</p>
+      </div>
+      <div class="album">
+        <a href="./media/routes.png"><img src="./media/routes.png" loading="lazy" alt="Three floating islands on the route map"><span>Route map</span></a>
+        <a href="./media/hangar.png"><img src="./media/hangar.png" loading="lazy" alt="The hangar with vehicles to fly"><span>Vehicles</span></a>
+        <a href="./media/collectibles.png"><img src="./media/collectibles.png" loading="lazy" alt="A trail preview in the hangar"><span>Collectibles</span></a>
+        <a href="./media/night.png"><img src="./media/night.png" loading="lazy" alt="Flight cues in low red light"><span>Night mode</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="get" aria-labelledby="invite" class="container">
+    <img src="./play/assets/ride1.svg" alt="">
+    <div>
+      <h2 id="invite">Time for a flight?</h2>
+      <p>Play the full game in your browser. For reminders from <span data-fox>Kito</span>, download the Android app. Choose up to four times a day or let your phone adjust them as it learns when you fly.</p>
+      <div class="buttons">
+        <a class="btn gold" href="./lung-work.apk" download><svg aria-hidden="true"><use href="#download"/></svg>Download APK</a>
+        <a class="btn" href="./play/"><svg aria-hidden="true"><use href="#play"/></svg>Play in browser</a>
+      </div>
+      <p class="local">Reminders stay quiet from 10 pm to 8 am. Learning happens on your phone. The app and browser each save progress and settings locally.</p>
+    </div>
+  </section>
+</main>
+<footer id="source">
+  <div class="container">
+    <div>
+      <a class="logo" href="#top">lung<i>.</i>work</a>
+      <p>Customize the game with your coding agent.</p>
+    </div>
+    <nav aria-label="Project links">
+      <a data-link="feedback" hidden>Send feedback</a>
+      <a data-link="x" hidden>Follow on X</a>
+      <a data-link="code" href="./lung-work-source.zip">Download source</a>
+    </nav>
+  </div>
+</footer>
+<dialog aria-labelledby="caption">
+  <div class="topline"><h3 id="caption"></h3><button class="square" aria-label="Close" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+  <div class="preview"></div>
+</dialog>
+</body>
+</html>

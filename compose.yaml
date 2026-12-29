@@ -1,0 +1,39 @@
+name: lung-work
+services:
+  game:
+    image: lung-work:${RELEASE:?Set RELEASE to the tested git commit}
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    networks: [proxy]
+    volumes:
+      - certificates:/etc/letsencrypt
+    mem_limit: 192m
+    cpus: 0.6
+    pids_limit: 96
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/revision.txt | grep -qx '${RELEASE}' && test -s /srv/play/game.js && test -s /srv/lung-work.apk"]
+      interval: 15s
+      timeout: 4s
+      retries: 4
+      start_period: 5s
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=proxy
+      - traefik.tcp.routers.lung-work.rule=HostSNI(`lung.work`) || HostSNI(`www.lung.work`)
+      - traefik.tcp.routers.lung-work.entrypoints=websecure
+      - traefik.tcp.routers.lung-work.tls.passthrough=true
+      - traefik.tcp.routers.lung-work.service=lung-work
+      - traefik.tcp.services.lung-work.loadbalancer.server.port=443
+networks:
+  proxy:
+    external: true
+volumes:
+  certificates:

@@ -1,0 +1,8 @@
+**
+!dist/
+!dist/site/
+!dist/site/**
+!deploy/
+!deploy/default.conf
+!deploy/start.sh
+!deploy/Dockerfile
