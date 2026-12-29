@@ -8,7 +8,7 @@ work=$(mktemp -d dist/build.XXXXXX)
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/public/play" "$work/public/media"
 cp -R site/images "$work/public/"
-cp site/{index.html,site.css,site.js,install.js} "$work/public/"
+cp site/{index.html,site.css,site.js,install.js,webmcp.js,guide-video.js} "$work/public/"
 cp app/*.js app/*.html app/*.css "$work/public/play/"
 cp -R app/assets "$work/public/play/assets"
 cp media/*.mp4 media/*.png "$work/public/media/"

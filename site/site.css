@@ -388,3 +388,53 @@ summary { cursor:pointer; color:var(--cream); padding:14px 0; font-weight:650 }
 .flight-links h3 { display:flex; align-items:center; justify-content:space-between; font:32px/1 Jersey,sans-serif; margin:14px 0 0 }
 .flight-links small { font:600 16px/1 system-ui,sans-serif; color:var(--body) }
 .flight-links .preset-url { display:flex; align-items:center; min-height:48px; font-size:16px }
+
+/* Guides open with the same playable timing on phones and desktops. */
+.page:has(.flight-guide) header { padding-bottom:14px }
+.page header nav a, .page footer nav a { color:var(--mint); text-decoration:underline; text-underline-offset:4px; min-height:48px }
+.page nav a:hover { color:var(--gold) }
+.guide-top { width:min(89%,1080px); margin:auto; padding-bottom:36px; border-bottom:1px solid #315668 }
+.guide-top .crumb { font-size:15px; margin:0 0 24px }
+.guide-top .crumb a { display:inline-flex; align-items:center; min-height:44px }
+.guide-hero { display:grid; grid-template-columns:1fr 1fr; gap:5%; align-items:center }
+.guide-hero h1 { font-size:clamp(44px,5.4vw,75px); line-height:.95; text-shadow:0 4px var(--ink); text-wrap:balance }
+.guide-hero p { margin:20px 0 24px; font-size:clamp(17px,1.5vw,19px); line-height:1.56; color:#d8edf6 }
+.guide-hero .gold { width:fit-content; max-width:100%; white-space:normal; text-align:center; font-size:clamp(24px,2.55vw,30px); padding-inline:24px }
+.guide-hero figure img { border-radius:12px; outline:2px solid #467183; box-shadow:0 7px var(--ink); height:auto; width:100% }
+.guide-hero figcaption { color:var(--body); margin-top:18px; text-align:center; font-size:15px; text-wrap:balance }
+.breath-steps { display:flex; padding:0; margin:44px 0 0; gap:4px; list-style:none; font-size:16px; color:var(--body) }
+.breath-steps li { flex:1; display:flex; align-items:center; justify-content:center; gap:12px; border-top:4px solid var(--mint); padding-top:10px }
+.breath-steps li:nth-child(even) { border-color:var(--gold) }
+.breath-steps strong { font:32px/1 Jersey,sans-serif; color:var(--cream) }
+.reading { padding-top:26px; font-size:clamp(17px,1.5vw,19px); line-height:1.7 }
+.reading h2 { text-wrap:balance }
+.reading h2:first-of-type { margin-top:.5em }
+.reading .byline { margin:0 0 24px }
+.reading :is(ol,ul) { padding-left:1.2em; color:#d2e8f2 }
+.reading aside a { min-height:48px }
+.library section { margin:42px 0 }
+.library section h2 { font-size:clamp(31px,4vw,43px); margin-bottom:22px }
+.library + footer { margin-top:16px }
+@media(max-width:800px) {
+  .page:has(.flight-guide) header { padding:14px 0 5px }
+  .guide-hero { grid-template-columns:minmax(0,1fr); gap:32px }
+  .guide-top { max-width:570px; padding-bottom:24px }
+  .guide-top .crumb { margin-bottom:12px }
+  .guide-hero .gold { width:100%; min-height:54px }
+  .guide-hero h1 { font-size:clamp(43px,11.5vw,56px) }
+  .guide-hero p { margin:16px 0 20px; font-size:17px }
+  .breath-steps { margin-top:24px }
+  .breath-steps li { flex-direction:column; gap:4px; font-size:14px }
+  .reading { max-width:570px; padding-top:18px }
+  .guide-hero figcaption { font-size:14px }
+  .timing-table th, .timing-table td { padding-inline:2px }
+  .reading .timing-table a { white-space:nowrap }
+  .library section { margin:30px 0 }
+}
+.flight-extras { display:flex; gap:24px; flex-wrap:wrap }
+.flight-extras a { display:inline-flex; min-height:48px; align-items:center }
+.round-preview { position:relative; border-radius:12px; outline:2px solid #467183; box-shadow:0 7px var(--ink) }
+.round-preview video { width:100%; height:auto; aspect-ratio:844/390; border-radius:inherit; background:var(--ink) }
+.round-preview button { position:absolute; inset:0; width:100%; border:0; background:transparent; border-radius:inherit; padding:0; cursor:pointer }
+.round-preview button span { position:absolute; right:12px; bottom:12px; padding:9px 13px; border-radius:8px; border:1px solid #ffffff80; background:#031928ef; color:white; font:600 15px/1.3 system-ui,sans-serif }
+.round-preview button:is(:hover,:focus-visible) span { background:var(--mint); color:var(--ink) }

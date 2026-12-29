@@ -239,7 +239,8 @@ async function capture(browser,tmp,name,run){
   console.log(name,'ready')
 }
 
-;(async()=>{
+module.exports={installClock,view,game,sampleSave,width,height,fps}
+if(require.main===module)(async()=>{
   fs.mkdirSync(out,{recursive:true})
   const browser=await chromium.launch({channel:'chrome',args:['--mute-audio']})
   const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'lung-capture-'))

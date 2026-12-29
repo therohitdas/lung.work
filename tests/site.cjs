@@ -17,7 +17,7 @@ fs.mkdirSync(folder,{recursive:true})
   await open('/')
   const sitemap=await p.evaluate(()=>fetch('/sitemap.xml').then(r=>r.text()))
   const routes=[...sitemap.matchAll(/<loc>https:\/\/lung\.work(.*?)<\/loc>/g)].map(m=>m[1])
-  assert.equal(routes.length,13)
+  assert.equal(routes.length,19)
   const titles=new Set(),links=new Set()
   const checkTargets=async width=>{
    const issues=await p.evaluate(()=>{
@@ -52,6 +52,9 @@ fs.mkdirSync(folder,{recursive:true})
      }
     }
    }
+   if(route.startsWith('/guides/')||['/','/agents/','/play/'].includes(route)){
+    assert.equal(await p.locator('script[src^="/webmcp.js?"]').count(),1)
+   }
    if(route==='/play/'){await p.setViewportSize({width:390,height:844});continue}
    // A generic prose hover rule once made the gold CTA text gold as well.
    for(const btn of await p.locator('.btn.gold').all()){
@@ -85,6 +88,10 @@ fs.mkdirSync(folder,{recursive:true})
     await p.evaluate(()=>document.fonts.ready)
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,route+' at '+width)
     if(route==='/')await checkTargets(width)
+    if(route.startsWith('/guides/') && route!=='/guides/'){
+     const cta=await p.locator('article .btn').boundingBox()
+     assert.ok(cta.height>=48&&cta.y+cta.height<=844,route+' play button at '+width)
+    }
     if(route==='/'&&(width===390||width===1440)){
      await p.locator('#source').scrollIntoViewIfNeeded()
      await p.screenshot({path:folder+'/footer-'+width+'.png'})
@@ -114,9 +121,32 @@ fs.mkdirSync(folder,{recursive:true})
   assert.ok(await p.locator('#prompt').isVisible())
   assert.ok(await p.evaluate(()=>window.getSelection().toString().includes('Customise this app for me.')))
   await p.setViewportSize({width:844,height:390})
-  for(const [slug,label] of [['one-minute-breathing','1:00'],['box-breathing-timer','1:04'],['custom-breathing-timer',null]]){
+  for(const [slug,label,preset] of [
+   ['one-minute-breathing','1:00','easy'],['box-breathing-timer','1:04','box'],
+   ['4-7-8-breathing-timer','1:16','478'],['6-6-9-breathing-timer','5:15','669'],
+   ['grc-breathing-timer','2:00','grc'],['equal-breathing-timer','5:00','even'],
+   ['breathing-for-stress','1:00','easy'],['breathing-before-sleep','1:00','easy'],
+   ['breathing-patterns','1:00','easy'],['custom-breathing-timer',null]
+  ]){
    await open('/guides/'+slug+'/')
-   await p.locator('article .btn').click()
+   const play=p.locator('article .btn')
+   if(preset){
+    assert.equal(new URL(await play.getAttribute('href'),base).searchParams.get('preset'),preset)
+    assert.ok(await p.locator('article .reading a[href^="https://"]').count(),slug+' includes sources')
+   }
+   if(preset){
+    const clip=p.locator('.round-preview video')
+    const key=slug==='breathing-before-sleep'?'night':preset
+    assert.equal(await clip.getAttribute('poster'),'/images/flight-'+key+'.webp')
+    assert.equal(await clip.getAttribute('src'),'/media/flight-'+key+'.mp4')
+    assert.ok(await clip.evaluate(v=>v.paused&&v.muted&&v.preload==='none'))
+    await p.locator('.round-preview button').click()
+    await p.waitForFunction(()=>document.querySelector('video').currentTime>0)
+    assert.equal(await clip.evaluate(v=>v.duration),{easy:10,box:16,even:10,grc:15,'478':19,'669':21}[preset])
+    await clip.evaluate(v=>v.playbackRate=12)
+    await p.locator('.round-preview button').waitFor({state:'visible'})
+   }
+   await play.click()
    await p.waitForSelector('dialog[open]')
    if(label)assert.ok((await p.locator('[data-action=fly]').innerText()).includes(label))
    else assert.ok(await p.locator('#num0').isVisible())
@@ -125,6 +155,7 @@ fs.mkdirSync(folder,{recursive:true})
   await p.evaluate(()=>{state.routines[1][1]=3.5;save()})
   await open('/guides/box-breathing-timer/')
   await p.locator('article .btn').click()
+  await p.locator('[data-action=duplicate]').click()
   assert.equal(await p.locator('#num0').inputValue(),'4')
   assert.equal(await p.evaluate(()=>state.routines[1][1]),3.5)
   await open('/agents/')
@@ -161,7 +192,7 @@ fs.mkdirSync(folder,{recursive:true})
   for(const [i,row] of entries.entries()){
    const [,name,seconds,count,time,play,shot]=row.split('|').map(s=>s.trim())
    const url=new URL(play.slice(1,-1))
-   const file='/images/preview-'+url.searchParams.get('preset')+'.webp'
+   const file='/images/flight-'+url.searchParams.get('preset')+'.webp'
    assert.equal(shot,'[Screenshot](https://lung.work'+file+')')
    assert.deepEqual(gallery[i],[url.href,time,file])
    await open(url.pathname+url.search)
@@ -183,6 +214,6 @@ fs.mkdirSync(folder,{recursive:true})
   await p.locator('[data-action=pause]').click()
   await p.locator('[data-action=end]').click()
   assert.deepEqual(errors,[])
-  console.log('13 pages, metadata, internal links, layout, prompt fallback, guide previews, skill discovery, 12 flight links, audio and shared flight OK')
+  console.log('19 pages, metadata, internal links, layout, prompt fallback, guide previews, skill discovery, 12 flight links, audio and shared flight OK')
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

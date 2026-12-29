@@ -9,6 +9,12 @@ The [audience notes](audience.md) explain the competitor sample, likely question
 | Play a breathing game without registering | [Home](https://lung.work/) | See a real route and play in the browser |
 | One-minute breathing exercise without holds | [Easy](https://lung.work/guides/one-minute-breathing/) | Preview six ten-second rounds |
 | 4–4–4–4 box breathing timer | [Box](https://lung.work/guides/box-breathing-timer/) | See both pauses and why four rounds last 64 seconds |
+| Wind down at bedtime | [Bedtime](https://lung.work/guides/breathing-before-sleep/) | Preview a muted one-minute flight in night mode |
+| Breathing during a stressful day | [Stress](https://lung.work/guides/breathing-for-stress/) | Try Easy or shorten the count |
+| Equal inhale and exhale | [Even](https://lung.work/guides/equal-breathing-timer/) | Compare two patterns without pauses |
+| 4–7–8 timer | [4–7–8](https://lung.work/guides/4-7-8-breathing-timer/) | Check the hold and try four rounds |
+| 6–6–9 timer | [6–6–9](https://lung.work/guides/6-6-9-breathing-timer/) | Verify the order and adjust rounds |
+| GRC breathing pacer | [GRC](https://lung.work/guides/grc-breathing-timer/) | Check the difference between hold and rest |
 | Custom inhale, hold and exhale times | [Editor](https://lung.work/guides/custom-breathing-timer/) | Build an exact minute in half-second steps |
 | Offline breathing app without login | [Android](https://lung.work/guides/android-breathing-game/) | Compare saves, permissions, package signing and update choices |
 | Compare six breathing patterns | [Flight times](https://lung.work/guides/breathing-patterns/) | Choose by length and holds, then preview a flight |
@@ -26,7 +32,7 @@ Avoid promising relief, sleep or medical outcomes. Describe what actually happen
 
 ## Editing and testing
 
-Use Python 3.9+ for the static build. Edit the landing page in site/, guide copy in scripts/guides.json, and shared offline policy text in app/notices.js. Keep the latter a single JSON object assigned to window.FlightNotes. Update effective dates, screenshots, links and LICENSE.md when the content changes. Rebuild the APK if the contents of app/ change. Run the following with the first command block in a separate terminal.
+Use Python 3.9+ for the static build. Edit the landing page in site/, the six preset guides in scripts/routines.json, the comparison in scripts/compare.json, stress and bedtime in scripts/breaks.json, support articles in scripts/guides.json, and shared offline policy text in app/notices.js. Keep the latter a single JSON object assigned to window.FlightNotes. Update effective dates, screenshots, links and LICENSE.md when the content changes. Rebuild the APK if the contents of app/ change. Run the following with the first command block in a separate terminal.
 
 ```sh
 npm run build
@@ -51,7 +57,7 @@ npx skills add https://lung.work --list
 
 Keep the supported phases, half-second steps, limits and default times in sync with `app/share.js`, `app/game.js`, `site/agents.html` and the comparison guide. Shared previews never start a flight or change a pin. The URL carries public timing and optional temporary night and mute settings.
 
-Run `node scripts/preset-previews.cjs` with the built site on port 8151 after updating the flight preview or preset defaults. Commit the six generated WebP screenshots under `site/images` and rebuild. The agents page shows the captures, and the skill links each preset to its own screenshot. The build reuses the skill body in `llms.txt`.
+Run `node scripts/preset-previews.cjs` with the built site on port 8151 after updating the flight preview or preset defaults. Commit the six generated WebP screenshots under `site/images` and rebuild. Run `node scripts/guide-clips.cjs` from the repo root to record the six first rounds and muted night mode using Chrome, cwebp and ffmpeg. Commit the generated media/flight-*.mp4 and site/images/flight-*.webp files. The skill links to in-game screenshots. The agents page also links to the setup images. The build reuses the skill body in `llms.txt`.
 
 ## Browser performance
 
@@ -63,3 +69,8 @@ Run the following against the staged or live host. Check the homepage, /play/ an
 npx lighthouse@13.9.1 https://lung.work/ --chrome-flags="--headless=new --mute-audio" --output=html --output-path=/tmp/lung-mobile.html
 npx lighthouse@13.9.1 https://lung.work/ --preset=desktop --chrome-flags="--headless=new --mute-audio" --output=html --output-path=/tmp/lung-desktop.html
 ```
+
+
+## Assistant links
+
+Keep the guide URLs in skills/breathing-exercises/SKILL.md current. The build publishes the same source in the installation package, agent discovery index and llms.txt. The browser tool in site/webmcp.js is optional. It returns a preview link and exact duration without reading a save or starting playback. Run node tests/webmcp.cjs after changing timings and verify plain links in a browser without WebMCP. Do not treat browser tool registration as evidence of search indexing.

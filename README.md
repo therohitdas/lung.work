@@ -19,7 +19,7 @@ Open [one minute of Easy](https://lung.work/play/?preset=easy), [three rounds of
 - The moon switches to low red light. Sound & play has music, volume, effects, breathing cues, reduced motion and feedback. Picking local music stores a copy on this device. Selecting a built-in track or Off removes that copy.
 - Optional Android [flight invitations](docs/reminders.md) support Fly now and Later. Quiet hours run from 10 pm to 8 am. If enabled, learning uses only local completion times. The browser game links to the APK for notifications.
 
-There is no login or account sync. The APK and each browser profile have separate saves. Routines, flight totals, wallet and settings use local storage. Imported music uses IndexedDB. Android reminder settings and history use private app preferences. Clearing storage or uninstalling loses that copy. No microphone, background usage tracking or third-party analytics. Feedback opens a public post draft on X for you to review.
+There is no login or account sync. The APK and each browser profile have separate saves. Routines, flight totals, wallet and settings use local storage. Imported music uses IndexedDB. Android reminder settings and history use private app preferences. Clearing storage or uninstalling loses that copy. The browser site uses Cloudflare Web Analytics for aggregate traffic and page performance. The offline Android game has no analytics script. Neither version uses a microphone. Feedback opens a public post draft on X for you to review.
 
 ## Develop
 

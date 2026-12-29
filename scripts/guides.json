@@ -1,25 +1,5 @@
 [
   {
-    "slug": "one-minute-breathing",
-    "title": "A one-minute breathing exercise with Kito",
-    "description": "Try six rounds of breathing in for 4 seconds and out for 6. Follow the fox, skip the holds and see exactly when the minute starts.",
-    "image": "guide-easy.png",
-    "body": "<p>For a one-minute breathing exercise, choose <strong>Easy</strong> in lung.work. Each round gives you 4 seconds to breathe in and 6 to breathe out. Six rounds take exactly 60 seconds, with no holds.</p>\n<h2>Start your first flight</h2>\n<ol>\n<li><a href=\"/play/\">Open the game</a> and turn your phone sideways. On a fresh install, look for <strong>Easy</strong>, <strong>6 rounds</strong> and <strong>Start 1:00</strong>.</li>\n<li>If your home screen shows a different flight, tap <strong>Routines</strong>, choose <strong>Easy</strong> and use the round buttons to set 6. Check that the preview shows <strong>In 4s</strong> and <strong>Out 6s</strong>.</li>\n<li>Tap <strong>Start 1:00</strong>. The three-second countdown gives you a moment to settle in. Your minute begins at the first <strong>Breathe in</strong> cue.</li>\n</ol>\n<h2>Follow one climb and glide</h2>\n<p>Watch Kito climb as you breathe in. At the crest, the words change to <strong>Breathe out</strong> and Kito glides down. The next climb starts straight away. Kito collects the pickups automatically, so you can leave your hands still.</p>\n<h2>What if six seconds feels long?</h2>\n<p>Keep the breath gentle, as the <a href=\"https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/\">NHS breathing guide</a> suggests. If you feel uncomfortable or dizzy, <a href=\"https://asph.nhs.uk/relaxation-breathing-and-mindful-movement\">stop and breathe normally</a>. You can leave the flight through <strong>Pause</strong> and <strong>End session</strong>. For a different pace that still lasts a minute, try the <a href=\"/guides/custom-breathing-timer/\">half-second timer example</a>.</p>",
-    "action": "/play/#easy",
-    "cta": "Preview Easy · 1:00",
-    "caption": "Kito climbs during the first four-second inhale on Mill Run."
-  },
-  {
-    "slug": "box-breathing-timer",
-    "title": "Box breathing timer for 4–4–4–4",
-    "description": "Follow the two pauses in a box breathing cycle, check the length of each round and set a shorter timer with equal sides.",
-    "image": "guide-box.png",
-    "body": "<p>A 4–4–4–4 box breathing timer has four equal phases. Breathe in, pause, breathe out, then pause again. In lung.work each phase lasts 4 seconds, so one box takes 16 seconds. The <a href=\"https://www.veteranshealthlibrary.va.gov/RelatedItems/3,84803\">Veterans Health Library guide to box breathing</a> describes this four-count pattern.</p>\n<h2>Find the two pauses</h2>\n<p><a href=\"/play/\">Open lung.work</a>, tap <strong>Routines</strong> and choose <strong>Box</strong>. Follow the sloped and flat sections of the flight path.</p>\n<ol>\n<li><strong>Breathe in</strong> as Kito climbs for 4 seconds.</li>\n<li><strong>Hold</strong> marks the 4 seconds after inhaling. Kito flies level at the top.</li>\n<li><strong>Breathe out</strong> during the 4-second descent.</li>\n<li><strong>Rest</strong> marks the 4-second pause after exhaling. Kito flies level at the bottom before climbing again.</li>\n</ol>\n<h2>Why does the timer say 1:04?</h2>\n<p>The preset runs for four boxes. Four rounds × 16 seconds gives 64 seconds. The three-second countdown comes before that. To preview one box, reduce the rounds to 1 and tap <strong>Start 0:16</strong>.</p>\n<p>For exactly a minute with equal sides, use a <a href=\"/guides/custom-breathing-timer/\">custom routine</a> with 3 seconds in each field and 5 rounds. That gives five 12-second boxes.</p>\n<h2>If a hold feels uncomfortable</h2>\n<p>Let the hold go. <a href=\"https://asph.nhs.uk/relaxation-breathing-and-mindful-movement\">Stop the exercise and return to normal breathing</a> if you feel dizzy or uncomfortable. For a timer without either pause, choose <a href=\"/guides/one-minute-breathing/\">Easy</a>.</p>",
-    "action": "/play/#box",
-    "cta": "Preview Box · 1:04",
-    "caption": "Box uses four equal phases. The preview shows four rounds in 1:04."
-  },
-  {
     "slug": "custom-breathing-timer",
     "title": "Build a custom breathing timer",
     "description": "Set a breathing pattern in half-second steps, skip pauses, check the total time and pin a routine to your lung.work home screen.",
@@ -35,28 +15,18 @@
     "description": "Compare the web game with the Android APK. Check permissions, update without losing your flights and understand what stays on your phone.",
     "image": "reminders.png",
     "caption": "Android lets you schedule up to four reminders. The browser game has the same flights without the alerts.",
-    "action": "/play/",
-    "cta": "Try the browser game",
+    "action": "/play/?preset=easy",
+    "cta": "Play Easy · 1:00",
     "body": "<p>Yes. The lung.work APK runs offline on Android 12 or newer, with no account. If you want to try a flight before installing anything, <a href=\"/play/\">open the browser game</a>. Both versions include the same maps, hangar and custom timers.</p>\n<h2>What changes when I install the APK?</h2>\n<p>The app includes the game artwork, music and timer. You can turn on flight reminders and they work without a connection. Feedback on X opens outside the game and needs internet access. The browser needs a connection to load the game reliably.</p>\n<p>The <a href=\"https://github.com/therohitdas/lung.work/blob/main/android/AndroidManifest.xml\">Android permission list</a> includes notifications and a way to reschedule them after a restart. The APK requests neither microphone nor internet access. Kito follows the clock even if you sit still.</p>\n<h2>Will my coins carry over?</h2>\n<p>No. If you earn eight coins in Chrome and then install the APK, your first app flight starts with an empty wallet. The browser still has its eight coins. Uninstalling or clearing storage can erase the corresponding save. <a href=\"/privacy/\">See what gets saved locally</a>.</p>\n<h2>Where do I get updates?</h2>\n<p>This beta is outside Google Play. Check the <a href=\"/#get\">official download</a> for updates or <a href=\"https://github.com/therohitdas/lung.work#android\">build your own copy</a>. Keep Play Protect enabled. If Android flags a file, stop and use the web game while you check the warning. <a href=\"https://support.google.com/android/answer/9457058?hl=en\">Read Google’s download guidance</a>.</p>\n<p>For an update, install over your existing copy using the same signing key. A self-built APK usually has a different key. If the update fails, avoid uninstalling just to get past the error. <a href=\"https://developer.android.com/studio/publish/app-signing\">How Android signing works</a>.</p>"
   },
   {
     "slug": "quiet-breathing-reminders",
     "title": "Set up a quiet evening breathing reminder",
     "description": "Use red night mode, mute game audio and schedule one Android reminder before quiet hours. Learn what happens if you choose Later.",
-    "image": "night.png",
+    "image": "flight-night.webp",
     "caption": "Red night mode changes the colours of the flight. The speaker button controls game audio separately.",
-    "action": "/play/",
-    "cta": "Try night mode",
+    "action": "/play/?preset=easy&night=1&mute=1",
+    "cta": "Play quiet Easy · 1:00",
     "body": "<p>For one evening reminder, open the Android app, tap the gear and choose <strong>Reminders</strong>. Leave just the 9 pm slot on. Tap <strong>Turn on</strong> and allow notifications if Android asks. The game stays quiet from 10 pm to 8 am in your phone’s time zone.</p>\n<h2>Make your evening flight quiet</h2>\n<ol><li>Tap the moon on the home screen for red night mode. Adjust screen brightness separately on your device.</li>\n<li>Tap the speaker to mute music and game effects. For fewer distractions, open <strong>Sound &amp; play</strong>, enable <strong>Reduce motion</strong> and switch off <strong>Show pickups</strong>.</li>\n<li>To silence the notification itself, go to <strong>Reminders</strong>, then <strong>Android settings</strong>. Choose a silent alert if your phone offers it. Muting the game leaves the notification sound unchanged.</li></ol>\n<h2>What will the reminder start?</h2>\n<p><strong>Fly now</strong> opens your pinned routine with a three-second countdown. To change it, go to <strong>Routines</strong>, set the round count and choose <strong>Pin to home</strong>. Try <a href=\"/guides/one-minute-breathing/\">Easy</a> for a flight without holds.</p>\n<h2>What if I’m busy?</h2>\n<p><strong>Later</strong> can schedule one follow-up a day, about 20 minutes later. A reminder at 9:50 pm won’t offer a follow-up past quiet hours. You can also dismiss it. Android can delay delivery, and a recent flight may suppress the next alert.</p>\n<p>Leave <strong>Learn my flight times</strong> off for a fixed schedule. With it on, recent completions can move a reminder up to 30 minutes either way. <a href=\"/privacy/\">How timing stays on your phone</a>.</p>"
-  },
-  {
-    "slug": "breathing-patterns",
-    "title": "Which breathing pattern fits my break?",
-    "description": "Compare Easy, Box, Even, GRC, 4–7–8 and 6–6–9 by time and holds. Open any pattern directly in the game.",
-    "image": "routines.png",
-    "caption": "Open Routines to switch patterns or change the number of rounds.",
-    "action": "/play/?preset=easy",
-    "cta": "Try a one-minute flight",
-    "body": "<p>Choose <strong>Easy</strong> for one minute without holds, <strong>Box</strong> for four equal phases or <strong>Even</strong> for five minutes of steady climbs and glides. All six lung.work routines use the same game. Only the shape of Kito’s path and the time you spend on it change.</p>\n<h2>How long does each breathing exercise take?</h2>\n<table class=\"timing-table\"><caption>Default flight times exclude the three-second countdown. Phase lengths are in seconds, in the order inhale, hold, exhale, rest. Zero skips that pause.</caption>\n<thead><tr><th scope=\"col\">Play</th><th scope=\"col\">Phases</th><th scope=\"col\">Rounds</th><th scope=\"col\">Time</th></tr></thead><tbody>\n<tr><th scope=\"row\"><a href=\"/play/?preset=easy\">Easy</a></th><td>4 / 0 / 6 / 0</td><td>6</td><td>1:00</td></tr>\n<tr><th scope=\"row\"><a href=\"/play/?preset=box\">Box</a></th><td>4 / 4 / 4 / 4</td><td>4</td><td>1:04</td></tr>\n<tr><th scope=\"row\"><a href=\"/play/?preset=478\">4–7–8</a></th><td>4 / 7 / 8 / 0</td><td>4</td><td>1:16</td></tr>\n<tr><th scope=\"row\"><a href=\"/play/?preset=grc\">GRC</a></th><td>5 / 3 / 5 / 2</td><td>8</td><td>2:00</td></tr>\n<tr><th scope=\"row\"><a href=\"/play/?preset=even\">Even</a></th><td>5 / 0 / 5 / 0</td><td>30</td><td>5:00</td></tr>\n<tr><th scope=\"row\"><a href=\"/play/?preset=669\">6–6–9</a></th><td>6 / 6 / 9 / 0</td><td>15</td><td>5:15</td></tr>\n</tbody></table>\n<h2>What if I have exactly two minutes?</h2>\n<p>For a continuous flight, choose <a href=\"/play/?preset=easy&amp;rounds=12\">12 rounds of Easy</a>. Each round takes ten seconds. For a flight with two level stretches, try <a href=\"/play/?preset=grc\">eight rounds of GRC</a>. Each is 15 seconds. Both finish in 2:00 and earn eight coins.</p>\n<h2>Can I repeat the same game every day?</h2>\n<p>Yes. In Routines, choose a rhythm you like, adjust the rounds and tap <strong>Pin to home</strong>. The game remembers it on that device. The first time you finish, you can spend seven coins on something from the hangar. After three finished flights, try the same rhythm over Cherry Orchard.</p>\n<p>You can <a href=\"/guides/custom-breathing-timer/\">change every phase</a>. Skip any hold that feels uncomfortable and stop if you feel dizzy. <a href=\"/safety/\">Breathing safety</a>.</p>"
   }
 ]

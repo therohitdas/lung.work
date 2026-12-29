@@ -17,14 +17,14 @@ Breathe in as Kito climbs, pause on flat stretches and breathe out as he glides.
 
 Seconds are in the order inhale / hold / exhale / rest. Zero skips a pause. Times exclude the three-second countdown.
 
-| Preset | Seconds | Rounds | Time | Play | Preview |
+| Preset | Seconds | Rounds | Time | Play | In flight |
 | --- | --- | --- | --- | --- | --- |
-| Easy | 4 / 0 / 6 / 0 | 6 | 1:00 | <https://lung.work/play/?preset=easy> | [Screenshot](https://lung.work/images/preview-easy.webp) |
-| Box | 4 / 4 / 4 / 4 | 4 | 1:04 | <https://lung.work/play/?preset=box> | [Screenshot](https://lung.work/images/preview-box.webp) |
-| 4–7–8 | 4 / 7 / 8 / 0 | 4 | 1:16 | <https://lung.work/play/?preset=478> | [Screenshot](https://lung.work/images/preview-478.webp) |
-| GRC | 5 / 3 / 5 / 2 | 8 | 2:00 | <https://lung.work/play/?preset=grc> | [Screenshot](https://lung.work/images/preview-grc.webp) |
-| Even | 5 / 0 / 5 / 0 | 30 | 5:00 | <https://lung.work/play/?preset=even> | [Screenshot](https://lung.work/images/preview-even.webp) |
-| 6–6–9 | 6 / 6 / 9 / 0 | 15 | 5:15 | <https://lung.work/play/?preset=669> | [Screenshot](https://lung.work/images/preview-669.webp) |
+| Easy | 4 / 0 / 6 / 0 | 6 | 1:00 | <https://lung.work/play/?preset=easy> | [Screenshot](https://lung.work/images/flight-easy.webp) |
+| Box | 4 / 4 / 4 / 4 | 4 | 1:04 | <https://lung.work/play/?preset=box> | [Screenshot](https://lung.work/images/flight-box.webp) |
+| 4–7–8 | 4 / 7 / 8 / 0 | 4 | 1:16 | <https://lung.work/play/?preset=478> | [Screenshot](https://lung.work/images/flight-478.webp) |
+| GRC | 5 / 3 / 5 / 2 | 8 | 2:00 | <https://lung.work/play/?preset=grc> | [Screenshot](https://lung.work/images/flight-grc.webp) |
+| Even | 5 / 0 / 5 / 0 | 30 | 5:00 | <https://lung.work/play/?preset=even> | [Screenshot](https://lung.work/images/flight-even.webp) |
+| 6–6–9 | 6 / 6 / 9 / 0 | 15 | 5:15 | <https://lung.work/play/?preset=669> | [Screenshot](https://lung.work/images/flight-669.webp) |
 
 ## Common variations
 
@@ -51,4 +51,8 @@ Use a preset URL or build a custom one from `https://lung.work/play/?inhale={i}&
 
 ## Guides
 
-[Compare all six patterns](https://lung.work/guides/breathing-patterns/) · [One-minute breathing](https://lung.work/guides/one-minute-breathing/) · [Box breathing](https://lung.work/guides/box-breathing-timer/) · [Custom timers](https://lung.work/guides/custom-breathing-timer/) · [Quiet evening reminders](https://lung.work/guides/quiet-breathing-reminders/) · [Offline play](https://lung.work/guides/android-breathing-game/) · [Safety](https://lung.work/safety/)
+[Compare all six patterns](https://lung.work/guides/breathing-patterns/) · [Stress](https://lung.work/guides/breathing-for-stress/) · [Before sleep](https://lung.work/guides/breathing-before-sleep/)
+
+[One-minute breathing](https://lung.work/guides/one-minute-breathing/) · [Box breathing](https://lung.work/guides/box-breathing-timer/) · [4–7–8](https://lung.work/guides/4-7-8-breathing-timer/) · [GRC](https://lung.work/guides/grc-breathing-timer/) · [Even](https://lung.work/guides/equal-breathing-timer/) · [6–6–9](https://lung.work/guides/6-6-9-breathing-timer/)
+
+[Custom timers](https://lung.work/guides/custom-breathing-timer/) · [Quiet evening reminders](https://lung.work/guides/quiet-breathing-reminders/) · [Offline play](https://lung.work/guides/android-breathing-game/) · [Safety](https://lung.work/safety/)
