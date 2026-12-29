@@ -43,7 +43,7 @@ button, a, video, summary { touch-action: manipulation }
 }
 .landing header nav a { text-shadow: 0 1px 3px var(--ink), 0 0 8px var(--ink) }
 .landing :is(a:hover,a:focus-visible):not(.btn,.logo),
-.landing :is(a:hover,a:focus-visible) :is(strong,span) { color: var(--gold); text-decoration-thickness: .11em }
+.landing :is(a:hover,a:focus-visible):not(.btn) :is(strong,span) { color: var(--gold); text-decoration-thickness: .11em }
 .landing summary:focus-visible { color: var(--gold) }
 .landing :is(a,button,summary):focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; box-shadow: 0 0 0 4px var(--ink) }
 .landing #pitch, #source { scroll-margin-top: 16px }
@@ -232,7 +232,7 @@ p a, .guide-intro a, .prose a:not(.btn), .crumb a {
 .guide-intro a { white-space:nowrap }
 .guide-list { border-top:1px solid #305064 }
 .guide-list a { padding:18px 0; border-bottom:1px solid #305064 }
-.guide-list a:hover strong, summary:hover, .prose a:hover, footer a:hover { color:var(--gold) }
+.guide-list a:hover strong, summary:hover, .prose a:not(.btn):hover, footer a:not(.btn):hover { color:var(--gold) }
 .guide-list img { height:auto; width:clamp(90px,13vw,174px); aspect-ratio:844/390; border-radius:6px; object-fit:cover }
 .guide-list a::after { content:'→'; color:var(--gold); margin-left:auto; font-size:1.5rem }
 .guide-list strong { font:clamp(26px,2.7vw,40px)/1.16 Jersey,sans-serif }

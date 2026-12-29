@@ -53,6 +53,27 @@ fs.mkdirSync(folder,{recursive:true})
     }
    }
    if(route==='/play/'){await p.setViewportSize({width:390,height:844});continue}
+   // A generic prose hover rule once made the gold CTA text gold as well.
+   for(const btn of await p.locator('.btn.gold').all()){
+    if(!await btn.isVisible())continue
+    const checkContrast=async interaction=>{
+     const contrast=await btn.evaluate(el=>{
+      const luminance=rgb=>{
+       const [r,g,b]=rgb.match(/\d+/g).map(n=>n/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+       return .2126*r+.7152*g+.0722*b
+      }
+      const style=getComputedStyle(el)
+      const fg=luminance(style.color),bg=luminance(style.backgroundColor)
+      return (Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05)
+     })
+     assert.ok(contrast>=4.5,route+' '+await btn.innerText()+' '+interaction+' contrast '+contrast)
+    }
+    await btn.hover()
+    await checkContrast('hover')
+    await p.mouse.move(0,0)
+    await btn.focus()
+    await checkContrast('focus')
+   }
    if(route==='/'){
     await p.evaluate(()=>document.querySelectorAll('details').forEach(el=>el.open=true))
     assert.equal(await p.locator('#prompt').isVisible(),true)
@@ -114,6 +135,10 @@ fs.mkdirSync(folder,{recursive:true})
   const digest=require('node:crypto').createHash('sha256').update(skill).digest('hex')
   const index=await p.evaluate(()=>fetch('/.well-known/agent-skills/index.json').then(r=>r.json()))
   assert.equal(index.skills[0].digest,'sha256:'+digest)
+  const description=skill.match(/^description: (.+)$/m)[1]
+  assert.equal(index.skills[0].description,description)
+  const legacy=await p.evaluate(()=>fetch('/.well-known/skills/index.json').then(r=>r.json()))
+  assert.equal(legacy.skills[0].description,description)
   for(const url of ['/skills.md',index.skills[0].url,'/.well-known/skills/lung-work/SKILL.md']){
    assert.equal(await p.evaluate(link=>fetch(link).then(r=>r.text()),url),skill)
   }

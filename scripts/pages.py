@@ -126,7 +126,7 @@ for row in guides:
          'image':base+'/media/'+image,'datePublished':date,'mainEntityOfPage':base+path},image)
 
 page('/agents/', 'Install the lung.work breathing game skill',
-     'Give your AI assistant a skill to share playable box breathing, custom timers and one-minute flights. Includes installation instructions and URL parameters.',
+     'Install the lung.work skill so your assistant can offer a fun breathing game when you feel nervous, need a break or want a quiet flight before bed.',
      Path('site/agents.html').read_text(), {'@type':'WebPage','name':'lung.work agent skill','url':base+'/agents/'})
 
 for slug,note in notes.items():

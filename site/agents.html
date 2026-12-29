@@ -1,7 +1,7 @@
 <article class="prose agent-doc">
   <p class="crumb"><a href="/">Home</a> / Agents</p>
   <h1>Send a breathing game in one link</h1>
-  <p>The lung.work skill gives your AI assistant a way to turn “I have two minutes and want no breath holds” into a playable flight with Kito. Open the link, check your rhythm and press Start. No account or API key needed.</p>
+  <p>Nervous before a big call? Can’t switch off at bedtime? When a breathing break makes sense, your assistant can offer a short game with Kito. Breathe in as he climbs and out as he glides. He’ll catch the berries.</p>
   <a class="btn gold" href="/play/?preset=easy&amp;rounds=12">Try the two-minute flight</a>
   <h2>How do I install the skill?</h2>
   <p>For agents that support the <a href="https://github.com/vercel-labs/skills">Skills CLI</a>, run this command in your project and choose your agent.</p>
@@ -9,10 +9,12 @@
   <div role="status" id="install-status"></div>
   <p>For a manual install, <a href="/lung-work-skill.zip" download>download the skill ZIP</a> and unpack the <code>lung-work</code> folder into your agent’s skills directory. For a project that uses <code>.agents/skills/</code>, the resulting path is <code>.agents/skills/lung-work/SKILL.md</code>. Start a new session and ask for a breathing game.</p>
   <p>You can also give an assistant the <a href="/skills.md">plain Markdown instructions</a> for one chat. The skill contains text only.</p>
-  <h2>What should I ask?</h2>
+  <h2>When might my assistant suggest a flight?</h2>
+  <p>You don’t need to know a breathing pattern or ask for a timer. Tell your assistant how you feel, or ask for a specific rhythm. You’ll see the timing before you press Start.</p>
   <ul>
+    <li>“I’m anxious about my interview. I have <a href="/play/?preset=easy">a minute before it starts</a>.”</li>
+    <li>“I can’t sleep. Can we try <a href="/play/?preset=easy&amp;night=1&amp;mute=1">something quiet with no breath holds</a>?”</li>
     <li>“Give me <a href="/play/?preset=box&amp;rounds=3">three rounds of box breathing</a>.”</li>
-    <li>“Make a <a href="/play/?preset=even&amp;rounds=6&amp;night=1&amp;mute=1">quiet one-minute flight in red night mode</a>.”</li>
     <li>“Set up <a href="/play/?inhale=3.5&amp;exhale=4&amp;rounds=8">eight rounds of 3.5 seconds in and 4 out</a>.”</li>
   </ul>
   <h2>How do I build a link myself?</h2>
