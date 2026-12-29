@@ -11,6 +11,7 @@ cp site/{index.html,site.css,site.js} "$work/public/"
 cp app/*.js app/*.html app/*.css "$work/public/play/"
 cp -R app/assets "$work/public/play/assets"
 cp media/*.mp4 media/*.png "$work/public/media/"
+python3 scripts/pages.py "$work/public"
 cp "$apk" "$work/public/lung-work.apk"
 git archive --format=zip --prefix=lung-work/ -o "$work/public/lung-work-source.zip" HEAD
 echo "$(git rev-parse HEAD)" > "$work/public/revision.txt"

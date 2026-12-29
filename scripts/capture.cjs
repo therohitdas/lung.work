@@ -67,6 +67,28 @@ async function menus(browser){
   console.log('Menu captures ready')
 }
 
+async function guides(browser){
+  const p=await view(browser)
+  const tap=action=>p.locator('[data-action="'+action+'"]:visible').last().click()
+  const snap=async name=>{
+    await p.waitForTimeout(440)
+    await p.screenshot({path:shot('guide-'+name)})
+  }
+  await p.goto(game)
+  await p.evaluate(()=>Promise.all([soundsReady,document.fonts.ready]))
+  await tap('routines');await tap('choose:1');await snap('box')
+  await tap('new');await p.locator('#title').fill('Quick glide')
+  for(const [i,val] of [3.5,0,4,0,8].entries())await p.locator('#num'+i).fill(String(val))
+  await p.locator('#title').blur()
+  await p.locator('#num4').blur()
+  assert.match(await p.locator('#length').innerText(),/1:00/)
+  await snap('editor')
+  await p.reload();await tap('start')
+  await p.waitForFunction(()=>playing&&elapsed>=1.7)
+  await snap('easy')
+  await p.close()
+}
+
 async function receipt(p){
   // Continue from the real victory screen in the same disposable profile.
   assert.deepEqual(await p.evaluate(()=>[state.sessions,state.coins]),[1,8])
@@ -222,6 +244,7 @@ async function capture(browser,tmp,name,run){
   const browser=await chromium.launch({channel:'chrome',args:['--mute-audio']})
   const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'lung-capture-'))
   try{
+    if(want('guides'))await guides(browser)
     if(want('menus'))await menus(browser)
     for(const [name,run] of Object.entries(runs))if(want(name))await capture(browser,tmp,name,run)
   }finally{

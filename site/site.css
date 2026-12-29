@@ -197,3 +197,70 @@ dialog::backdrop { background: #010e19f2 }
   .choose button { font-size: 15px }
 }
 @media(prefers-reduced-motion:reduce) { * { transition: none !important } }
+
+/* Guides and project links */
+p a, .customise a, .guide-intro a, .prose a:not(.btn), .crumb a {
+  color: var(--mint); text-decoration: underline; text-underline-offset: .18em
+}
+.actions a:not(.btn) { color: white }
+.guides { padding-block: clamp(46px,6vw,90px) }
+.guide-intro, .guide-list a { display:flex; align-items:center; gap:18px }
+.guide-intro { justify-content:space-between; margin-bottom:30px }
+.guide-intro a { white-space:nowrap }
+.guide-list { border-top:1px solid #305064 }
+.guide-list a { padding:18px 0; border-bottom:1px solid #305064 }
+.guide-list a:hover strong, summary:hover, .prose a:hover, footer a:hover { color:var(--gold) }
+.guide-list img { width:clamp(90px,13vw,174px); aspect-ratio:844/390; border-radius:6px; object-fit:cover }
+.guide-list a::after { content:'→'; color:var(--gold); margin-left:auto; font-size:1.5rem }
+.guide-list strong { font:clamp(26px,2.7vw,40px)/1 Jersey,sans-serif }
+.guide-list small { display:block; font-size:16px; color:var(--body); margin-top:6px; max-width:65ch }
+.answers { display:grid; grid-template-columns: 35% 1fr; gap:5% }
+.answers details { border-bottom:1px solid #305064 }
+summary { cursor:pointer; color:var(--cream); padding:14px 0; font-weight:650 }
+.answers summary { display:flex; justify-content:space-between; align-items:center; gap:18px; font-size:clamp(17px,1.5vw,21px) }
+.answers summary::-webkit-details-marker { display:none }
+.answers summary::after { content:'+'; color:var(--mint); font:32px/1 Jersey,sans-serif }
+.answers details[open] summary::after { content:'−' }
+.answers p { margin:0 32px 22px 0 }
+.customise { border-bottom:1px solid #305064; align-items:flex-start }
+.customise h2 { font-size:clamp(32px,3vw,48px); margin-bottom:16px }
+.customise a { display:inline-block; padding-block:6px; margin-right:18px }
+.copy-wrap { min-width:210px; text-align:center; max-width:340px }
+#copy { min-width:200px; margin:auto }
+#prompt { white-space:pre-line; overflow-wrap:anywhere; user-select:all; text-align:left; font:15px/1.6 ui-monospace,monospace; margin:0 }
+#prompt-preview summary { font-size:15px; color:var(--body) }
+.base>div:first-child { max-width:630px }
+.base nav { font-size:15px }
+.page { background:linear-gradient(#073650, var(--navy) 440px) }
+.page header { padding-bottom:36px }
+.prose { width:min(89%,740px); margin:auto; padding:26px 0 64px; font-size:clamp(17px,1.45vw,19px); line-height:1.67; overflow-wrap:anywhere }
+.prose h1, .guides h1 { font:clamp(48px,6vw,80px)/.98 Jersey,sans-serif; text-wrap:balance; -webkit-text-stroke:0; text-shadow:0 4px var(--ink); margin-bottom:18px }
+.prose h2 { font:clamp(32px,3.2vw,43px)/1.05 Jersey,sans-serif; margin:1.1em 0 .38em }
+.prose p, .prose ol { margin-bottom:1em; color:#d2e8f2 }
+.prose li { padding-left:.4em; margin-block:.7em }
+.prose li::marker { color:var(--gold); font-weight:bold }
+.prose strong { color:var(--cream) }
+.prose .crumb, .prose .byline { font-size:15px; color:var(--body) }
+.prose .btn { width:fit-content; margin:1.2em 0 }
+.prose figure { margin:32px auto }
+.prose figure img { border-radius:8px; width:100%; outline:1px solid #416474 }
+.prose figcaption { color:var(--body); font-size:15px; margin-top:10px }
+.prose aside { margin-top:2.4em; border-top:1px solid #305064 }
+.prose aside a { display:block; padding:8px 0 }
+.page footer nav { justify-content:center }
+.page .guides { max-width:1000px }
+.page .guides p { margin-bottom:32px; max-width:58ch }
+@media(max-width:740px) {
+  .answers { display:block }
+  .answers h2 { margin-bottom:15px }
+  .guide-list a { gap:12px }
+  .guide-list small { display:none }
+  .guide-list strong { font-size:clamp(22px,5vw,28px) }
+  .guide-intro { gap:8px; margin-bottom:22px }
+  .guide-intro h2 { font-size:clamp(32px,8vw,44px) }
+  .guide-intro a { font-size:15px }
+  .customise a { margin-inline:8px }
+  .prose { padding-top:10px }
+  .copy-wrap { width:100% }
+  .page header { padding-bottom:22px }
+}

@@ -123,3 +123,25 @@ dialog.addEventListener('close', () => {
   preview.querySelector('video')?.pause()
   preview.replaceChildren()
 })
+
+const copyButton = byId('copy')
+const copyStatus = copyButton.querySelector('[role=status]')
+const promptText = byId('prompt')
+let copyTimer
+copyButton.hidden = false
+copyButton.addEventListener('click', async () => {
+  clearTimeout(copyTimer)
+  try {
+    await navigator.clipboard.writeText(promptText.textContent)
+    copyStatus.textContent = 'Copied!'
+  } catch {
+    byId('prompt-preview').open = true
+    const range = document.createRange()
+    range.selectNodeContents(promptText)
+    const selection = window.getSelection()
+    selection.removeAllRanges()
+    selection.addRange(range)
+    copyStatus.textContent = 'Copy manually'
+  }
+  copyTimer = setTimeout(() => { copyStatus.textContent = 'Copy prompt' }, 3000)
+})

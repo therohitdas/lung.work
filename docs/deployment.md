@@ -2,7 +2,7 @@
 
 1. Run `npm ci`, `npm test`, the [reminder JVM tests](reminders.md), and `bash android/build.sh` with the update signing key. Check the Android version code increases for each distributed build. Run `npm run build` and serve dist/site over HTTP to test the site, full game and download.
 2. Commit only the game, media, docs and build sources. Push the tested main branch to GitHub. Keep keys, SDKs, personal settings, old design studies and dist out of Git. The source download comes from `git archive HEAD`.
-3. The operator runs `bash scripts/deploy.sh` from a clean release checkout. LAB_HOST is the SSH alias of a Docker host with Git, Bash, Compose, an existing Traefik websecure entrypoint and external proxy network. The script checks the public repository and exact revision, fast-forwards a clean checkout, transfers only the signed APK, verifies its digest, builds the site, validates Compose and starts the versioned image. No signing key is transferred.
+3. The host needs Python 3.9+ for static pages. The operator runs `bash scripts/deploy.sh` from a clean release checkout. LAB_HOST is the SSH alias of a Docker host with Git, Bash, Compose, an existing Traefik websecure entrypoint and external proxy network. The script checks the public repository and exact revision, fast-forwards a clean checkout, transfers only the signed APK, verifies its digest, builds the site, validates Compose and starts the versioned image. No signing key is transferred.
 4. Verify the deployed revision at /revision.txt and check the public game, media and APK. Compare the downloaded APK byte for byte with the local build. The container health check covers the local release only. It does not validate DNS, edge caching or certificate issuance.
 
 ## Routing

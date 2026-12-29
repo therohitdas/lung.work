@@ -104,7 +104,7 @@ function back(){
   const a=dialog.animate([{opacity:1},{opacity:0,transform:'translateY(14px)'}],{duration:155})
   a.onfinish=()=>{if(page===target)home()}
  }else if(page==='editor')routines()
- else if(page==='music'||page==='alerts')settings()
+ else if(page==='music'||page==='alerts'||page==='notes')settings()
  else if(main.classList.contains('result')){if(study)return window.audition.reset();stopHits();home()}
  else native?.exit()
 }
@@ -148,8 +148,8 @@ function routines(){
  const tiles=state.routines.map(([nm,...times],i)=>button(emblem(i)+'<span>'+esc(nm)+'<br><span class="mini">'+(i===state.index?'Pinned':times.slice(0,4).filter(Boolean).join(' · '))+'</span></span>','choose:'+i,i===selected?'chosen':'')).join('')
  panel('routines','My routines','<div class="routes scroll">'+tiles+'</div><div class="plate routine"><div class="spread"><span class="big">'+esc(name)+'</span>'+button('Edit','edit')+'</div><svg class="trace" viewBox="0 0 340 74"><polyline fill="none" stroke="#80ffdd" stroke-linejoin="round" stroke-width="4" points="'+pts.join(' ')+'"/>'+pts.map(([x,y])=>'<circle r="4" fill="#ffcd67" cx="'+x+'" cy="'+y+'"/>').join('')+'</svg><div class="mini">'+['In '+a+'s',h?'Hold '+h+'s':'','Out '+e+'s',r?'Rest '+r+'s':''].filter(Boolean).join(' &nbsp; / &nbsp; ')+'</div><div class="spread"><div class="steppers">'+button('−','minus')+roundLabel(rounds)+button('+','plus')+'</div><span class="big">'+duration(s*rounds)+'</span></div><div class="spread">'+button(selected===state.index&&rounds===routine()[5]?'Pinned':'Pin to home','pin')+button('▶ Start '+duration(s*rounds),'fly','gold')+'</div></div>',button('+ New routine','new'))
 }
-function editor(isNew){
- const r=isNew?['',4,0,6,0,6]:state.routines[selected].slice()
+function editor(isNew,initial=['',4,0,6,0,6]){
+ const r=isNew?initial:state.routines[selected].slice()
  if(!isNew)r[5]=rounds
  const stepper=(k,i)=>{
   const adjust=(name,sign)=>'<button type="button" data-action="'+name+':'+i+'" aria-label="'+(name==='inc'?'Increase ':'Decrease ')+k+'">'+sign+'</button>'
@@ -173,13 +173,22 @@ function editor(isNew){
  form.oninput()
  form.onsubmit=e=>{e.preventDefault();uiSfx('save');if(isNew)selected=state.routines.length;state.routines[selected]=values();rounds=values()[5];save();routines();$('.chosen').scrollIntoView({block:'nearest'})}
 }
+function notes(key='safety'){
+ const entry=window.FlightNotes[key]
+ const tabs=Object.keys(window.FlightNotes).map((slug,i)=>
+  button(['Safety','Privacy','EULA'][i],'notes:'+slug,key===slug?'chosen':'')).join('')
+ const copy=entry.sections.map(([title,text])=>'<h3>'+esc(title)+'</h3><p>'+esc(text)+'</p>').join('')
+ panel('notes','About lung.work','<div class="scroll reading" tabindex="0"><h2>'+esc(entry.title)+'</h2>'+copy+'</div>',
+  '<div class="row">'+tabs+'</div>','settings')
+ $('.reading').scrollTop=0
+}
 function settings(){
  const alert=native?JSON.parse(native.reminders()):null
  const label=alert?'Reminders · '+(alert.enabled&&alert.allowed?'On':'Off')+' ›':'Reminders on Android ›'
  panel('settings','Sound & play','<div class="settingsGrid scroll"><div>'+
   button('Music & volume &nbsp; ›','music','gold')+check('Breathing cues','cues')+check('Sound effects','effects')+check('Show pickups','items')+
   '</div><div>'+button(label,'alerts')+check('Red night mode','night')+check('Reduce motion','reduced')+
-  '<div class="row social">'+button('Feedback on X','feedback')+button('@therohitdas','profile')+'</div></div></div>',button(state.muted?'Unmute':'Mute all','sound'))
+  '<div class="row social">'+button('Feedback on X','feedback')+button('@therohitdas','profile')+'</div></div></div>','<div class="row">'+button('Safety & terms','notes')+button(state.muted?'Unmute':'Mute all','sound')+'</div>')
 }
 const timeValue=m=>pad(Math.floor(m/60))+':'+pad(m%60)
 const clockTime=m=>((Math.floor(m/60)+11)%12+1)+':'+pad(m%60)+(m<720?' am':' pm')
@@ -290,6 +299,7 @@ document.addEventListener('click',e=>{
   case 'close':if(study)return window.audition.reset();stopHits();home();break
   case 'back':back();break
   case 'settings':settings();break
+  case 'notes':notes(arg);break
   case 'music':musicMenu();break
   case 'track':useBuiltIn(arg);musicMenu();break
   case 'file':$('#track').click();break
@@ -327,7 +337,20 @@ document.addEventListener('click',e=>{
  }
  uiSfx(sound[k])
 })
-if(!study){home();restoreTrack();native?.ready?.()}
+// Guide links open a preview. Never start a timer or overwrite a pin on navigation.
+function guidePreview(){
+ if(native || !['#easy','#box','#custom'].includes(location.hash))return
+ selected=state.index;rounds=routine()[5]
+ if(location.hash==='#custom'){editor(true);return}
+ const preset=defaults[location.hash==='#easy'?easyIndex:1]
+ const found=state.routines.findIndex(r=>preset.slice(0,5).every((v,i)=>v===r[i]))
+ // A player may have edited the original preset. Offer a new copy without destroying their edit.
+ if(found===-1){editor(true,[preset[0]+' (guide)',...preset.slice(1)]);return}
+ selected=found;rounds=preset[5]
+ routines()
+ $('.chosen').scrollIntoView({block:'nearest'})
+}
+if(!study){home();restoreTrack();guidePreview();native?.ready?.()}
 // Decode the large transparent route illustrations after the home screen paints.
 if(!study)window.addEventListener('load',()=>{
  const warm=async()=>{

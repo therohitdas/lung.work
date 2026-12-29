@@ -224,3 +224,7 @@ dialog .onPhone{display:flex;align-items:center;gap:3cqw;line-height:1.05}
 .onPhone p{margin-top:1cqw}
 .onPhone a{display:inline-block;text-decoration:none;margin-top:1.5cqw;padding:1.2cqw 2cqw;border-radius:.8cqw}
 #musicInfo{overflow-wrap:anywhere;max-width:49cqw;font-size:2.2cqw}
+dialog .reading{font:400 clamp(16px,2.1cqw,24px)/1.5 system-ui,sans-serif;user-select:text}
+.reading h2{color:var(--gold);font-size:4cqw}
+.reading h3{font-size:max(22px,3.4cqw);margin-top:1em;color:var(--mint)}
+.reading p{max-width:70ch}

@@ -45,3 +45,9 @@ Install JDK 17 and Android SDK platform 35 with Build Tools 35.0.0. Set JAVA_HOM
 - [Audio](app/audio.js) mixes the included tracks and effects. [Capture instructions](docs/media.md) cover screenshots, the sample saves and the timed video capture.
 - [Public links](app/links.js) feed the game and landing page. Keep the external link allowlist in MainActivity.java in sync.
 - [Release notes](docs/deployment.md) cover the static site, HTTPS and serving the APK. The Jersey typeface includes its [font license](app/assets/Jersey-LICENSE.txt).
+
+## Terms and website
+
+The beta is available for [personal use and private customisation](LICENSE.md). Commercial use and redistribution are reserved. See the [EULA](https://lung.work/eula/), [privacy notice](https://lung.work/privacy/) and [breathing safety guidance](https://lung.work/safety/). These are also in **Sound & play → Safety & terms** offline.
+
+The [guides](https://lung.work/guides/) and policies are generated at build time using Python 3.9+. See [search, content and page tests](docs/search.md) and [audience research](docs/audience.md). Run `node scripts/capture.cjs guides` for the Easy, Box and editor screenshots.
