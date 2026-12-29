@@ -6,7 +6,7 @@ Android reminders are optional. They work offline. The browser game saves its ow
 | --- | --- | --- |
 | 09:00 | Kito’s at the window | Morning flight? The windmills are turning. |
 | 13:00 | Kito packed a snack | A quick lap before you get back to it? |
-| 17:00 | Kito’s doing loops | Stretch your wings together after work. |
+| 17:00 | Take Kito out for a flight? | A few minutes in the clouds before dinner. |
 | 21:00 | One last flight with Kito? | A quiet lap before bed. |
 
 These times are editable suggestions. Each invitation uses the actual time of delivery to choose its greeting. The app never reads Instagram, the device’s usage history, contacts or location.

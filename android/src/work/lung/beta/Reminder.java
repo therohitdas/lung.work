@@ -168,9 +168,9 @@ public final class Reminder extends BroadcastReceiver {
   return post(c,p,q);
  }
  private static boolean post(Context c,SharedPreferences p,ReminderPlan q){
-  String[] titles={"Kito’s at the window","Kito packed a snack","Kito’s doing loops","One last flight with Kito?"};
+  String[] titles={"Kito’s at the window","Kito packed a snack","Take Kito out for a flight?","One last flight with Kito?"};
   String[] messages={"Morning flight? The windmills are turning.","A quick lap before you get back to it?",
-    "Stretch your wings together after work.","A quiet lap before bed."};
+    "A few minutes in the clouds before dinner.","A quiet lap before bed."};
   int period=q.minute<11*60?0:q.minute<15*60?1:q.minute<19*60?2:3;
   String token=UUID.randomUUID().toString();
   Intent fly=new Intent(c,MainActivity.class).setAction(FLY).putExtra("token",token)

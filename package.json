@@ -1,6 +1,6 @@
 {
   "name": "lung-work",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "scripts": {
     "test": "node tests/routes.cjs && node tests/screens.cjs && node tests/music.cjs && node tests/sprites.cjs && node tests/local.cjs",
