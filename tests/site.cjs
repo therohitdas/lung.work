@@ -44,7 +44,13 @@ fs.mkdirSync(folder,{recursive:true})
    titles.add(await p.title())
    for(const href of await p.evaluate(()=>[...document.querySelectorAll('a[href],img[src],link[href],script[src],video[src]')].map(n=>n.href||n.src))){
     const url=new URL(href)
-    if(url.origin===base)links.add(url.pathname)
+    if(url.origin===base){
+     links.add(url.pathname)
+     if(/\.(js|css)$/.test(url.pathname)){
+      const bytes=fs.readFileSync(path.join(dir,url.pathname))
+      assert.equal(url.searchParams.get('v'),require('node:crypto').createHash('sha256').update(bytes).digest('hex').slice(0,12),href)
+     }
+    }
    }
    if(route==='/play/'){await p.setViewportSize({width:390,height:844});continue}
    if(route==='/'){

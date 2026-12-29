@@ -1,4 +1,5 @@
 """Generate crawlable guide and policy pages in the staged release, without a CMS."""
+import hashlib
 import json
 import re
 import sys
@@ -143,3 +144,16 @@ assert len(paths)==len(set(paths))
 urls = ''.join(f'  <url><loc>{base}{path}</loc></url>\n' for path in paths)
 (root/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls+'</urlset>\n')
 (root/'robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: '+base+'/sitemap.xml\n')
+
+# A browser may still have the previous release's scripts and styles in its
+# cache. Keep the cache useful, but bind each HTML page to its own asset bytes.
+def version_asset(match):
+    url = match['url']
+    target = root/url[1:] if url.startswith('/') else html.parent/url
+    version = hashlib.sha256(target.read_bytes()).hexdigest()[:12]
+    return f'{match["attr"]}="{url}?v={version}"'
+
+
+for html in root.rglob('index.html'):
+    html.write_text(re.sub(r'(?P<attr>href|src)="(?P<url>[./\w-]+\.(?:js|css))"',
+                           version_asset, html.read_text()))
