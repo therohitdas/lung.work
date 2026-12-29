@@ -4,6 +4,7 @@
   font-display: swap;
 }
 :root {
+  --section-gap: clamp(64px, 7.5vw, 104px);
   --navy: #031729;
   --ink: #02121f;
   --cream: #fff6dc;
@@ -29,7 +30,23 @@ p { color: var(--body); text-wrap: pretty }
 em, i { color: var(--gold); font-style: normal }
 a { text-decoration: none; color: inherit }
 button { border: 0; color: inherit; padding: 0; background: none; cursor: pointer }
-button, a, video { touch-action: manipulation }
+button, a, video, summary { touch-action: manipulation }
+.skip { position: absolute; top: 10px; left: 10px; transform: translateY(-150%); padding: 12px 16px; background: var(--ink); z-index: 3 }
+.skip:focus { transform: none }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.landing :is(a,button,summary) { min-inline-size: 48px; min-block-size: 48px }
+.links, .app-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 0 24px }
+.links { font-size: 16px; font-weight: 600; margin-top: 6px }
+.links a, .app-meta a, .guide-intro a, nav a { display: inline-flex; align-items: center; justify-content: center }
+.landing :is(nav a,.links a,.app-meta a,#whole,.album span,.guide-list strong,.guide-intro a,.skip) {
+  color: var(--mint); text-decoration: underline; text-decoration-thickness: .065em; text-underline-offset: .2em;
+}
+.landing header nav a { text-shadow: 0 1px 3px var(--ink), 0 0 8px var(--ink) }
+.landing :is(a:hover,a:focus-visible):not(.btn,.logo),
+.landing :is(a:hover,a:focus-visible) :is(strong,span) { color: var(--gold); text-decoration-thickness: .11em }
+.landing summary:focus-visible { color: var(--gold) }
+.landing :is(a,button,summary):focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; box-shadow: 0 0 0 4px var(--ink) }
+.landing #pitch, #source { scroll-margin-top: 16px }
 :focus-visible { outline: 3px solid var(--mint); outline-offset: 5px }
 .container { width: min(87%, 1190px); margin-inline: auto }
 header, nav, .logo, .buttons, .btn, #whole, .square, .topline, footer .container { display: flex; align-items: center }
@@ -70,8 +87,8 @@ h1 {
 }
 .headline p { max-width: min(40vw,435px); color: white; margin-top: 23px; font-size: clamp(18px, 1.42vw, 22px); font-weight: 500; text-shadow: 0 2px 5px #002641 }
 .actions { margin-top: 34px }
-.actions p, .local { font-size: 14px; margin-top: 17px }
-.actions p { text-shadow: 0 1px 4px #032437; color: #f3ffff }
+.local, .app-meta { font-size: 15px; margin-top: 20px }
+.app-meta { gap: 0 16px; margin-top: 12px; color: #f3ffff; text-shadow: 0 1px 4px #032437 }
 .buttons { gap: 14px }
 .btn, .square {
   background: #06273d;
@@ -86,7 +103,7 @@ h1 {
 .btn:hover, .square:hover { transform: translateY(-2px); filter: brightness(1.13) }
 .btn:active, .square:active { transform: translateY(3px) }
 .btn svg { width: .86em; height: .86em }
-.square { width: 44px; height: 44px; padding-bottom: 3px }
+.square { width: 48px; height: 48px; padding-bottom: 3px }
 #motion { position: absolute; bottom: 7%; right: 5% }
 .art { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1 }
 .pilot {
@@ -111,27 +128,27 @@ h1 {
   35%,65% { opacity: 1 }
   99% { opacity: 0; transform: translateX(-24px) }
 }
-#flights, #get { padding-block: clamp(58px, 7vw, 105px); display: grid; gap: 6%; align-items: center }
+#flights, #get { padding-block: var(--section-gap); display: grid; gap: 6%; align-items: center }
 #flights { grid-template-columns: 34% 60% }
 .routes > p, #get h2+p { margin: 12px 0 24px }
-.choose { display: grid; gap: 8px }
-.choose button { display: flex; align-items: center; gap: 17px; font-size: clamp(24px, 2.3vw, 34px); padding: 0 12px; height: clamp(68px, 6vw, 88px); text-align: left; border-radius: 7px; color: #c7e2e5; border: 2px solid transparent }
+.choose { display: grid; gap: 12px }
+.choose button { display: flex; align-items: center; gap: 17px; font-size: clamp(24px, 2.3vw, 34px); padding: 0 12px; min-height: clamp(68px, 6vw, 88px); text-align: left; border-radius: 7px; color: #c7e2e5; border: 2px solid transparent }
 .choose button:hover { background: #12334a }
 .choose button[aria-pressed=true] { color: var(--gold); border-color: var(--gold); background: #113047; box-shadow: 0 4px var(--ink) }
 .choose button[aria-pressed=true]::after { content: ''; margin-left: auto; width: .41em; height: .6em; clip-path: polygon(0 0,100% 50%,0 100%); background: currentColor }
-.choose img { height: 99%; aspect-ratio: 1; object-fit: contain }
+.choose img { height: clamp(64px, 6vw, 84px); aspect-ratio: 1; object-fit: contain }
 .frame, .album img { overflow: hidden; border-radius: 8px; outline: 2px solid #3a6277; box-shadow: 0 6px 0 2px var(--ink); background: #052a40 }
 .frame video, .album img { width: 100%; aspect-ratio: 844/390; object-fit: contain }
-#whole { width: fit-content; margin: 22px auto 0; color: var(--mint); font-size: 24px; gap: 8px; padding-block: 8px }
+#whole { width: fit-content; margin: 18px auto 0; color: var(--mint); font-size: 24px; gap: 8px; padding-block: 8px }
 #whole svg { width: 18px }
-#screens { background: linear-gradient(180deg,#082a40,#061f32); padding-block: clamp(48px, 6vw, 90px) }
+#screens { background: linear-gradient(180deg,#082a40,#061f32); padding-block: var(--section-gap) }
 .intro { text-align: center; max-width: 620px; margin: 0 auto 40px }
 .intro p { margin-top: 14px }
-.album { display: grid; grid-template-columns: 1fr 1fr; gap: 30px clamp(20px,3.2vw,46px) }
+.album { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(24px,3.2vw,46px) }
 .album a { min-width: 0 }
 .album img { transition: outline-color .2s }
 .album a:hover img { outline-color: var(--gold) }
-.album span { display: flex; align-items: center; justify-content: space-between; font-size: clamp(25px,2.3vw,34px); margin-top: 16px }
+.album span { display: flex; align-items: center; justify-content: space-between; font-size: clamp(25px,2.3vw,34px); margin-top: 18px }
 .album svg { width: 22px; color: var(--mint) }
 footer { background: var(--ink) }
 #get { grid-template-columns: 32% 56%; justify-content: center }
@@ -159,7 +176,7 @@ dialog::backdrop { background: #010e19f2 }
   .logo { font-size: 32px }
   .logo:has(img) { gap: 7px }
   .logo img { width: 32px; height: 32px }
-  nav { font-size: 14px; gap: 19px }
+  nav { font-size: 14px; gap: 12px }
   .sky { background: #003d50 }
   .sky::before { background: linear-gradient(180deg, #002b44, #045b6e 57%, #084b63) }
   .sky::after { background: linear-gradient(transparent calc(100% - 215px),#03172999 calc(100% - 142px),var(--navy) calc(100% - 76px)) }
@@ -169,19 +186,20 @@ dialog::backdrop { background: #010e19f2 }
   .art { position: relative; width: 100vw; height: clamp(243px,70vw,350px); margin-top: 8px; z-index: 0; background: url(./play/assets/sky.png) 94% center / cover no-repeat; margin-inline: -5vw; mask-image: linear-gradient(transparent, #000 24%, #000 70%, transparent 100%) }
   .pilot { width: 35%; max-width: 180px; top: 50%; left: 28% }
   .trail { width: 65% }
-  .actions { margin-top: -21px; z-index: 1; width: 100% }
-  .actions p { font-size: 13px; margin-top: 17px }
-  .buttons { justify-content: center; gap: 10px; width: 100% }
+  .actions { position: relative; margin-top: -21px; z-index: 1; width: 100% }
+  .app-meta { font-size: 14px; gap: 0 12px }
+  .app-meta, #get .links, footer .links { justify-content: center }
+  .buttons { justify-content: center; gap: 12px; width: 100% }
   .btn { padding-inline: 9px; gap: 6px; min-height: 52px; flex: 1; font-size: clamp(20px,5vw,26px) }
-  #motion { bottom: 136px; right: 5%; z-index: 2 }
-  #flights, #get { grid-template-columns: 100%; gap: 24px; text-align: center }
-  .choose { grid-template-columns: repeat(3,1fr); gap: 4px }
+  #motion { bottom: calc(100% + 20px); right: 0; z-index: 2 }
+  #flights, #get { grid-template-columns: 100%; gap: 32px; text-align: center }
+  .choose { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px }
   .choose button { height: auto; flex-direction: column; padding: 6px 0 11px; gap: 7px; font-size: clamp(17px,4vw,23px); text-align: center }
   .choose button[aria-pressed=true]::after { display: none }
   .choose img { width: 85%; height: auto; max-width: 136px }
   #whole { margin-top: 14px; font-size: 22px }
   .intro { margin-bottom: 30px }
-  .album { grid-template-columns: 100%; gap: 25px }
+  .album { grid-template-columns: 100%; gap: 36px }
   #get img { max-width: 237px; margin: auto }
   footer .container { flex-direction: column; text-align: center }
   footer .logo { margin-inline: auto }
@@ -189,21 +207,21 @@ dialog::backdrop { background: #010e19f2 }
 }
 @media(max-width:370px) {
   .container { width: 92% }
-  header a[href="#source"] { display: none }
+  .landing header .logo { font-size: 28px; gap: 4px }
+  .landing header .logo img { width: 26px; height: 26px }
   .art { margin-inline: -4vw }
   .btn { padding-inline: 6px; font-size: 18px }
   nav { gap: 10px; font-size: 13px }
-  .actions p { font-size: 12px }
+  .app-meta { font-size: 13px; gap: 0 10px }
   .choose button { font-size: 15px }
 }
 @media(prefers-reduced-motion:reduce) { * { transition: none !important } }
 
 /* Guides and project links */
-p a, .customise a, .guide-intro a, .prose a:not(.btn), .crumb a {
+p a, .guide-intro a, .prose a:not(.btn), .crumb a {
   color: var(--mint); text-decoration: underline; text-underline-offset: .18em
 }
-.actions a:not(.btn) { color: white }
-.guides { padding-block: clamp(46px,6vw,90px) }
+.guides { padding-block: var(--section-gap) }
 .guide-intro, .guide-list a { display:flex; align-items:center; gap:18px }
 .guide-intro { justify-content:space-between; margin-bottom:30px }
 .guide-intro a { white-space:nowrap }
@@ -212,8 +230,8 @@ p a, .customise a, .guide-intro a, .prose a:not(.btn), .crumb a {
 .guide-list a:hover strong, summary:hover, .prose a:hover, footer a:hover { color:var(--gold) }
 .guide-list img { width:clamp(90px,13vw,174px); aspect-ratio:844/390; border-radius:6px; object-fit:cover }
 .guide-list a::after { content:'→'; color:var(--gold); margin-left:auto; font-size:1.5rem }
-.guide-list strong { font:clamp(26px,2.7vw,40px)/1 Jersey,sans-serif }
-.guide-list small { display:block; font-size:16px; color:var(--body); margin-top:6px; max-width:65ch }
+.guide-list strong { font:clamp(26px,2.7vw,40px)/1.16 Jersey,sans-serif }
+.guide-list small { display:block; font-size:16px; color:var(--body); margin-top:12px; max-width:65ch }
 .answers { display:grid; grid-template-columns: 35% 1fr; gap:5% }
 .answers details { border-bottom:1px solid #305064 }
 summary { cursor:pointer; color:var(--cream); padding:14px 0; font-weight:650 }
@@ -221,16 +239,38 @@ summary { cursor:pointer; color:var(--cream); padding:14px 0; font-weight:650 }
 .answers summary::-webkit-details-marker { display:none }
 .answers summary::after { content:'+'; color:var(--mint); font:32px/1 Jersey,sans-serif }
 .answers details[open] summary::after { content:'−' }
-.answers p { margin:0 32px 22px 0 }
-.customise { border-bottom:1px solid #305064; align-items:flex-start }
-.customise h2 { font-size:clamp(32px,3vw,48px); margin-bottom:16px }
-.customise a { display:inline-block; padding-block:6px; margin-right:18px }
-.copy-wrap { min-width:210px; text-align:center; max-width:340px }
-#copy { min-width:200px; margin:auto }
-#prompt { white-space:pre-line; overflow-wrap:anywhere; user-select:all; text-align:left; font:15px/1.6 ui-monospace,monospace; margin:0 }
-#prompt-preview summary { font-size:15px; color:var(--body) }
-.base>div:first-child { max-width:630px }
-.base nav { font-size:15px }
+.answers p { margin-right: 32px }
+.answers .links { margin-bottom: 16px }
+.source-band { background: linear-gradient(#08293e, #072338) }
+#source .customise {
+  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  gap: clamp(32px,5vw,80px); align-items: center; padding-block: var(--section-gap);
+}
+.customise h2 { font-size: clamp(40px,4vw,64px); line-height: 1; text-wrap: balance }
+.customise .links { margin-top: 18px }
+.prompt-card {
+  background: #031927; border: 2px solid #49768c; border-radius: 10px;
+  box-shadow: 0 5px 0 2px var(--ink); text-align: left; overflow: hidden;
+}
+.prompt-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: #10354a; padding: 14px 20px }
+.prompt-bar > span:first-child { display: flex; align-items: center; gap: 10px; font: 28px/1 Jersey,sans-serif }
+.prompt-bar > span svg { color: var(--mint); width: 22px }
+#copy { flex: none; font-size: 23px; min-width: 154px; padding-inline: 12px; min-height: 48px }
+#prompt {
+  overflow-wrap: anywhere; margin: 0; padding: 24px;
+  font: 16px/1.7 ui-monospace, monospace; color: var(--cream)
+}
+#prompt a { display: flex; align-items: center; width: fit-content; font: 500 1em/1.45 system-ui, sans-serif }
+#source .base { padding-block: 48px max(48px,env(safe-area-inset-bottom)) }
+.base>div:first-child { max-width: 600px }
+.base nav { font-size: 16px }
+.base nav+nav { margin-top: 12px }
+@media(max-width:880px) {
+  #source .customise { grid-template-columns: 100%; gap: 24px }
+  .customise h2 { max-width: 22ch; margin-inline: auto }
+  .customise .links { margin-top: 12px; justify-content: center }
+  .customise { text-align: center }
+}
 .page { background:linear-gradient(#073650, var(--navy) 440px) }
 .page header { padding-bottom:36px }
 .prose { width:min(89%,740px); margin:auto; padding:26px 0 64px; font-size:clamp(17px,1.45vw,19px); line-height:1.67; overflow-wrap:anywhere }
@@ -259,8 +299,17 @@ summary { cursor:pointer; color:var(--cream); padding:14px 0; font-weight:650 }
   .guide-intro { gap:8px; margin-bottom:22px }
   .guide-intro h2 { font-size:clamp(32px,8vw,44px) }
   .guide-intro a { font-size:15px }
-  .customise a { margin-inline:8px }
+  .links { gap: 0 18px; font-size: 15px }
+  .customise h2 { font-size: clamp(34px,8vw,44px) }
+  .prompt-bar { padding: 12px 14px }
+  .prompt-bar > span:first-child { font-size: 23px; gap: 6px }
+  .prompt-bar > span svg { width: 18px }
+  #copy { min-width: 132px; font-size: 20px; padding-inline: 7px }
+  #prompt { padding: 18px; font-size: 14px }
+  .base nav { font-size: 15px }
+  .answers p { margin-right: 0 }
+  .guide-list strong { line-height: 1.22; text-wrap: balance }
   .prose { padding-top:10px }
-  .copy-wrap { width:100% }
+
   .page header { padding-bottom:22px }
 }

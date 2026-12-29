@@ -15,7 +15,8 @@
   <script defer src="./play/sprites.js"></script>
   <script defer src="./site.js"></script>
 </head>
-<body>
+<body class="landing">
+<a class="skip" href="#pitch">Skip to game links</a>
 <svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
   <symbol id="download" viewBox="0 0 24 24"><path d="M10 2h4v9h4v2h-2v2h-2v2h-4v-2H8v-2H6v-2h4ZM3 16h3v3h12v-3h3v6H3Z"/></symbol>
   <symbol id="play" viewBox="0 0 24 24"><path d="M5 2h3v2h4v2h3v2h3v2h3v4h-3v2h-3v2h-3v2H8v2H5Z"/></symbol>
@@ -27,7 +28,7 @@
   <section class="sky" id="top" aria-labelledby="pitch">
     <header class="container">
       <a class="logo" href="#top" aria-label="lung.work home"><img src="./play/assets/fox.svg" alt="" width="42" height="42"><span>lung<i>.</i>work</span></a>
-      <nav aria-label="On this page">
+      <nav aria-label="Main">
         <a href="#flights">Flights</a>
         <a href="/guides/">Guides</a>
         <a href="#source">Code</a>
@@ -35,7 +36,7 @@
     </header>
     <div class="container lead">
       <div class="headline">
-        <h1 id="pitch">Take <span data-fox>Kito</span><br><em>for a flight.</em></h1>
+        <h1 id="pitch" tabindex="-1">Take <span data-fox>Kito</span><br><em>for a flight.</em></h1>
         <p>A free, one-minute breathing game. Breathe in for 4 seconds as Kito climbs and out for 6 as you glide.</p>
       </div>
       <div class="art" aria-hidden="true">
@@ -49,10 +50,10 @@
           <a class="btn gold" download href="./lung-work.apk"><svg aria-hidden="true"><use href="#download"/></svg>Download APK</a>
           <a class="btn" href="./play/"><svg aria-hidden="true"><use href="#play"/></svg>Play in browser</a>
         </div>
-        <p>Android 12+ · Beta · No login · <a href="/safety/">Safety</a> · <a href="/eula/">Terms</a></p>
+        <div class="app-meta"><span>Android 12+ · Beta · No login</span><a href="/safety/">Safety</a><a href="/eula/">Terms</a></div>
+        <button class="square" id="motion" aria-label="Pause animation" hidden><svg aria-hidden="true"><use href="#pause"/></svg></button>
       </div>
     </div>
-    <button class="square" id="motion" aria-label="Pause animation" hidden><svg aria-hidden="true"><use href="#pause"/></svg></button>
   </section>
 
   <section id="flights" class="container" aria-labelledby="routes-title">
@@ -100,19 +101,23 @@
     <div>
       <details open>
         <summary>How do I play lung.work?</summary>
-        <p>Turn your phone sideways and tap Start. Follow Kito up as you breathe in and down as you breathe out. Kito steers and collects items automatically. The first flight is six rounds with no breath holds. You can <a href="/play/#easy">preview the one-minute timer</a>.</p>
+        <p>Turn your phone sideways and tap Start. Follow Kito up as you breathe in and down as you breathe out. Kito steers and collects items automatically. The first flight is six rounds with no breath holds.</p>
+        <div class="links"><a href="/play/#easy">Preview the one-minute timer</a></div>
       </details>
       <details>
         <summary>Does it track my breathing?</summary>
-        <p>No. The path follows a timer. The game uses no microphone or sensors to score you. Keep a comfortable pace and stop if you feel dizzy or unwell. <a href="/safety/">Read the safety guide</a>.</p>
+        <p>No. The path follows a timer. The game uses no microphone or sensors to score you. Keep a comfortable pace and stop if you feel dizzy or unwell.</p>
+        <div class="links"><a href="/safety/">Read the safety guide</a></div>
       </details>
       <details>
         <summary>Can I set my own breathing pattern?</summary>
-        <p>Yes. Choose <a href="/play/#custom">New routine</a> to set your inhale, hold, exhale and rest in half-second steps. Set a pause to zero to skip it. For four equal phases, try the <a href="/play/#box">4–4–4–4 box timer</a>.</p>
+        <p>Yes. Set your inhale, hold, exhale and rest in half-second steps. Set a pause to zero to skip it. For four equal phases, try Box.</p>
+        <div class="links"><a href="/play/#custom">Create a routine</a><a href="/play/#box">Try the 4–4–4–4 timer</a></div>
       </details>
       <details>
         <summary>Do I need the Android app?</summary>
-        <p>You can play every route in a browser. The APK adds offline play and optional reminders on Android 12 or later. Each version keeps a separate local save. <a href="/guides/android-breathing-game/">Compare the two versions</a>.</p>
+        <p>You can play every route in a browser. The APK adds offline play and optional reminders on Android 12 or later. Each version keeps a separate local save.</p>
+        <div class="links"><a href="/guides/android-breathing-game/">Compare the two versions</a></div>
       </details>
     </div>
   </section>
@@ -125,30 +130,37 @@
         <a class="btn gold" href="./lung-work.apk" download><svg aria-hidden="true"><use href="#download"/></svg>Download APK</a>
         <a class="btn" href="./play/"><svg aria-hidden="true"><use href="#play"/></svg>Play in browser</a>
       </div>
-      <p class="local">Reminders stay quiet from 10 pm to 8 am. Learning happens on your phone. Read the <a href="/privacy/">privacy notice</a> and <a href="/eula/">beta terms</a> before downloading.</p>
+      <p class="local">Reminders stay quiet from 10 pm to 8 am. Learning happens on your phone.</p>
+      <div class="links"><a href="/privacy/">Privacy notice</a><a href="/eula/">Beta terms</a></div>
     </div>
   </section>
 </main>
 <footer id="source">
-  <div class="container customise">
-    <div>
-      <h2>Customise the game with your coding agent</h2>
-      <a data-link="code" href="https://github.com/therohitdas/lung.work">View source code</a>
-      <a href="./lung-work-source.zip" download>Download ZIP</a>
-    </div>
-    <div class="copy-wrap">
-      <button class="btn gold" id="copy" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 2h13v4h-2V4H5v12h2v2H3zm5 6h13v14H8zm2 2v10h9V10z"/></svg><span role="status">Copy prompt</span></button>
-      <details id="prompt-preview">
-        <summary>View prompt</summary>
-        <p id="prompt">Download the codebase from https://github.com/therohitdas/lung.work
+  <div class="source-band">
+    <div class="container customise">
+      <div>
+        <h2>Customise the game with your coding agent</h2>
+        <div class="links">
+          <a data-link="code" href="https://github.com/therohitdas/lung.work">View source code</a>
+          <a href="./lung-work-source.zip" download>Download ZIP</a>
+        </div>
+      </div>
+      <div class="prompt-card">
+        <div class="prompt-bar">
+          <span><svg aria-hidden="true" viewBox="0 0 20 16"><path d="M1 1h3v2h2v2h2v2h2v2H8v2H6v2H4v2H1v-3h2v-2h2V8H5V6H3V4H1zm9 11h9v3h-9z"/></svg>Prompt</span>
+          <button class="btn gold" id="copy" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 2h13v4h-2V4H5v12h2v2H3zm5 6h13v14H8zm2 2v10h9V10z"/></svg><span>Copy prompt</span></button>
+          <span class="sr-only" id="copy-status" role="status"></span>
+        </div>
+        <p id="prompt">Download the codebase from <a href="https://github.com/therohitdas/lung.work"><span>https://github.com/<wbr>therohitdas/lung.work</span></a>
 Customise this app for me.</p>
-      </details>
+      </div>
     </div>
   </div>
   <div class="container base">
     <div>
       <a class="logo" href="#top">lung<i>.</i>work</a>
-      <p>lung.work is a beta app. It’s currently unavailable on Google Play. <a href="./lung-work.apk" download>Download the APK</a> or <a href="https://github.com/therohitdas/lung.work#android">build it yourself</a> for personal use.</p>
+      <p>lung.work is in beta and isn’t on Google Play. Download the APK or build your own copy for personal use.</p>
+      <div class="links"><a href="./lung-work.apk" download>Download APK</a><a href="https://github.com/therohitdas/lung.work#android">Build it yourself</a></div>
       <p>For general wellbeing only. This game provides no medical advice or breathing assessment.</p>
     </div>
     <div>

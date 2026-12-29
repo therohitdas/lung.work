@@ -19,6 +19,22 @@ fs.mkdirSync(folder,{recursive:true})
   const routes=[...sitemap.matchAll(/<loc>https:\/\/lung\.work(.*?)<\/loc>/g)].map(m=>m[1])
   assert.equal(routes.length,11)
   const titles=new Set(),links=new Set()
+  const checkTargets=async width=>{
+   const issues=await p.evaluate(()=>{
+    const targets=Array.from(document.querySelectorAll('a,button,summary,video'))
+     .filter(el=>el.getClientRects().length&&!el.matches('.skip'))
+     .map(el=>({label:el.innerText.trim().slice(0,30)||el.id,rect:el.getBoundingClientRect()}))
+    const failures=[]
+    for(const [i,{label,rect:r}] of targets.entries()){
+     if(r.width<48||r.height<48||r.left<0||r.right>innerWidth)failures.push([label,r.width,r.height])
+     for(const {label:other,rect:t} of targets.slice(i+1)){
+      if(r.left<t.right&&r.right>t.left&&r.top<t.bottom&&r.bottom>t.top)failures.push([label,'overlaps',other])
+     }
+    }
+    return failures
+   })
+   assert.deepEqual(issues,[],'Landing page controls at '+width+'px')
+  }
   for(const route of routes){
    if(route==='/play/')await p.setViewportSize({width:844,height:390})
    if(route!=='/')await open(route)
@@ -31,10 +47,17 @@ fs.mkdirSync(folder,{recursive:true})
     if(url.origin===base)links.add(url.pathname)
    }
    if(route==='/play/'){await p.setViewportSize({width:390,height:844});continue}
-   for(const width of [320,390,768,1440]){
+   if(route==='/'){
+    await p.evaluate(()=>document.querySelectorAll('details').forEach(el=>el.open=true))
+    assert.equal(await p.locator('#prompt').isVisible(),true)
+    assert.equal(await p.getByText('View prompt').count(),0)
+   }
+   const widths=route==='/'?[320,360,375,390,430,620,740,741,768,880,881,980,981,1100,1280,1440]:[320,390,768,1440]
+   for(const width of widths){
     await p.setViewportSize({width,height:844})
     await p.evaluate(()=>document.fonts.ready)
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,route+' at '+width)
+    if(route==='/')await checkTargets(width)
     if(route==='/'&&(width===390||width===1440)){
      await p.locator('#source').scrollIntoViewIfNeeded()
      await p.screenshot({path:folder+'/footer-'+width+'.png'})
@@ -48,13 +71,21 @@ fs.mkdirSync(folder,{recursive:true})
   const copy=p.locator('#copy')
   // A disposable test page records the write without touching the user's clipboard.
   await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.copiedText=text}}}))
-  await copy.click()
-  assert.equal(await copy.innerText(),'Copied!')
+  await p.keyboard.press('Tab')
+  assert.equal(await p.locator('.skip').evaluate(el=>el===document.activeElement),true)
+  await p.keyboard.press('Enter')
+  await p.keyboard.press('Tab')
+  assert.equal(await p.locator('.actions [download]').evaluate(el=>el===document.activeElement),true)
+  await copy.focus()
+  await p.keyboard.press('Enter')
+  await p.getByRole('button',{name:'Copied!'}).waitFor()
+  assert.equal(await p.getByRole('status').innerText(),'Prompt copied to clipboard.')
   assert.equal(await p.evaluate(()=>window.copiedText),'Download the codebase from https://github.com/therohitdas/lung.work\nCustomise this app for me.')
   await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}))
   await copy.click()
   assert.equal(await copy.innerText(),'Copy manually')
   assert.ok(await p.locator('#prompt').isVisible())
+  assert.ok(await p.evaluate(()=>window.getSelection().toString().includes('Customise this app for me.')))
   await p.setViewportSize({width:844,height:390})
   for(const [slug,label] of [['one-minute-breathing','1:00'],['box-breathing-timer','1:04'],['custom-breathing-timer',null]]){
    await open('/guides/'+slug+'/')

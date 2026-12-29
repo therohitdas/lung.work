@@ -125,7 +125,8 @@ dialog.addEventListener('close', () => {
 })
 
 const copyButton = byId('copy')
-const copyStatus = copyButton.querySelector('[role=status]')
+const copyLabel = copyButton.querySelector('span')
+const copyStatus = byId('copy-status')
 const promptText = byId('prompt')
 let copyTimer
 copyButton.hidden = false
@@ -133,15 +134,19 @@ copyButton.addEventListener('click', async () => {
   clearTimeout(copyTimer)
   try {
     await navigator.clipboard.writeText(promptText.textContent)
-    copyStatus.textContent = 'Copied!'
+    copyLabel.textContent = 'Copied!'
+    copyStatus.textContent = 'Prompt copied to clipboard.'
   } catch {
-    byId('prompt-preview').open = true
     const range = document.createRange()
     range.selectNodeContents(promptText)
     const selection = window.getSelection()
     selection.removeAllRanges()
     selection.addRange(range)
-    copyStatus.textContent = 'Copy manually'
+    copyLabel.textContent = 'Copy manually'
+    copyStatus.textContent = 'Clipboard unavailable. The prompt is selected for you to copy.'
   }
-  copyTimer = setTimeout(() => { copyStatus.textContent = 'Copy prompt' }, 3000)
+  copyTimer = setTimeout(() => {
+    copyLabel.textContent = 'Copy prompt'
+    copyStatus.textContent = ''
+  }, 3000)
 })
