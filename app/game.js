@@ -8,15 +8,28 @@ const defaults=[
 const names=['Breathe in','Hold','Breathe out','Rest']
 const maps=['Mill Run','Cherry Orchard','Lantern Lake']
 const rides=['Free flight','Sunwing','Leaf Skiff','Arc Jet','Rose visor','Stardust','Berry breeze']
-const prices=[0,20,32,48,8,12,16]
+const links=window.LungLinks||{fox:'Kito'}
+const prices=[0,48,72,120,24,32,40],reward=8
+const unlocks=[0,3,7]
+const unlocked=i=>state.sessions>=unlocks[i]||state.legacyMap===i
+const firstPurchase=()=>state.owned.length===1
+const price=i=>i&&firstPurchase()?reward-1:prices[i]
+const coinLabel=n=>n+(n===1?' coin':' coins')
 const study=!!window.audition
 const saveKey='windmill.1'
-const saved=study?{}:JSON.parse(localStorage.getItem(saveKey)||'{}')
-let state={routines:defaults.map(r=>r.slice()),index:0,coins:0,days:[],sessions:0,owned:[0],ride:0,gear:0,trail:0,night:false,map:0,cues:true,effects:true,items:true,muted:false,mix:16,ui:80,pickups:84,guide:90,music:'propeller',reduced:matchMedia('(prefers-reduced-motion: reduce)').matches}
+let saved={},storageOK=true
+if(!study)try{saved=JSON.parse(localStorage.getItem(saveKey)||'{}')||{}}catch{storageOK=false}
+let state={routines:defaults.map(r=>r.slice()),index:0,coins:0,days:[],sessions:0,legacyMap:0,owned:[0],ride:0,gear:0,trail:0,night:false,map:0,cues:true,effects:true,items:true,muted:false,mix:16,ui:80,pickups:84,guide:90,music:'propeller',reduced:matchMedia('(prefers-reduced-motion: reduce)').matches}
 for(const key of Object.keys(state))if(key in saved)state[key]=saved[key]
 if((saved.revision||0)<3&&saved.music!=='off')state.music='propeller'
-state.revision=3
-const save=()=>{if(!study)localStorage.setItem(saveKey,JSON.stringify(state))}
+// Keep the route already selected on a beta install without unlocking other routes early.
+if(saved.revision&&saved.revision<4)state.legacyMap=state.map
+if(!maps[state.map]||!unlocked(state.map))state.map=0
+state.revision=4
+function save(){
+ if(study||!storageOK)return
+ try{localStorage.setItem(saveKey,JSON.stringify(state))}catch{storageOK=false}
+}
 save()
 const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const pad=v=>String(v).padStart(2,'0'),duration=t=>Math.floor(t/60)+':'+pad(Math.floor(t%60))+(t%1?'.5':'')
@@ -61,8 +74,9 @@ function home(){
  main.className='home map'+state.map
  main.style.setProperty('--art','url(assets/sky.png)')
  main.innerHTML='<header><span class="badge">'+pic('coin')+state.coins+' &nbsp; · &nbsp; '+state.days.length+(state.days.length===1?' day':' days')+'</span>'+toolsBar(false)+'</header>'+
- Sprites.markup(state.ride,state.gear,state.trail,'portrait','Pip')+'<div class="homeMenu"><h1>lung<i>.</i>work</h1><p>'+esc(r[0])+' &nbsp; / &nbsp; '+roundLabel(r[5])+'</p>'+
+ Sprites.markup(state.ride,state.gear,state.trail,'portrait',links.fox)+'<div class="homeMenu"><h1>lung<i>.</i>work</h1><p>'+esc(r[0])+' &nbsp; / &nbsp; '+roundLabel(r[5])+'</p>'+
  button('▶ &nbsp; Start '+duration(cycle(r)*r[5]),'start','gold')+'<div class="row">'+button('Routines','routines')+button('Hangar','shop')+'</div></div>'+button('Windmill Isle &nbsp; / &nbsp; '+maps[state.map]+' &nbsp; ›','maps','landmark')
+ if(!storageOK)main.insertAdjacentHTML('beforeend','<div class="storageWarning">Storage unavailable. Progress lasts until you close the game.</div>')
  colors();audioOn()
 }
 function panel(name,title,body,extra='',parent='home'){
@@ -88,34 +102,38 @@ function back(){
   const a=dialog.animate([{opacity:1},{opacity:0,transform:'translateY(14px)'}],{duration:155})
   a.onfinish=()=>{if(page===target)home()}
  }else if(page==='editor')routines()
- else if(page==='music')settings()
+ else if(page==='music'||page==='alerts')settings()
  else if(main.classList.contains('result')){if(study)return window.audition.reset();stopHits();home()}
  else native?.exit()
 }
 const destinations=['mill','cherry','lake']
 const descriptions=['Past the sails and wheat fields','Through the pink canopy','Across the water at dusk']
 function mapMenu(){
- const nodes=maps.map((n,i)=>'<button class="dest" style="left:'+(4+i*32)+'%" data-action="map:'+i+'" aria-pressed="'+(route===i)+'"><img alt="" src="assets/'+destinations[i]+'.png"><span>'+n+'</span></button>').join('')
- panel('maps','Windmill Isle','<svg class="chart" viewBox="0 0 844 390"><path d="M150 186 Q260 53 424 143 T708 168" fill="none" stroke="#fff8ba" stroke-dasharray="1 11" stroke-linecap="round" stroke-width="4"/></svg>'+nodes+'<div class="plate routePlate"><div><span id="place">'+maps[route]+'</span> &nbsp; <span class="mini" id="description">'+descriptions[route]+'</span></div>'+button('Use this route','route','gold')+'</div>','<span class="mini">Choose a route</span>')
+ const nodes=maps.map((n,i)=>'<button class="dest'+(unlocked(i)?'':' locked')+'" style="left:'+(4+i*32)+'%" data-action="map:'+i+'" aria-pressed="'+(route===i)+'"><img alt="" src="assets/'+destinations[i]+'.png"><span>'+(unlocked(i)?'':'<i aria-label="Locked"></i>')+n+'</span></button>').join('')
+ panel('maps','Windmill Isle','<svg class="chart" viewBox="0 0 844 390"><path d="M150 186 Q260 53 424 143 T708 168" fill="none" stroke="#fff8ba" stroke-dasharray="1 11" stroke-linecap="round" stroke-width="4"/></svg>'+nodes+'<div class="plate routePlate"><div><span id="place">'+maps[route]+'</span> &nbsp; <span class="mini" id="description">'+descriptions[route]+'</span></div>'+button('Use this route','route','gold')+'</div>','<span class="mini">'+state.sessions+(state.sessions===1?' flight':' flights')+'</span>')
 }
 function selectMap(n){
  route=n
  dialog.querySelectorAll('.dest').forEach((el,i)=>el.setAttribute('aria-pressed',i===n))
  $('#place').textContent=maps[n]
- $('#description').textContent=descriptions[n]
+ const ready=unlocked(n),remaining=unlocks[n]-state.sessions
+ $('#description').textContent=ready?descriptions[n]:remaining+(remaining===1?' more flight':' more flights')
+ const use=$('[data-action=route]')
+ use.disabled=!ready
+ use.textContent=ready?'Use this route':state.sessions+' / '+unlocks[n]+' flights'
 }
 const slot=n=>n<4?'ride':n===4?'gear':'trail'
 function shop(from){
- const n=item,cost=prices[n],owned=state.owned.includes(n),on=state[slot(n)]===n
+ const n=item,cost=price(n),owned=state.owned.includes(n),on=state[slot(n)]===n
  const tabs=['Vehicles','Gear','Trails'].map((v,i)=>button(v,'tab:'+i,i===tab?'active':'')).join('')
  const vehicle=(i,large=false)=>{
   const ride=i<4?i:i===4?0:large?state.ride:i
   return Sprites.markup(ride,i===4?4:state.gear,i>=5?i:state.trail)
  }
- const tiles=[[0,1,2,3],[4],[5,6]][tab].map(i=>button(vehicle(i)+rides[i]+'<span class="mini">'+(state[slot(i)]===i?'Equipped':state.owned.includes(i)?'Owned':prices[i]+' coins')+'</span>','item:'+i,i===item?'chosen':'')).join('')
+ const tiles=[[0,1,2,3],[4],[5,6]][tab].map(i=>button(vehicle(i)+rides[i]+'<span class="mini">'+(state[slot(i)]===i?'Equipped':state.owned.includes(i)?'Owned':coinLabel(price(i)))+'</span>','item:'+i,i===item?'chosen':'')).join('')
  const cta=owned?(on&&n<4?'<span class="mini">Equipped</span>':button(on?'Remove':'Equip','equip','gold')):state.coins>=cost?button('Buy for '+cost+' coins','buy','gold'):'<span class="mini">Need '+(cost-state.coins)+' more</span>'
- const detail=['Just Pip and the sky','Cherry-red prop plane','A leaf on the wind','Blue afterburners','A rose-coloured visor','A trail of blue sparks','A burst of coral'][n]
- panel('shop','Windmill Hangar','<div class="tabs">'+tabs+'</div><div class="fleet">'+tiles+'</div><div class="hero">'+vehicle(n,true)+'</div><div class="plate bottom"><div><div class="big">'+rides[n]+'</div><span class="mini">'+detail+'</span></div>'+cta+'</div>','<div class="badge">'+pic('coin')+state.coins+' coins</div>')
+ const detail=['Just '+links.fox+' and the sky','Cherry-red prop plane','A leaf on the wind','Blue afterburners','A rose-coloured visor','A trail of blue sparks','A burst of coral'][n]
+ panel('shop',firstPurchase()?'First pick · 7 coins':'Windmill Hangar','<div class="tabs">'+tabs+'</div><div class="fleet">'+tiles+'</div><div class="hero">'+vehicle(n,true)+'</div><div class="plate bottom"><div><div class="big">'+rides[n]+'</div><span class="mini">'+detail+'</span></div>'+cta+'</div>','<div class="badge">'+pic('coin')+coinLabel(state.coins)+'</div>')
  if(from){
   const img=$('.hero canvas'),end=img.getBoundingClientRect()
   motion(img,[{transformOrigin:'0 0',transform:'translate('+(from.x-end.x)+'px,'+(from.y-end.y)+'px) scale('+from.height/end.height+')'},{transformOrigin:'0 0',transform:'none'}],300)
@@ -153,23 +171,71 @@ function editor(isNew){
  form.oninput()
  form.onsubmit=e=>{e.preventDefault();uiSfx('save');if(isNew)selected=state.routines.length;state.routines[selected]=values();rounds=values()[5];save();routines();$('.chosen').scrollIntoView({block:'nearest'})}
 }
-function settings(msg=''){
- const t=native?.reminder()??-1
- panel('settings','Sound & play','<div class="settingsGrid scroll"><div>'+button('Music & volume &nbsp; ›','music','gold')+check('Breathing cues','cues')+check('Sound effects','effects')+check('Show pickups','items')+'</div><div>'+check('Red night mode','night')+check('Reduce motion','reduced')+(native?'<div class="remind"><label>Daily reminder <input type="time" id="rt" value="'+(t<0?'08:30':pad(Math.floor(t/60))+':'+pad(t%60))+'"></label>'+button(t>=0?'Update':'Enable','enable')+(t>=0?button('Off','disable'):'')+'</div>':'')+'<p>'+msg+'</p></div></div>',button(state.muted?'Unmute':'Mute all','sound'))
+function settings(){
+ const alert=native?JSON.parse(native.reminders()):null
+ const label=alert?'Reminders · '+(alert.enabled&&alert.allowed?'On':'Off')+' ›':'Reminders on Android ›'
+ panel('settings','Sound & play','<div class="settingsGrid scroll"><div>'+
+  button('Music & volume &nbsp; ›','music','gold')+check('Breathing cues','cues')+check('Sound effects','effects')+check('Show pickups','items')+
+  '</div><div>'+button(label,'alerts')+check('Red night mode','night')+check('Reduce motion','reduced')+
+  '<div class="row social">'+button('Feedback on X','feedback')+button('@therohitdas','profile')+'</div></div></div>',button(state.muted?'Unmute':'Mute all','sound'))
 }
-window.reminderStatus=ok=>{if(page==='settings')settings(ok?'Reminder updated.':'Allow notifications in Android settings.')}
+const timeValue=m=>pad(Math.floor(m/60))+':'+pad(m%60)
+const clockTime=m=>((Math.floor(m/60)+11)%12+1)+':'+pad(m%60)+(m<720?' am':' pm')
+function alerts(message=''){
+ if(!native){
+  panel('alerts','Flight reminders','<div class="scroll onPhone"><img alt="" src="assets/fox.svg"><div><h3>Take '+links.fox+' flying</h3><p>Get up to four daily reminders with the Android app. Quiet hours run from 10 pm to 8 am.</p><p class="mini">This browser and the app save progress separately.</p><a class="gold" download href="../lung-work.apk">Download APK · Android 12+</a></div></div>','','settings')
+  return
+ }
+ const r=JSON.parse(native.reminders()),next=new Date(r.next)
+ const status=r.enabled&&r.allowed?'On':r.enabled?'Blocked':'Off'
+ const note=message||(r.enabled&&!r.allowed?'Allow alerts in Android settings.':r.next?'Next flight · '+next.toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'}):'Quiet hours · 10 pm to 8 am')
+ const unused=[540,780,1020,1260].filter(m=>!r.times.includes(m))
+ const chips=Array.from({length:4},(_,i)=>{
+  const m=r.times[i],active=m!==undefined
+  return '<div class="slot"><label><input type="checkbox" '+(active?'checked':'')+'>'+('Flight '+(i+1))+'</label><input type="time" aria-label="Flight '+(i+1)+'" value="'+timeValue(m??unused.shift())+'" '+(active?'':'disabled')+'><small>'+(r.adaptive&&active&&r.effective[i]!==m?'Now '+clockTime(r.effective[i]):'')+'</small></div>'
+ }).join('')
+ panel('alerts','Flight reminders · '+status,'<div class="scroll alertBody">'+
+  '<div class="slotGrid">'+chips+'</div>'+
+  '<div class="adaptive"><label><input id="adapt" type="checkbox" '+(r.adaptive?'checked':'')+'> Learn my flight times</label><span class="mini">Up to 30 min earlier or later, on this phone only.</span></div>'+
+  '<div id="notice" role="status">'+esc(note)+'</div><div class="row reminderButtons">'+
+  button('Android settings','androidSettings')+(r.enabled?button('Turn off','disable')+button('Test now','testAlert'):'')+button(r.enabled?'Save times':'Turn on','enable','gold')+'</div></div>',
+  '<div class="mini">Quiet · 10 pm – 8 am</div>','settings')
+ for(const slot of dialog.querySelectorAll('.slot'))slot.querySelector('input').onchange=e=>{slot.querySelector('[type=time]').disabled=!e.target.checked;slot.querySelector('small').textContent=''}
+}
+function saveAlerts(){
+ const times=[]
+ for(const input of dialog.querySelectorAll('.slot [type=time]:enabled')){
+  const m=input.valueAsNumber/60000
+  if(!Number.isInteger(m)||m<480||m>=1320){$('#notice').textContent='Choose a time from 8 am to 9:59 pm.';return}
+  times.push(m)
+ }
+ times.sort((a,b)=>a-b)
+ if(!times.length){$('#notice').textContent='Select at least one flight time.';return}
+ if(times.some((m,i)=>i>0&&m-times[i-1]<60)){$('#notice').textContent='Keep flight times at least an hour apart.';return}
+ native.setReminders(true,JSON.stringify(times),$('#adapt').checked)
+}
+window.reminderStatus=ok=>{
+ if(page!=='alerts')return
+ if(ok)alerts()
+ else $('#notice').textContent='Reminders blocked. Allow them in Android settings.'
+}
+window.flyFromReminder=()=>{
+ if(playing||starting)return
+ cancelAnimationFrame(animID);stopHits();start()
+}
 function musicMenu(){
  const sliders=Object.entries({mix:'Music',ui:'Menu',pickups:'Pickups',guide:'Cues'}).map(([k,s])=>'<label>'+s+'<input type="range" data-volume="'+k+'" min="0" max="100" value="'+state[k]+'"><output>'+state[k]+'%</output></label>').join('')
- panel('music','Music & volume','<div class="mixer scroll"><div class="row">'+Object.entries(tracks).map(([k,v])=>button(v,'track:'+k,k===musicKey?'active':'')).join('')+'</div><div class="sliders">'+sliders+'</div><div class="row">'+button('My file','file')+'<input type="file" id="track" accept="audio/*" hidden><span id="musicInfo"></span></div></div>','','settings')
- $('#musicInfo').textContent=localUrl?song.title+' · until app closes':state.muted?'Muted':musicKey==='off'?'Music off':'Music plays throughout the game.'
- $('#track').onchange=e=>{const f=e.target.files[0];if(f){chooseTrack('local',f);musicMenu()}}
+ panel('music','Music & volume','<div class="mixer scroll"><div class="row">'+Object.entries(tracks).map(([k,v])=>button(v,'track:'+k,k===musicKey?'active':'')).join('')+'</div><div class="sliders">'+sliders+'</div><div class="row">'+button('Choose local music','file')+'<input type="file" id="track" accept="audio/*" hidden><span id="musicInfo"></span></div></div>','','settings')
+ $('#musicInfo').textContent=localUrl?song.title+(state.music==='local'?' · saved on this device':' · this session'):state.muted?'Muted':musicKey==='off'?'Music off':'Music plays throughout the game.'
+ $('#track').onchange=e=>{const f=e.target.files[0];if(f){importTrack(f);musicMenu()}}
 }
-function results(fresh){
+function results(newRoute){
  const cards=[['Time',duration(total)],['Pickups',hitIndex],[flight[5]===1?'Round':'Rounds',flight[5]]]
- const earned=fresh?'+8 coins':'Daily coins collected'
+ const earned='+'+coinLabel(reward)
+ const milestone=newRoute>0?maps[newRoute]+' unlocked!':state.sessions===1&&firstPurchase()?'First pick · 7 coins':coinLabel(state.coins)+' saved'
  main.className='result'
  main.style.setProperty('--art','url(assets/sky.png)')
- main.innerHTML='<div class="rays"></div><div class="reward"><div class="medals">'+[0,1,2].map(i=>'<div style="--i:'+i+'">'+pic('star')+'</div>').join('')+'</div><h2>Flight complete!</h2><div class="stats">'+cards.map(([k,v],i)=>'<div style="--i:'+i+'">'+v+'<small>'+k+'</small></div>').join('')+'</div><div class="rewardLine">'+pic('coin')+earned+' &nbsp; · &nbsp; '+state.days.length+' '+(state.days.length===1?'day':'days')+'</div><div class="row">'+button('Island','close')+button('Hangar','shop')+button('Fly again','again','gold')+'</div></div>'+Sprites.markup(state.ride,state.gear,state.trail,'winner','Pip')+'<canvas id="party" width="1688" height="730"></canvas>'
+ main.innerHTML='<div class="rays"></div><div class="reward"><div class="medals">'+[0,1,2].map(i=>'<div style="--i:'+i+'">'+pic('star')+'</div>').join('')+'</div><h2>Flight complete!</h2><div class="stats">'+cards.map(([k,v],i)=>'<div style="--i:'+i+'">'+v+'<small>'+k+'</small></div>').join('')+'</div><div class="rewardLine">'+pic('coin')+earned+' &nbsp; · &nbsp; '+milestone+'</div><div class="row">'+(newRoute>0?button('New route','unlock','gold'):button('Island','close'))+button('Hangar','shop')+button('Fly again','again','gold')+'</div></div>'+Sprites.markup(state.ride,state.gear,state.trail,'winner',links.fox)+'<canvas id="party" width="1688" height="730"></canvas>'
  Sprites.refresh()
  finishSfx()
  ctx=$('#party').getContext('2d');ctx.scale(2,2)
@@ -223,10 +289,19 @@ document.addEventListener('click',e=>{
   case 'back':back();break
   case 'settings':settings();break
   case 'music':musicMenu();break
-  case 'track':chooseTrack(arg);musicMenu();break
+  case 'track':useBuiltIn(arg);musicMenu();break
   case 'file':$('#track').click();break
-  case 'enable':if($('#rt').value){let [h,m]=$('#rt').value.split(':');native.setReminder(Number(h)*60+Number(m))}break
-  case 'disable':native.setReminder(-1);break
+  case 'alerts':alerts();break
+  case 'profile':case 'feedback':{
+   const url=k==='profile'?links.x:links.feedback
+   if(native)native.openLink(url)
+   else window.open(url,'_blank','noopener,noreferrer')
+   break
+  }
+  case 'enable':saveAlerts();break
+  case 'disable':native.setReminders(false,'[]',false);break
+  case 'androidSettings':native.notificationSettings();break
+  case 'testAlert':$('#notice').textContent=native.testReminder()?'Sent. Check your notifications.':'Quiet from 10 pm to 8 am. Check Android permissions.';break
   case 'routines':selected=state.index;rounds=routine()[5];routines();$('.chosen').scrollIntoView({block:'nearest'});break
   case 'choose':selected=n;rounds=state.routines[n][5];routines();motion($('.trace'),[{opacity:.1},{opacity:1}]);break
   case 'minus':case 'plus':rounds=Math.max(1,Math.min(100,rounds+(k==='plus'?1:-1)));routines();break
@@ -238,18 +313,19 @@ document.addEventListener('click',e=>{
    f.dispatchEvent(new Event('input',{bubbles:true}));break
   }
   case 'new':case 'edit':editor(k==='new');break
+  case 'unlock':route=unlocks.indexOf(state.sessions);home();mapMenu();selectMap(route);break
   case 'maps':route=state.map;mapMenu();break
   case 'map':selectMap(n);break
-  case 'route':state.map=route;save();home();break
+  case 'route':if(unlocked(route)){state.map=route;save();home()}break
   case 'shop':cancelAnimationFrame(animID);tab=0;item=state.ride;shop();break
   case 'tab':tab=n;item=[state.ride,4,state.trail||5][n];shop();motion($('.fleet'),[{opacity:.2},{opacity:1}]);break
   case 'item':item=n;shop(b.querySelector('canvas').getBoundingClientRect());break
-  case 'buy':if(!state.owned.includes(item)&&state.coins>=prices[item]){state.coins-=prices[item];state.owned.push(item);save();shop()}break
+  case 'buy':if(!state.owned.includes(item)&&state.coins>=price(item)){state.coins-=price(item);state.owned.push(item);save();shop()}break
   case 'equip':if(state.owned.includes(item)){const s=slot(item);state[s]=state[s]===item?0:item;save();shop()}break
  }
  uiSfx(sound[k])
 })
-if(!study){home();chooseTrack(state.music)}
+if(!study){home();restoreTrack();native?.ready?.()}
 // Decode the large transparent route illustrations after the home screen paints.
 if(!study)window.addEventListener('load',()=>{
  const warm=async()=>{

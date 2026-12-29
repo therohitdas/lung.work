@@ -9,17 +9,26 @@ import android.view.*;
 import android.webkit.*;
 
 import java.io.*;
-import java.util.*;
+import android.provider.Settings;
+import android.net.Uri;
+import android.widget.Toast;
 
 
 public final class MainActivity extends Activity {
  private WebView web;
  private ValueCallback<android.net.Uri[]> picker;
- private int reminderTime;
+ private boolean ready,resumed,flightRequested,learn;
+ private String pendingTimes;
  private static final String ROOT="https://appassets.androidplatform.net/";
  private void js(String code){runOnUiThread(()->{if(web!=null)web.evaluateJavascript(code,null);});}
  @Override public void onCreate(Bundle state){
   super.onCreate(state);
+  if(state!=null){
+   pendingTimes=state.getString("pendingTimes");
+   learn=state.getBoolean("learn");
+   flightRequested=state.getBoolean("flightRequested");
+  }
+  flightRequested|=Reminder.takeFlight(this,getIntent());
   web=new WebView(this);
   web.setBackgroundColor(0xff071624);
   setContentView(web);
@@ -72,28 +81,106 @@ public final class MainActivity extends Activity {
   if(f)getWindow().getInsetsController().hide(WindowInsets.Type.systemBars());
  }
  @Override public void onBackPressed(){js("window.backAction?.()");}
- @Override protected void onResume(){super.onResume();js("window.returnToGame?.()");}
- @Override protected void onPause(){js("window.suspendFlight?.()");super.onPause();}
- @Override protected void onDestroy(){web.destroy();web=null;super.onDestroy();}
- private boolean allowed(String perm){return checkSelfPermission(perm)==PackageManager.PERMISSION_GRANTED;}
- public final class Controls {
-  @JavascriptInterface public void awake(boolean on){runOnUiThread(()->{if(web!=null)web.setKeepScreenOn(on);});}
-  @JavascriptInterface public void exit(){runOnUiThread(()->moveTaskToBack(true));}
-  @JavascriptInterface public int reminder(){return getSharedPreferences("timer",0).getInt("time",-1);}
-  @JavascriptInterface public void setReminder(int minutes){runOnUiThread(()->{
-   if(minutes< -1||minutes>=1440)return;
-   reminderTime=minutes;
-   if(minutes>=0&&Build.VERSION.SDK_INT>=33&&!allowed(Manifest.permission.POST_NOTIFICATIONS))requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},2);
-   else saveReminder();
-  });}
+ @Override protected void onSaveInstanceState(Bundle state){
+  state.putString("pendingTimes",pendingTimes);
+  state.putBoolean("learn",learn);
+  state.putBoolean("flightRequested",flightRequested);
+  super.onSaveInstanceState(state);
  }
- private void saveReminder(){
-  if(reminderTime>=0&&!getSystemService(NotificationManager.class).areNotificationsEnabled()){js("window.reminderStatus(false)");return;}
-  getSharedPreferences("timer",0).edit().putInt("time",reminderTime).apply();Reminder.schedule(this);js("window.reminderStatus(true)");
+ @Override protected void onNewIntent(Intent intent){
+  super.onNewIntent(intent);
+  setIntent(intent);
+  flightRequested|=Reminder.takeFlight(this,intent);
+  launchWhenReady();
+ }
+ private void launchWhenReady(){
+  if(!resumed||!ready||!flightRequested||web==null)return;
+  flightRequested=false;
+  js("window.flyFromReminder?.()");
+ }
+ @Override protected void onResume(){
+  super.onResume();
+  resumed=true;
+  Reminder.schedule(this);
+  js("window.returnToGame?.()");
+  launchWhenReady();
+ }
+ @Override protected void onPause(){
+  resumed=false;
+  js("window.suspendFlight?.()");
+  super.onPause();
+ }
+ @Override protected void onDestroy(){
+  Reminder.setFlying(this,false);
+  web.destroy();
+  web=null;
+  super.onDestroy();
+ }
+ private void openExternal(Intent intent){
+  try{startActivity(intent);}
+  catch(ActivityNotFoundException|SecurityException unavailable){
+   Toast.makeText(this,"No app could open this link.",Toast.LENGTH_SHORT).show();
+  }
+ }
+ public final class Controls {
+  @JavascriptInterface public void ready(){runOnUiThread(()->{ready=true;launchWhenReady();});}
+  @JavascriptInterface public void awake(boolean on){
+   runOnUiThread(()->{
+    if(web==null)return;
+    web.setKeepScreenOn(on);
+    Reminder.setFlying(MainActivity.this,on);
+   });
+  }
+  @JavascriptInterface public void exit(){runOnUiThread(()->moveTaskToBack(true));}
+  @JavascriptInterface public void completed(){Reminder.completed(MainActivity.this);}
+  @JavascriptInterface public int reminder(){return Reminder.firstTime(MainActivity.this);}
+  @JavascriptInterface public void setReminder(int minute){
+   if(minute==-1||ReminderPlan.open(minute))setReminders(minute!=-1,"["+minute+"]",false);
+  }
+  @JavascriptInterface public String reminders(){return Reminder.settings(MainActivity.this);}
+  @JavascriptInterface public boolean testReminder(){return Reminder.test(MainActivity.this);}
+  @JavascriptInterface public void setReminders(boolean enabled,String times,boolean adaptive){
+   runOnUiThread(()->{
+    if(enabled&&(times==null||Reminder.parse(times)==null)){js("window.reminderStatus?.(false)");return;}
+    if(enabled&&Build.VERSION.SDK_INT>=33&&checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED){
+     if(pendingTimes!=null)return;
+     pendingTimes=times;
+     learn=adaptive;
+     requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},2);
+    }else{
+     pendingTimes=null;
+     saveReminder(enabled,times,adaptive);
+    }
+   });
+  }
+  @JavascriptInterface public void notificationSettings(){
+   runOnUiThread(()->{
+    Reminder.ensureChannel(MainActivity.this);
+    boolean global=getSystemService(NotificationManager.class).areNotificationsEnabled();
+    Intent i=new Intent(global?Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS:Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+      .putExtra(Settings.EXTRA_APP_PACKAGE,getPackageName());
+    if(global)i.putExtra(Settings.EXTRA_CHANNEL_ID,Reminder.CHANNEL);
+    openExternal(i);
+   });
+  }
+  @JavascriptInterface public void openLink(String url){
+   // Never navigate the JS-enabled offline WebView to arbitrary remote content.
+   if("https://x.com/therohitdas".equals(url)||
+      "https://x.com/intent/post?text=%40therohitdas%20lung.work%20feedback%3A%20".equals(url))
+    runOnUiThread(()->openExternal(new Intent(Intent.ACTION_VIEW,Uri.parse(url))));
+  }
+ }
+ private void saveReminder(boolean on,String times,boolean adaptive){
+  boolean ok=Reminder.save(this,on,times,adaptive);
+  js("window.reminderStatus?.("+ok+")");
  }
  @Override public void onRequestPermissionsResult(int req,String[] p,int[] results){
   super.onRequestPermissionsResult(req,p,results);
-
-  if(req==2)saveReminder();
+  if(req==2&&pendingTimes!=null){
+   String requested=pendingTimes;
+   pendingTimes=null;
+   if(results.length>0&&results[0]==PackageManager.PERMISSION_GRANTED)saveReminder(true,requested,learn);
+   else js("window.reminderStatus?.(false)");
+  }
  }
 }

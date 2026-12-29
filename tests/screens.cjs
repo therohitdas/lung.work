@@ -6,11 +6,11 @@ const p=await browser.newPage({viewport:{width:844,height:390}})
 const errors=[]
 p.on('pageerror',e=>{errors.push(e.message);console.log('error',e.message)});p.on('console',m=>{if(m.type()==='error')console.log(m.text())})
 const click=async k=>p.locator('[data-action="'+k+'"]:visible').last().click({timeout:2200}),wait=t=>p.waitForTimeout(t)
-const folder=process.env.SHOTS||'docs/flight03';fs.mkdirSync(folder,{recursive:true})
+const folder=process.env.SHOTS||'test-results/screens';fs.mkdirSync(folder,{recursive:true})
 const snap=async n=>{await wait(320);await p.screenshot({path:folder+'/'+n+'.png'})}
 await p.goto(pathToFileURL(path.resolve('app/index.html')).href)
 await p.evaluate(()=>Promise.all([soundsReady,document.fonts.ready]))
-await snap('home');await click('maps');await click('map:1');await snap('map');await click('route')
+await snap('home');await click('maps');await click('map:1');await snap('map');assert.ok(await p.locator('[data-action=route]').isDisabled());await click('map:0');await click('route')
 await click('settings');await snap('settings');await click('music');await snap('music');await click('back');await click('back');await wait(220)
 await click('shop');await click('item:1');await snap('hangar');await click('back');await wait(220)
 await click('routines');await click('choose:1');await snap('routines')

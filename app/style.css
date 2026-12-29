@@ -198,3 +198,29 @@ dialog.maps .heading h2{font-size:4.7cqw}
 .maps .dest[aria-pressed=true] span{color:#062237;background:#ffd162;border-color:#ffed9a;text-shadow:none}
 .maps .routePlate{bottom:4%;left:3.5%;right:3.5%;padding:.95cqw 1.2cqw .95cqw 2cqw;font:3cqw Pixel}
 .maps .routePlate button{padding:.85cqw 2.4cqw}
+.storageWarning{position:absolute;top:20%;left:4%;padding:5px 10px;background:#062336;font:2.4vw Pixel}
+.maps .locked img{opacity:.8;filter:saturate(.63)}
+.maps .locked i{display:inline-block;position:relative;margin-right:.9cqw;background:currentColor;width:1.6cqw;height:1.25cqw;border-radius:.2cqw}
+.maps .locked i:after{position:absolute;content:'';height:.9cqw;width:.8cqw;border:.24cqw solid currentColor;bottom:90%;left:.16cqw;border-radius:.6cqw .6cqw 0 0}
+.maps .routePlate button:disabled{background:#143549;color:#ffdc92;box-shadow:none;border-color:#416777;opacity:1}
+.rewardLine{white-space:nowrap;font-size:min(3.05vw,6.5vh)}
+.social{gap:.75cqw}
+dialog .social button{font-size:2.45cqw;flex:1;white-space:nowrap;padding:.8cqw .55cqw}
+dialog .alertBody{display:flex;flex-direction:column;justify-content:space-between;gap:.75cqw}
+.slotGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1cqw}
+.slot{display:flex;flex-direction:column;gap:.55cqw}
+.slot label,.adaptive label{display:flex;align-items:center;gap:.55cqw}
+.slot [type=time]{width:100%;padding:.45cqw .8cqw;font-size:2.8cqw;min-width:0}
+.slot [type=time]:disabled{opacity:.48}
+.slot small{font-size:2cqw;color:#9ae9e1}
+.slot small:empty{display:none}
+.adaptive{display:flex;align-items:center;justify-content:space-between}
+.adaptive .mini{font-size:2.24cqw}
+#notice{color:#ffda79}
+.reminderButtons .gold{margin-left:auto}
+dialog .onPhone{display:flex;align-items:center;gap:3cqw;line-height:1.05}
+.onPhone img{width:21cqw;border-radius:4cqw}
+.onPhone h3{font-size:4.4cqw;color:#ffd162}
+.onPhone p{margin-top:1cqw}
+.onPhone a{display:inline-block;text-decoration:none;margin-top:1.5cqw;padding:1.2cqw 2cqw;border-radius:.8cqw}
+#musicInfo{overflow-wrap:anywhere;max-width:49cqw;font-size:2.2cqw}

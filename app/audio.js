@@ -86,3 +86,49 @@ function chooseTrack(k,file){
  s.src=localUrl||'assets/'+urls[k]+'.mp3'
  audioOn()
 }
+
+// One local soundtrack per install. Clone the bytes while the file picker
+// grant is live so Android does not need a persistent storage permission.
+function trackStore(action,value){
+ return new Promise((resolve,reject)=>{
+  const request=indexedDB.open('windmill.audio',1)
+  request.onupgradeneeded=()=>request.result.createObjectStore('tracks')
+  request.onerror=()=>reject(request.error)
+  request.onsuccess=()=>{
+   const db=request.result
+   const tx=db.transaction('tracks',action==='get'?'readonly':'readwrite')
+   const store=tx.objectStore('tracks')
+   const op=action==='put'?store.put(value,'custom'):store[action]('custom')
+   tx.oncomplete=()=>{db.close();resolve(op.result)}
+   tx.onabort=()=>{db.close();reject(tx.error)}
+  }
+ })
+}
+let trackVersion=0
+async function restoreTrack(){
+ if(state.music!=='local'){chooseTrack(state.music);return}
+ const v=++trackVersion
+ const file=await trackStore('get').catch(()=>null)
+ if(v!==trackVersion)return
+ if(file)chooseTrack('local',file)
+ else chooseTrack('propeller')
+}
+async function importTrack(file){
+ const v=++trackVersion
+ chooseTrack('local',file)
+ try{
+  const copy=new File([await file.arrayBuffer()],file.name,{type:file.type})
+  if(v!==trackVersion)return
+  await trackStore('put',copy)
+  if(v!==trackVersion)return
+  state.music='local';save()
+  if($('#musicInfo'))$('#musicInfo').textContent=file.name+' · saved on this device'
+ }catch{
+  if(v===trackVersion&&$('#musicInfo'))$('#musicInfo').textContent='Playing for this session. Could not save this file.'
+ }
+}
+function useBuiltIn(k){
+ ++trackVersion
+ if(musicKey==='local'||state.music==='local')trackStore('delete').catch(()=>{})
+ chooseTrack(k)
+}

@@ -133,7 +133,7 @@ async function start(r=state.routines[state.index]){
 function pause(){
  if(!playing||paused)return
  paused=true;cancelAnimationFrame(raf);stopHits();song?.pause();awake(false)
- panel('pause','Paused','<div class="pauseBody"><div class="big">'+duration(Math.ceil(total-Math.max(0,elapsed)))+' left</div><p>End now to leave without a completion stamp.</p><div class="row">'+button('End session','end')+button('Resume','resume','gold')+'</div></div>')
+ panel('pause','Paused','<div class="pauseBody"><div class="big">'+duration(Math.ceil(total-Math.max(0,elapsed)))+' left</div><p>End early to leave without coins or route progress.</p><div class="row">'+button('End session','end')+button('Resume','resume','gold')+'</div></div>')
 }
 function resume(){
  if(!paused||!playing||suspended)return
@@ -143,7 +143,10 @@ function finish(){
  if(!playing)return
  playing=false;cancelAnimationFrame(raf);awake(false)
  const today=date(),fresh=!state.days.includes(today)
- if(fresh){state.days.push(today);state.coins+=8}
+ if(fresh)state.days.push(today)
+ state.coins+=reward
  state.sessions++;save()
- results(fresh)
+ if(!study)native?.completed?.()
+ const next=unlocks.indexOf(state.sessions)
+ results(next===state.legacyMap?-1:next)
 }
