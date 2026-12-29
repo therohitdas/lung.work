@@ -42,7 +42,7 @@ The test checks the sitemap, metadata, page widths, local references, prompt suc
 
 ## Playable links and agent discovery
 
-Edit `skills/lung-work/SKILL.md` when the link grammar changes. The build publishes this one file at `/skills.md`, `/skill.md` and `/SKILL.md`, in a ZIP and under both discovery directories. [The discovery index](https://lung.work/.well-known/agent-skills/index.json) includes a SHA-256 digest. [The legacy index](https://lung.work/.well-known/skills/index.json) lists files. The [agent overview](https://lung.work/llms.txt) points to the presets and primary pages. Test discovery without installing anything.
+Edit `skills/breathing-exercises/SKILL.md` when the link grammar changes. The build publishes this one file at `/skills.md`, `/skill.md` and `/SKILL.md`, in a ZIP and under both discovery directories. [The discovery index](https://lung.work/.well-known/agent-skills/index.json) includes a SHA-256 digest. [The legacy index](https://lung.work/.well-known/skills/index.json) lists files. The [agent overview](https://lung.work/llms.txt) points to the presets and primary pages. Test discovery without installing anything.
 
 ```sh
 npx skills add http://127.0.0.1:8151 --list

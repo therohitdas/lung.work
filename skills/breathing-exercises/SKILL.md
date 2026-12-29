@@ -1,5 +1,5 @@
 ---
-name: lung-work
+name: breathing-exercises
 description: Use for guided breathing, breathwork or a quick breathing game when someone feels anxious, nervous or stressed, needs to refocus or can't sleep.
 ---
 

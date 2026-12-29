@@ -8,7 +8,7 @@ Take Kito the flying fox out for a flight. Follow the rising path as you breathe
 
 ## Share a flight
 
-Open [one minute of Easy](https://lung.work/play/?preset=easy), [three rounds of Box](https://lung.work/play/?preset=box&rounds=3) or [a custom rhythm](https://lung.work/play/?inhale=3.5&exhale=4&rounds=8). Use **Routines → Copy link** to share a preview. [Install the agent skill](https://lung.work/agents/) or [read the instructions](skills/lung-work/SKILL.md) to make links in chat.
+Open [one minute of Easy](https://lung.work/play/?preset=easy), [three rounds of Box](https://lung.work/play/?preset=box&rounds=3) or [a custom rhythm](https://lung.work/play/?inhale=3.5&exhale=4&rounds=8). Use **Routines → Copy link** to share a preview. [Install the agent skill](https://lung.work/agents/) or [read the instructions](skills/breathing-exercises/SKILL.md) to make links in chat.
 
 ## Play
 

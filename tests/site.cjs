@@ -130,8 +130,8 @@ fs.mkdirSync(folder,{recursive:true})
   await open('/agents/')
   await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.copiedText=text}}}))
   await p.locator('#install-copy').click()
-  assert.equal(await p.evaluate(()=>window.copiedText),'npx skills add https://lung.work --skill lung-work')
-  const skill=fs.readFileSync('skills/lung-work/SKILL.md','utf8')
+  assert.equal(await p.evaluate(()=>window.copiedText),'npx skills add https://lung.work --skill breathing-exercises')
+  const skill=fs.readFileSync('skills/breathing-exercises/SKILL.md','utf8')
   const digest=require('node:crypto').createHash('sha256').update(skill).digest('hex')
   const index=await p.evaluate(()=>fetch('/.well-known/agent-skills/index.json').then(r=>r.json()))
   assert.equal(index.skills[0].digest,'sha256:'+digest)
@@ -139,7 +139,9 @@ fs.mkdirSync(folder,{recursive:true})
   assert.equal(index.skills[0].description,description)
   const legacy=await p.evaluate(()=>fetch('/.well-known/skills/index.json').then(r=>r.json()))
   assert.equal(legacy.skills[0].description,description)
-  for(const url of ['/skills.md',index.skills[0].url,'/.well-known/skills/lung-work/SKILL.md']){
+  for(const catalog of [index,legacy])assert.deepEqual(catalog.skills.map(entry=>entry.name),['breathing-exercises'])
+  assert.equal(await p.locator('a[download]').getAttribute('href'),'/breathing-exercises.zip')
+  for(const url of ['/skills.md',index.skills[0].url,'/.well-known/skills/breathing-exercises/SKILL.md']){
    assert.equal(await p.evaluate(link=>fetch(link).then(r=>r.text()),url),skill)
   }
   // Every preset in the public skill must match the game, gallery and screenshot.
