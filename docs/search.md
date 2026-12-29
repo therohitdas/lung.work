@@ -11,6 +11,8 @@ The [audience notes](audience.md) explain the competitor sample, likely question
 | 4–4–4–4 box breathing timer | [Box](https://lung.work/guides/box-breathing-timer/) | See both pauses and why four rounds last 64 seconds |
 | Custom inhale, hold and exhale times | [Editor](https://lung.work/guides/custom-breathing-timer/) | Build an exact minute in half-second steps |
 | Offline breathing app without login | [Android](https://lung.work/guides/android-breathing-game/) | Compare saves, permissions, package signing and update choices |
+| Compare six breathing patterns | [Flight times](https://lung.work/guides/breathing-patterns/) | Choose by length and holds, then preview a flight |
+| Share a rhythm from an AI assistant | [Agent skill](https://lung.work/agents/) | Get a short, playable URL |
 | A quiet evening reminder | [Night](https://lung.work/guides/quiet-breathing-reminders/) | Separate game sound from Android alert sound |
 
 Avoid promising relief, sleep or medical outcomes. Describe what actually happens when someone taps a control. Keep the main page focused on play, and the guides focused on one question each.
@@ -19,7 +21,7 @@ Avoid promising relief, sleep or medical outcomes. Describe what actually happen
 
 - The build puts the opening answer, supporting details, internal links, source links and real screenshots in HTML before JavaScript runs. This follows [Google’s guidance on generative AI search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
 - The game and site use VideoGame and WebSite data. The guides include [Article metadata](https://developers.google.com/search/docs/appearance/structured-data/article) with the project as author. There are no invented reviews or ratings. [Google’s app results](https://developers.google.com/search/docs/appearance/structured-data/software-app) require a rating or review for eligibility.
-- Use [canonical URLs in the sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap). Preset fragments share the game URL. Check the edge copy of robots.txt after a deploy because Cloudflare can prepend its own signals or serve cached rules. The intended search crawlers include Googlebot, Bingbot and [OAI-SearchBot](https://developers.openai.com/api/docs/bots/). Training and search are separate settings.
+- Use [canonical URLs in the sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap). Preset, custom and fragment links share the game canonical URL. Check the edge copy of robots.txt after a deploy because Cloudflare can prepend its own signals or serve cached rules. The intended search crawlers include Googlebot, Bingbot and [OAI-SearchBot](https://developers.openai.com/api/docs/bots/). Training and search are separate settings.
 - Check coverage in the verified Google Search Console and Bing Webmaster Tools properties when access is available. Submit https://lung.work/sitemap.xml and inspect the homepage plus the guides. After four weeks compare clicks, impressions, query language and landing pages. Test a fixed set of the questions above in answer engines and record linked sources with the date. A small sample is directional only. Keep game saves private.
 
 ## Editing and testing
@@ -37,3 +39,25 @@ SITE_URL=https://lung.work node tests/site.cjs
 ```
 
 The test checks the sitemap, metadata, page widths, local references, prompt success and fallback, and preset previews. It uses a disposable browser with a simulated clipboard. Check actual index coverage separately. Update the expected page count and guide list when adding articles.
+
+## Playable links and agent discovery
+
+Edit `skills/lung-work/SKILL.md` when the link grammar changes. The build publishes this one file at `/skills.md`, `/skill.md` and `/SKILL.md`, in a ZIP and under both discovery directories. [The discovery index](https://lung.work/.well-known/agent-skills/index.json) includes a SHA-256 digest. [The legacy index](https://lung.work/.well-known/skills/index.json) lists files. The [agent overview](https://lung.work/llms.txt) points to the presets and primary pages. Test discovery without installing anything.
+
+```sh
+npx skills add http://127.0.0.1:8151 --list
+npx skills add https://lung.work --list
+```
+
+Keep the supported phases, half-second steps, limits and default times in sync with `app/share.js`, `app/game.js`, `site/agents.html` and the comparison guide. Shared previews never start a flight or change a pin. The URL carries public timing and optional temporary night and mute settings.
+
+## Browser performance
+
+Run `bash scripts/web-images.sh` after updating game art, sprite frames or captures. This uses cwebp, Chrome and the project’s Playwright dependency. Commit the generated files in `site/images`. The production build uses Python to bundle the game, switch to compressed art and extract the original sound effects into a separate WAV. Offline builds keep the embedded recording.
+
+Run the following against the staged or live host. Check the homepage, /play/ and /agents/ with both defaults and `--preset=desktop`. Include the comparison guide after changing the article template.
+
+```sh
+npx lighthouse@13.9.1 https://lung.work/ --chrome-flags="--headless=new --mute-audio" --output=html --output-path=/tmp/lung-mobile.html
+npx lighthouse@13.9.1 https://lung.work/ --preset=desktop --chrome-flags="--headless=new --mute-audio" --output=html --output-path=/tmp/lung-desktop.html
+```

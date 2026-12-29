@@ -1,0 +1,15 @@
+/* Web timing links share the same preview and controls as My routines. */
+.routines .sharedPilot{position:absolute;left:3%;width:41%;top:20%;bottom:5%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.7cqw;text-align:center}
+.sharedPilot canvas{height:19cqw;max-width:100%;object-fit:contain}
+.routines .sharedPilot p{font-size:2.9cqw;line-height:1.12;max-width:31cqw}
+.routines .sharedPilot+.routine .trace{height:5.8cqw}
+.routines .sharedTiming{display:grid;grid-template-columns:1fr 1fr;gap:.6cqw 1.2cqw}
+.sharedTiming span{display:flex;justify-content:space-between;gap:.5cqw;background:#031a2b;padding:.54cqw 1cqw;border-radius:.5cqw}
+.sharedTiming b{color:#ffda79;font-weight:400}
+.routines .shareButtons button{min-width:11cqw}
+.routines .linkError{position:absolute;top:23%;inset-inline:12%;display:grid;justify-items:center;gap:3cqw;text-align:center;font:3.6cqw/1.15 Pixel}
+dialog.manualCopy{height:fit-content;width:min(87vw,720px);max-height:95vh;padding:0;border:2px solid var(--edge);border-radius:9px;background:#062135}
+.manualCopy form{display:grid;gap:3cqw;padding:4cqw}
+.manualCopy label{display:grid;gap:2cqw;font-size:max(21px,5cqw)}
+.manualCopy input{user-select:text;-webkit-user-select:text;width:100%;font:16px system-ui}
+.manualCopy button{font-size:max(23px,4cqw);min-height:46px}

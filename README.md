@@ -6,6 +6,10 @@ Take Kito the flying fox out for a flight. Follow the rising path as you breathe
 
 ![Kito flying through Cherry Orchard](media/cherry.png)
 
+## Share a flight
+
+Open [one minute of Easy](https://lung.work/play/?preset=easy), [three rounds of Box](https://lung.work/play/?preset=box&rounds=3) or [a custom rhythm](https://lung.work/play/?inhale=3.5&exhale=4&rounds=8). Use **Routines → Copy link** to share a preview. [Install the agent skill](https://lung.work/agents/) or [read the instructions](skills/lung-work/SKILL.md) to make links in chat.
+
 ## Play
 
 - Your first flight starts with **Easy**. Breathe in for 4 seconds and out for 6, with no holds. Six rounds take one minute after the countdown. Existing players keep their pinned timing.

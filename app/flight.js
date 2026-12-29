@@ -40,41 +40,44 @@ function makeLoot(r,random=Math.random){
  }
  return items
 }
-function phaseAt(t){
- if(t<=0)return {i:0,y:265,left:flight[1],round:0}
- if(t>=total)return {i:2,y:265,left:0,round:flight[5]-1}
+function phaseAt(t,scale=1){
+ if(t<=0)return {i:0,y:265*scale,left:flight[1],round:0}
+ if(t>=total)return {i:2,y:265*scale,left:0,round:flight[5]-1}
  const round=Math.floor(t/period),local=t-round*period,q=plan.find(p=>local<p.end)
  const f=(local-q.start)/q.len
- return {i:q.i,round,y:265-151*[f,1,1-f,0][q.i],left:q.end-local}
+ return {i:q.i,round,y:(265-151*[f,1,1-f,0][q.i])*scale,left:q.end-local}
 }
 function terrain(t){
  Scenery.paint(ctx,state.map,state.reduced?0:Math.max(0,t))
 }
 function draw(t){
- const unit=W*3.2/Math.max(period,21),cx=W*.385,p=phaseAt(t),cy=p.y,time=Math.max(t,0)
- ctx.clearRect(0,0,W,H);terrain(t)
+ // Fit the route to the viewport while retaining square sprite pixels.
+ const height=ctx.canvas.height/2,scale=height/H,at=time=>phaseAt(time,scale)
+ const unit=W*3.2/Math.max(period,21),cx=W*.385,p=at(t),cy=p.y,time=Math.max(t,0)
+ ctx.clearRect(0,0,W,height)
+ ctx.save();ctx.translate(0,height-H);terrain(t);ctx.restore()
  for(let i=0;i<35&&!state.reduced;i++){
   const x=((rand(i)*W-time*unit*(.1+rand(i+11)*.38))%W+W)%W
-  ctx.globalAlpha=.55;spark(x,67+rand(i+200)*254,1+rand(i+130)*2,'#ffedbf',i%7===0)
+  ctx.globalAlpha=.55;spark(x,(67+rand(i+200)*254)*scale,1+rand(i+130)*2,'#ffedbf',i%7===0)
  }
  ctx.globalAlpha=1
  for(let future of [false,true]){
   let left=future?cx:-5,right=future?W+5:cx
-  ctx.beginPath();ctx.moveTo(left,phaseAt(t+(left-cx)/unit).y)
+  ctx.beginPath();ctx.moveTo(left,at(t+(left-cx)/unit).y)
   const a=t+(left-cx)/unit,b=t+(right-cx)/unit
   for(let round=Math.max(0,Math.floor(a/period));round<=Math.min(flight[5]-1,Math.floor(b/period));round++)
-   for(let part of plan){const q=round*period+part.start;if(q>a&&q<b)ctx.lineTo(cx+(q-t)*unit,phaseAt(q).y)}
-  ctx.lineTo(right,phaseAt(b).y);ctx.strokeStyle='#02182c99';ctx.lineWidth=7;ctx.stroke()
+   for(let part of plan){const q=round*period+part.start;if(q>a&&q<b)ctx.lineTo(cx+(q-t)*unit,at(q).y)}
+  ctx.lineTo(right,at(b).y);ctx.strokeStyle='#02182c99';ctx.lineWidth=7;ctx.stroke()
   ctx.lineWidth=3;ctx.strokeStyle=future?'#c4f9f2':'#79ffdf';ctx.setLineDash(future?[9,8]:[]);ctx.stroke();ctx.setLineDash([])
  }
  const tail=state.trail===6?'#ff807a':state.trail===5?'#9dfffd':'#ffdf77'
  for(let i=0;i<(state.reduced?10:90);i++){
-  let z=(rand(i)+time*.75)%1,x=cx-31-z*unit*1.86,y=phaseAt(t-z*1.86).y+10+(rand(i+44)-.5)*(14+40*z)+Math.sin(10*z+i)*6
+  let z=(rand(i)+time*.75)%1,x=cx-31-z*unit*1.86,y=at(t-z*1.86).y+10+(rand(i+44)-.5)*(14+40*z)+Math.sin(10*z+i)*6
   ctx.globalAlpha=1-z;spark(x,y,2+rand(i)*4,i%3?tail:'#fff7d2',i%6===0)
  }
  ctx.globalAlpha=1
  for(let i=Math.max(0,hitIndex-5);i<loot.length;i++){
-  const q=loot[i],d=q.t-t,x=cx+unit*d+29,y=phaseAt(q.t).y
+  const q=loot[i],d=q.t-t,x=cx+unit*d+29,y=at(q.t).y
   if(x>W+35)break
   if(d>0){
    const s=Math.min(32,unit*.274)
@@ -89,7 +92,7 @@ function draw(t){
  if(state.ride)ctx.drawImage(vehicle,-63,-41,112,71)
  else ctx.drawImage(vehicle,-51,-36,96,68)
  ctx.restore()
- if(t<0)text(String(Math.max(1,Math.floor(t)+4)),W/2,235,185,'#ffd162')
+ if(t<0)text(String(Math.max(1,Math.floor(t)+4)),W/2,235+(height-H)/2,185,'#ffd162')
 }
 function remaining(t){
  const step=flight.slice(1,5).some(n=>n%1)?2:1
@@ -128,6 +131,7 @@ async function start(r=state.routines[state.index]){
  main.className='flight';main.style.setProperty('--art','url(assets/flight.png)')
  main.innerHTML='<canvas id="field" width="1688" height="730"></canvas><header><div class="clock"><span id="timer"></span><small id="count"></small></div>'+toolsBar(true)+'</header><div id="cue"></div>'
  ctx=$('#field').getContext('2d');ctx.scale(2,2);ctx.imageSmoothingEnabled=false
+ window.FlightDisplay?.fit(ctx.canvas)
  elapsed=-3;playing=true;paused=false;origin=performance.now()+3000;awake(true);audioOn();frame()
 }
 function pause(){

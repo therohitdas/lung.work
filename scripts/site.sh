@@ -7,11 +7,14 @@ mkdir -p dist
 work=$(mktemp -d dist/build.XXXXXX)
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/public/play" "$work/public/media"
-cp site/{index.html,site.css,site.js} "$work/public/"
+cp -R site/images "$work/public/"
+cp site/{index.html,site.css,site.js,install.js} "$work/public/"
 cp app/*.js app/*.html app/*.css "$work/public/play/"
 cp -R app/assets "$work/public/play/assets"
 cp media/*.mp4 media/*.png "$work/public/media/"
-python3 scripts/pages.py "$work/public"
+for script in web-assets pages agent-pages skill_discovery; do
+  python3 "scripts/$script.py" "$work/public"
+done
 cp "$apk" "$work/public/lung-work.apk"
 git archive --format=zip --prefix=lung-work/ -o "$work/public/lung-work-source.zip" HEAD
 echo "$(git rev-parse HEAD)" > "$work/public/revision.txt"

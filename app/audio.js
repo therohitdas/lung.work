@@ -1,11 +1,31 @@
 'use strict'
-const ac=new AudioContext(), effectsOut=ac.createGain(), live=new Set()
-const limiter=ac.createDynamicsCompressor()
-limiter.threshold.value=-7;limiter.ratio.value=8;limiter.attack.value=.003
-effectsOut.connect(limiter).connect(ac.destination)
-function unpack(b64){return ac.decodeAudioData(Uint8Array.from(atob(b64),c=>c.charCodeAt()).buffer)}
+const live=new Set()
+let ac,effectsOut,soundsReady
 let sheet,focus=false,suspended=false,duckTimer,localUrl='',musicKey='',song=null
-const soundsReady=unpack(fxData).then(buf=>sheet=buf)
+function openOutput(){
+ if(ac)return
+ ac=new AudioContext()
+ effectsOut=ac.createGain()
+ const limiter=ac.createDynamicsCompressor()
+ limiter.threshold.value=-7;limiter.ratio.value=8;limiter.attack.value=.003
+ effectsOut.connect(limiter).connect(ac.destination)
+}
+function prepareSound(){
+ if(soundsReady)return
+ // Decoding needs no live audio output and can finish before the first tap.
+ const decoder=ac||new OfflineAudioContext(1,1,44100)
+ const bytes=fxData ? Promise.resolve(Uint8Array.from(atob(fxData),c=>c.charCodeAt()).buffer)
+   : fetch('assets/effects.wav',{priority:'low'}).then(res=>res.arrayBuffer())
+ soundsReady=bytes.then(data=>decoder.decodeAudioData(data)).then(buf=>sheet=buf).catch(()=>null)
+}
+// The browser's portrait prompt needs no audio. Warm the cues once ready to fly.
+if(fxData){openOutput();prepareSound()}
+else{
+ const wide=matchMedia('(orientation: landscape)')
+ function warm(){if(wide.matches)prepareSound()}
+ window.addEventListener('load',warm,{once:true})
+ wide.addEventListener('change',warm)
+}
 const tracks={propeller:'Propeller Club',drift:'Windmill Drift',run:'Cloudberry Run',off:'Off'}
 const urls={propeller:'propeller',drift:'windmill-drift',run:'cloudberry-run'}
 function stopHits(){
@@ -13,7 +33,7 @@ function stopHits(){
  live.clear()
 }
 function playCut(buffer,index,key,rate=1,vol=1,delay=0,max=.0){
- if(!buffer||state.muted||suspended||!focus||vol<=0)return
+ if(!ac||!buffer||state.muted||suspended||!focus||vol<=0)return
  const src=ac.createBufferSource(),g=ac.createGain(),[at,len]=index[key]
  const t=ac.currentTime+delay,d=max?Math.min(len/rate,max):len/rate
  src.buffer=buffer;src.playbackRate.value=rate
@@ -62,11 +82,15 @@ function duck(ms){
  clearTimeout(duckTimer);song.volume=state.mix*.004
  duckTimer=setTimeout(()=>{if(song)song.volume=state.mix/100},ms)
 }
-function audioOn(){
+function audioOn(event){
  if(suspended||state.muted||document.hidden)return
  // Chromium manages audio focus for media in this WebView.
  focus=true
- if(ac.state==='suspended')ac.resume().catch(()=>{})
+ if(ac||event?.isTrusted||navigator.userActivation?.hasBeenActive){
+  openOutput()
+  prepareSound()
+  if(ac.state==='suspended')ac.resume().catch(()=>{})
+ }
  if(song&&song.paused&&!(playing&&paused))song.play().catch(e=>{if(e.name!=='NotAllowedError'&&e.name!=='AbortError')showMusicError()})
 }
 function audioOff(){
@@ -83,6 +107,7 @@ function chooseTrack(k,file){
  const s=song=new Audio()
  s.loop=true;s.volume=state.mix/100;s.title=file?.name||tracks[k]
  s.onerror=()=>{if(s===song)showMusicError()}
+ if(!localUrl&&!window.Pilot)s.preload='none'
  s.src=localUrl||'assets/'+urls[k]+'.mp3'
  audioOn()
 }

@@ -18,10 +18,6 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const motion = byId('motion')
 const pilot = document.querySelector('.pilot')
 const trail = pilot.querySelector('.trail')
-const canvas = document.createElement('canvas')
-const ctx = canvas.getContext('2d')
-let ticking = 0
-let inView = true
 let moving = !reduced.matches
 for (let n = 0; n < 22; n++) {
   const particle = document.createElement('b')
@@ -31,38 +27,16 @@ for (let n = 0; n < 22; n++) {
   particle.style.setProperty('--delay', -n * .31 + 's')
   trail.append(particle)
 }
-function animate() {
-  clearTimeout(ticking)
-  if (!inView || !moving || document.hidden || typeof Sprites === 'undefined') return
-  const pose = Sprites.frame(0, 0, 0, performance.now() / 1000)
-  if (!canvas.isConnected) {
-    canvas.width = pose.width
-    canvas.height = pose.height
-    pilot.querySelector('img').replaceWith(canvas)
-  }
-  ctx.clearRect(0, 0, canvas.width, canvas.height)
-  ctx.drawImage(pose, 0, 0)
-  ticking = setTimeout(animate, 83)
-}
 function setMotion(on) {
   moving = on
   pilot.classList.toggle('moving', on)
   motion.setAttribute('aria-label', on ? 'Pause animation' : 'Play animation')
   motion.querySelector('use').setAttribute('href', on ? '#pause' : '#play')
-  animate()
 }
 setMotion(moving)
 motion.hidden = false
 motion.addEventListener('click', () => setMotion(!moving))
 reduced.addEventListener('change', () => setMotion(!reduced.matches))
-document.addEventListener('visibilitychange', animate)
-if ('IntersectionObserver' in window) {
-  new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting
-    animate()
-  }).observe(pilot)
-}
-
 const clip = byId('clip')
 const routes = document.querySelectorAll('[data-route]')
 function playClip() {
@@ -73,7 +47,7 @@ for (const button of routes) button.addEventListener('click', () => {
   for (const other of routes) other.setAttribute('aria-pressed', String(button === other))
   const path = './media/' + button.dataset.route
   clip.setAttribute('aria-label', button.textContent + ' climb')
-  clip.poster = path + '.png'
+  clip.poster = '/images/' + button.dataset.route + '-poster.webp'
   clip.src = path + '.mp4'
   clip.play().catch(() => {})
 })

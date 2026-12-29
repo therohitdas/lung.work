@@ -30,7 +30,7 @@ if(!maps[state.map]||!unlocked(state.map))state.map=0
 state.revision=4
 function save(){
  if(study||!storageOK)return
- try{localStorage.setItem(saveKey,JSON.stringify(state))}catch{storageOK=false}
+ try{localStorage.setItem(saveKey,JSON.stringify(window.FlightLinks?.forSave(state)??state))}catch{storageOK=false}
 }
 save()
 const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -45,6 +45,8 @@ const check=(text,k)=>'<label><input type="checkbox" data-setting="'+k+'" '+(sta
 const svgFilters='<svg width="0" height="0" style="position:absolute"><defs><filter id="red" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".75 .3 .2 0 .06  .12 .2 .04 0 0  .075 .16 .03 0 0  0 0 0 1 0"/></filter></defs></svg>'
 document.body.insertAdjacentHTML('afterbegin',svgFilters)
 const icons={
+ fullscreen:'M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5',
+ compact:'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5',
  settings:'M10 2h4l1 3 3 1 3-1 2 4-3 2v3l2 2-2 4-4-1-2 1v2h-4l-1-3-3-1-3 1-2-4 3-2v-3L2 8l2-4 4 2 2-1ZM16 12a4 4 0 1 0-8 0 4 4 0 0 0 8 0',
  night:'M19 16A9 9 0 0 1 8 4a9 9 0 1 0 11 12Z',
  day:'M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',
@@ -53,7 +55,7 @@ const icons={
  back:'M14 5l-7 7 7 7M7 12h15',pause:'M6 4h3v16H6ZM15 4h3v16h-3Z'
 }
 const icon=(key,name,action=key)=>'<button class="icon" aria-label="'+name+'" title="'+name+'" data-action="'+action+'"><svg viewBox="0 0 24 24" width="25" height="25" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round"><path d="'+icons[key]+'"/></svg></button>'
-const toolsBar=inFlight=>'<div class="row controls">'+icon(state.night?'day':'night',state.night?'Day mode':'Night mode','night')+icon(state.muted?'quiet':'sound',state.muted?'Unmute':'Mute','sound')+(inFlight?icon('pause','Pause'):icon('settings','Settings'))+'</div>'
+const toolsBar=inFlight=>'<div class="row controls">'+(window.FlightDisplay?.button()||'')+icon(state.night?'day':'night',state.night?'Day mode':'Night mode','night')+icon(state.muted?'quiet':'sound',state.muted?'Unmute':'Mute','sound')+(inFlight?icon('pause','Pause'):icon('settings','Settings'))+'</div>'
 function colors(){
  document.body.classList.toggle('night',state.night)
  document.body.classList.toggle('reduced',state.reduced)
@@ -141,12 +143,28 @@ function shop(from){
   motion(img,[{transformOrigin:'0 0',transform:'translate('+(from.x-end.x)+'px,'+(from.y-end.y)+'px) scale('+from.height/end.height+')'},{transformOrigin:'0 0',transform:'none'}],300)
  }
 }
+// Keep incoming timers out of the player's saved routine array.
+let linkedRoutine=null
+const selectedRoutine=()=>linkedRoutine||state.routines[selected]
 function routines(){
- const [name,a,h,e,r]=state.routines[selected],s=a+h+e+r
+ const [name,a,h,e,r]=selectedRoutine(),s=a+h+e+r
  const pts=[]
  for(let i=0;i<2;i++){let x=3+i*167;pts.push([x,64],[x+a/s*167,11],[x+(a+h)/s*167,11],[x+(s-r)/s*167,64],[x+167,64])}
- const tiles=state.routines.map(([nm,...times],i)=>button(emblem(i)+'<span>'+esc(nm)+'<br><span class="mini">'+(i===state.index?'Pinned':times.slice(0,4).filter(Boolean).join(' · '))+'</span></span>','choose:'+i,i===selected?'chosen':'')).join('')
- panel('routines','My routines','<div class="routes scroll">'+tiles+'</div><div class="plate routine"><div class="spread"><span class="big">'+esc(name)+'</span>'+button('Edit','edit')+'</div><svg class="trace" viewBox="0 0 340 74"><polyline fill="none" stroke="#80ffdd" stroke-linejoin="round" stroke-width="4" points="'+pts.join(' ')+'"/>'+pts.map(([x,y])=>'<circle r="4" fill="#ffcd67" cx="'+x+'" cy="'+y+'"/>').join('')+'</svg><div class="mini">'+['In '+a+'s',h?'Hold '+h+'s':'','Out '+e+'s',r?'Rest '+r+'s':''].filter(Boolean).join(' &nbsp; / &nbsp; ')+'</div><div class="spread"><div class="steppers">'+button('−','minus')+roundLabel(rounds)+button('+','plus')+'</div><span class="big">'+duration(s*rounds)+'</span></div><div class="spread">'+button(selected===state.index&&rounds===routine()[5]?'Pinned':'Pin to home','pin')+button('▶ Start '+duration(s*rounds),'fly','gold')+'</div></div>',button('+ New routine','new'))
+ const tiles=linkedRoutine?'':state.routines.map(([nm,...times],i)=>button(emblem(i)+'<span>'+esc(nm)+'<br><span class="mini">'+(i===state.index?'Pinned':times.slice(0,4).filter(Boolean).join(' · '))+'</span></span>','choose:'+i,i===selected?'chosen':'')).join('')
+ const copy=!native&&window.FlightLinks?'<button aria-live="polite" data-action="copyLink" title="Share timing only">Copy link</button>':''
+ const actions='<div class="row shareButtons">'+copy+(linkedRoutine?button('My routines','routines'):button('+ New routine','new'))+'</div>'
+ const side=linkedRoutine?'<div class="sharedPilot">'+Sprites.markup(state.ride,state.gear,state.trail,'',links.fox)+
+  '<p>Your pinned routine stays the same.</p></div>':'<div class="routes scroll">'+tiles+'</div>'
+ const trace='<svg class="trace" viewBox="0 0 340 74"><polyline fill="none" stroke="#80ffdd" stroke-linejoin="round" stroke-width="4" points="'+pts.join(' ')+'"/>'+
+  pts.map(([x,y])=>'<circle r="4" fill="#ffcd67" cx="'+x+'" cy="'+y+'"/>').join('')+'</svg>'
+ const details=linkedRoutine?'<div class="mini sharedTiming">'+[a,h,e,r].map((n,i)=>'<span>'+names[i]+' <b>'+(n?n+'s':'Off')+'</b></span>').join('')+'</div>':
+  '<div class="mini">'+['In '+a+'s',h?'Hold '+h+'s':'','Out '+e+'s',r?'Rest '+r+'s':''].filter(Boolean).join(' &nbsp; / &nbsp; ')+'</div>'
+ const edit=linkedRoutine?'':button('Edit','edit')
+ const pin=linkedRoutine?button('Edit a copy','duplicate'):button(selected===state.index&&rounds===routine()[5]?'Pinned':'Pin to home','pin')
+ panel('routines',linkedRoutine?'Flight preview':'My routines',side+
+  '<div class="plate routine"><div class="spread"><span class="big">'+esc(name)+'</span>'+edit+'</div>'+trace+details+
+  '<div class="spread"><div class="steppers">'+button('−','minus')+roundLabel(rounds)+button('+','plus')+'</div><span class="big">'+duration(s*rounds)+'</span></div>'+
+  '<div class="spread">'+pin+button('▶ Start '+duration(s*rounds),'fly','gold')+'</div></div>',actions)
 }
 function editor(isNew,initial=['',4,0,6,0,6]){
  const r=isNew?initial:state.routines[selected].slice()
@@ -171,7 +189,7 @@ function editor(isNew,initial=['',4,0,6,0,6]){
   $('#title').setCustomValidity(v[0]?'':'Enter a name')
  }
  form.oninput()
- form.onsubmit=e=>{e.preventDefault();uiSfx('save');if(isNew)selected=state.routines.length;state.routines[selected]=values();rounds=values()[5];save();routines();$('.chosen').scrollIntoView({block:'nearest'})}
+ form.onsubmit=e=>{e.preventDefault();uiSfx('save');if(isNew)selected=state.routines.length;linkedRoutine=null;state.routines[selected]=values();rounds=values()[5];save();routines();$('.chosen').scrollIntoView({block:'nearest'})}
 }
 function notes(key='safety'){
  const entry=window.FlightNotes[key]
@@ -276,12 +294,13 @@ document.addEventListener('input',e=>{
 })
 document.addEventListener('change',e=>{
  const k=e.target.dataset.setting,v=e.target.dataset.volume
- if(k){state[k]=e.target.checked;save();colors();fx('jelly0',state[k]?1.4:.75)}
+ if(k){window.FlightLinks?.changed(k);state[k]=e.target.checked;save();colors();fx('jelly0',state[k]?1.4:.75)}
  if(v==='pickups')pickupSfx({i:1,type:'berry'})
  if(v==='guide')phaseSfx(0)
  if(v==='ui')uiSfx('tap')
 })
 document.addEventListener('pointerdown',audioOn)
+document.addEventListener('keydown',audioOn)
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-action]')
  if(!b||starting)return
@@ -290,8 +309,8 @@ document.addEventListener('click',e=>{
  audioOn()
  const sound={settings:'open',music:'open',routines:'open',maps:'open',shop:'open',pin:'save',choose:'select',item:'select',tab:'select',map:'select',route:'save',edit:'open',new:'open',buy:'buy',equip:'equip',resume:'resume',end:'back',close:'back',back:'back',night:state.night?'day':'night'}
  switch(k){
-  case 'sound':state.muted=!state.muted;save();if(state.muted)audioOff();else audioOn();colors();if(page==='settings')settings();break
-  case 'night':state.night=!state.night;save();colors();break
+  case 'sound':window.FlightLinks?.changed('muted');state.muted=!state.muted;save();if(state.muted)audioOff();else audioOn();colors();if(page==='settings')settings();break
+  case 'night':window.FlightLinks?.changed('night');state.night=!state.night;save();colors();break
   case 'start':case 'again':cancelAnimationFrame(animID);stopHits();start(k==='again'?flight:routine());return
   case 'pause':pause();uiSfx('pause');return
   case 'resume':resume();break
@@ -314,11 +333,13 @@ document.addEventListener('click',e=>{
   case 'disable':native.setReminders(false,'[]',false);break
   case 'androidSettings':native.notificationSettings();break
   case 'testAlert':$('#notice').textContent=native.testReminder()?'Sent. Check your notifications.':'Quiet from 10 pm to 8 am. Check Android permissions.';break
-  case 'routines':selected=state.index;rounds=routine()[5];routines();$('.chosen').scrollIntoView({block:'nearest'});break
+  case 'routines':linkedRoutine=null;selected=state.index;rounds=routine()[5];routines();$('.chosen').scrollIntoView({block:'nearest'});break
   case 'choose':selected=n;rounds=state.routines[n][5];routines();motion($('.trace'),[{opacity:.1},{opacity:1}]);break
   case 'minus':case 'plus':rounds=Math.max(1,Math.min(100,rounds+(k==='plus'?1:-1)));routines();break
   case 'pin':state.index=selected;routine()[5]=rounds;save();routines();break
-  case 'fly':start([...state.routines[selected].slice(0,5),rounds]);return
+  case 'fly':start([...selectedRoutine().slice(0,5),rounds]);return
+  case 'duplicate':editor(true,[...linkedRoutine.slice(0,5),rounds]);break
+  case 'copyLink':FlightLinks.copy(b,FlightLinks.url(selectedRoutine(),rounds,defaults));break
   case 'inc':case 'dec':{
    const f=$('#num'+n)
    if(k==='inc')f.stepUp();else f.stepDown()
@@ -350,9 +371,21 @@ function guidePreview(){
  routines()
  $('.chosen').scrollIntoView({block:'nearest'})
 }
-if(!study){home();restoreTrack();guidePreview();native?.ready?.()}
+if(!study){
+ const request=!native&&window.FlightLinks?.parse(location.search,defaults)
+ if(request)FlightLinks.apply(request,state)
+ home();restoreTrack()
+ if(request?.error){
+  panel('routines','Check this link','<div class="linkError"><p>'+esc(request.error)+'</p>'+button('My routines','routines','gold')+'</div>')
+ }else if(request?.routine){
+  linkedRoutine=request.routine
+  rounds=linkedRoutine[5]
+  routines()
+ }else guidePreview()
+ native?.ready?.()
+}
 // Decode the large transparent route illustrations after the home screen paints.
-if(!study)window.addEventListener('load',()=>{
+if(!study)window.addEventListener(native?'load':'pointerdown',()=>{
  const warm=async()=>{
   for(const name of destinations){
    const img=new Image()
@@ -362,4 +395,4 @@ if(!study)window.addEventListener('load',()=>{
  }
  if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:1400})
  else setTimeout(warm,300)
-})
+},{once:true})

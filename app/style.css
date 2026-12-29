@@ -1,4 +1,4 @@
-@font-face{font-family:Pixel;src:url(assets/title.woff2)}
+@font-face{font-family:Pixel;font-display:swap;src:url(assets/title.woff2)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{color-scheme:dark;--cream:#fff6df;--mint:#81ffe0;--gold:#ffd162;--ink:#082336;--dim:#97b9c6;--edge:#507e8c;--bg:#031522;--sheet:#08283bf7;--shadow:#031323;--dust:#ffdc82;--line:#85dccc;--ahead:#95c6ce;--rim:#da8f32;--fx:#ffdb8d}
 body{margin:0;background:var(--bg);color:var(--cream);font:600 16px system-ui,sans-serif;overscroll-behavior:none}
@@ -228,3 +228,77 @@ dialog .reading{font:400 clamp(16px,2.1cqw,24px)/1.5 system-ui,sans-serif;user-s
 .reading h2{color:var(--gold);font-size:4cqw}
 .reading h3{font-size:max(22px,3.4cqw);margin-top:1em;color:var(--mint)}
 .reading p{max-width:70ch}
+
+/* Browser game. The Android WebView keeps its native fullscreen layout. */
+.web{background:radial-gradient(ellipse at top,#0a394b,transparent 85%),#01111f}
+.web.night{background:#090101}
+.web #main{container-type:size;min-height:0;height:100vh;height:100dvh;max-width:238vh;max-width:238dvh;margin:auto;--side:max(min(4vw,9vh),env(safe-area-inset-left),env(safe-area-inset-right),12px)}
+.web .home:before,.web .result:before{background-position:71% center}
+.web .flight:before{background-position:center bottom}
+.web header .icon{width:clamp(42px,5.7cqw,72px);height:clamp(42px,5.7cqw,72px);min-height:0}
+.web header .icon svg{width:55%;height:55%}
+.web header .row{gap:clamp(4px,.82cqw,14px)}
+.web header{top:max(3.6cqh,env(safe-area-inset-top),8px)}
+.web header .badge{font-size:clamp(18px,2.5cqw,36px);padding:.88cqw 1.5cqw;gap:1cqw}
+.web header .badge img{width:1em;height:1em}
+.web .landmark{bottom:max(7%,env(safe-area-inset-bottom));font-size:clamp(16px,2.7cqw,42px)}
+.web:not(.night) .landmark{right:var(--side)}
+.web #main.flight{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;align-content:start;padding:max(3.6vh,env(safe-area-inset-top),9px) var(--side) 0}
+.web .flight header{display:contents}
+.web .flight .controls{order:3;z-index:2}
+.web .clock{position:relative;z-index:1;font-size:clamp(20px,3.7cqw,64px);white-space:nowrap}
+.web .clock small{letter-spacing:.04em;font-size:clamp(10px,1.65cqw,28px)}
+.web #cue{position:relative;inset:auto;transform:none;translate:none;order:2;justify-self:center;font-size:min(5.7cqw,12cqh);line-height:1;white-space:nowrap}
+.web #cue b{color:var(--mint);font-weight:400}
+.web .homeMenu{bottom:max(7%,env(safe-area-inset-bottom))}
+.web #dialog:not(.pause)::backdrop{background:radial-gradient(ellipse at top,#0a394b,transparent 85%),#01111f}
+.web.night #dialog::backdrop{background:#090101}
+.web #dialog .badge{font-size:2.5cqw;gap:.9cqw;padding:.85cqw 1.3cqw}
+.web #dialog .badge img{width:1em}
+.web #dialog .icon{min-width:0;min-height:0;width:clamp(30px,6.3cqw,7cqw);height:clamp(30px,6.3cqw,7cqw)}
+.web #dialog .icon svg{height:3cqw}
+@media(min-width:900px) and (min-height:475px){
+ .web #dialog:not(.pause){width:min(94vw,198dvh);height:min(43.44vw,91.5dvh);border-radius:1cqw;box-shadow:0 1.2vw 3vw #0006,0 0 0 1px #79ddd855}
+ .web #main{--side:5%}
+ .web .homeMenu{width:36%;bottom:auto;top:54%;translate:0 -50%;gap:3.2cqh}
+ .web h1{font-size:10.6cqw;letter-spacing:-.16cqw;-webkit-text-stroke-width:.55cqw;text-shadow:0 .55cqw var(--ink)}
+ .web .homeMenu p{font-size:clamp(16px,1.8cqw,34px)}
+ .web .homeMenu button,.web .landmark{height:5.7cqw;font-size:2.75cqw;border-radius:.8cqw}
+ .web .homeMenu>button{height:7.2cqw;font-size:3.9cqw}
+ .web .homeMenu .row{gap:1.25cqw}
+ .web .landmark{font-size:2.28cqw;padding-inline:1.65cqw;bottom:8%}
+ .web:not(.night) .home .portrait{width:19cqw;left:50%;top:42%}
+ .web:not(.night) .home .portrait:not([data-ride="0"]){width:22cqw}
+ .web .home header,.web #main.flight{--side:4%}
+ .web header .icon{width:clamp(48px,4.9cqw,8.5cqh);height:clamp(48px,4.9cqw,8.5cqh)}
+ .web header .badge{font-size:min(2.28cqw,4.75cqh)}
+ .web .home header{top:5cqh}
+ .web #main.flight{padding-top:5vh}
+ .web .reward{inset:10% auto 10% 5%}
+ .web .reward .row button{min-height:5.6cqw}
+ .web .medals img{height:6.5cqw}
+ .web .medals div:nth-child(2) img{height:8.5cqw}
+}
+@media(max-width:710px),(max-height:300px){
+ .web #cue{font-size:min(4.8cqw,11cqh)}
+ .web header .icon{width:clamp(35px,6.8cqw,44px);height:clamp(35px,6.8cqw,44px)}
+}
+@media(max-width:580px),(max-height:260px){
+ .web #cue{font-size:min(4.4cqw,11cqh)}
+ .web .homeMenu{gap:2.4cqh}
+ .web .homeMenu .row button,.web .landmark{min-height:38px;font-size:3cqw;padding:4px}
+ .web .homeMenu>button{height:16cqh;min-height:38px;font-size:4.4cqw}
+}
+@media(hover:hover){
+ .web button:hover:not(:disabled){border-color:var(--mint)}
+ .web button.gold:hover{filter:brightness(1.08)}
+}
+#screen-note:not(:empty){position:fixed;right:max(4vw,env(safe-area-inset-right));bottom:5%;z-index:4;max-width:min(50vw,420px);width:max-content;padding:9px 14px;background:var(--ink);color:var(--cream);border:2px solid var(--edge);border-radius:8px;font:500 clamp(13px,1.85vw,16px)/1.35 system-ui;box-shadow:0 4px 20px #0005;pointer-events:none}
+.home~#screen-note:not(:empty){top:24%;bottom:auto}
+.web dialog.rotate[open]{display:flex;visibility:visible;width:100vw;height:100vh;height:100dvh;max-height:100dvh;max-width:100vw;aspect-ratio:auto;align-items:center;justify-content:center;flex-direction:column;gap:clamp(12px,3.3vh,26px);padding:6vw;background:linear-gradient(#04283f88,#04283f88 60%,#041b3030),url(assets/flight.png) center bottom/cover;text-align:center}
+.web dialog.rotate img{width:clamp(78px,22vw,142px);border-radius:20%}
+.web dialog.rotate h2{font:clamp(32px,9vw,66px)/1 Pixel}
+.web dialog.rotate p,.web dialog.rotate small{font:500 clamp(16px,4.4vw,23px)/1.4 system-ui;max-width:30ch}
+.web dialog.rotate small{font-size:clamp(14px,3.7vw,19px);color:#bce7ef}
+.web dialog.rotate button{font-size:clamp(25px,6vw,42px);min-height:48px;border-radius:7px;padding:10px 24px}
+.web dialog.rotate button[hidden]{display:none}

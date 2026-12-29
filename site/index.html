@@ -4,15 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#042b41">
-  <meta name="description" content="Play a free one-minute breathing game with Kito. Try a box breathing timer or set custom intervals. Play in your browser or get the Android APK. No login.">
-  <title>Free breathing game &amp; custom breathing timer | lung.work</title>
+  <meta name="description" content="Bored of counting breaths? Play a free daily breathwork game. Fly with Kito, collect berries and unlock routes with box breathing, 4–7–8 or your own rhythm.">
+  <title>lung.work | A free breathing game for daily breathwork</title>
   <link rel="canonical" href="https://lung.work/">
   <!-- search metadata -->
   <link rel="icon" href="./play/assets/fox.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="./play/assets/sky.png">
+  <link rel="preload" as="font" href="/play/assets/title.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" fetchpriority="high" href="/images/sky-small.webp" media="(max-width:740px)">
+  <link rel="preload" as="image" fetchpriority="high" href="/images/sky.webp" media="(min-width:741px)">
+  <link rel="alternate" type="text/markdown" href="/llms.txt" title="lung.work for agents">
   <link rel="stylesheet" href="./site.css">
   <script defer src="./play/links.js"></script>
-  <script defer src="./play/sprites.js"></script>
   <script defer src="./site.js"></script>
 </head>
 <body class="landing">
@@ -29,28 +31,29 @@
     <header class="container">
       <a class="logo" href="#top" aria-label="lung.work home"><img src="./play/assets/fox.svg" alt="" width="42" height="42"><span>lung<i>.</i>work</span></a>
       <nav aria-label="Main">
-        <a href="#flights">Flights</a>
+        <a href="#routines">Routines</a>
         <a href="/guides/">Guides</a>
+        <a href="/agents/">Agents</a>
         <a href="#source">Code</a>
       </nav>
     </header>
     <div class="container lead">
       <div class="headline">
-        <h1 id="pitch" tabindex="-1">Take <span data-fox>Kito</span><br><em>for a flight.</em></h1>
-        <p>A free, one-minute breathing game. Breathe in for 4 seconds as Kito climbs and out for 6 as you glide.</p>
+        <h1 id="pitch" tabindex="-1">Take <span data-fox>Kito</span><br><em>flying!</em></h1>
+        <p>Bored of counting breaths? In this free daily breathing game, you breathe in as Kito climbs and out as he glides. Collect berries and unlock new routes.</p>
       </div>
       <div class="art" aria-hidden="true">
         <div class="pilot">
           <div class="trail"></div>
-          <img src="./play/assets/pip.svg" alt="">
+          <div class="frames"></div>
         </div>
       </div>
       <div class="actions">
         <div class="buttons">
-          <a class="btn gold" download href="./lung-work.apk"><svg aria-hidden="true"><use href="#download"/></svg>Download APK</a>
-          <a class="btn" href="./play/"><svg aria-hidden="true"><use href="#play"/></svg>Play in browser</a>
+          <a class="btn gold" href="./play/"><svg aria-hidden="true"><use href="#play"/></svg>Play in browser</a>
+          <a class="btn" download href="./lung-work.apk"><svg aria-hidden="true"><use href="#download"/></svg>Download APK</a>
         </div>
-        <div class="app-meta"><span>Android 12+ · Beta · No login</span><a href="/safety/">Safety</a><a href="/eula/">Terms</a></div>
+        <div class="app-meta"><span>Free · No login</span><a href="/safety/">Safety</a><a href="/eula/">Terms</a></div>
         <button class="square" id="motion" aria-label="Pause animation" hidden><svg aria-hidden="true"><use href="#pause"/></svg></button>
       </div>
     </div>
@@ -59,16 +62,16 @@
   <section id="flights" class="container" aria-labelledby="routes-title">
     <div class="routes">
       <h2 id="routes-title">Windmill Isle</h2>
-      <p>Kito collects berries and coins as you climb. Start at Mill Run. Finish 3 flights to open Cherry Orchard and 7 to reach Lantern Lake.</p>
+      <p>Breathe in as Kito climbs, pause on level stretches and breathe out as you glide. Finish 3 flights to unlock Cherry Orchard and 7 to reach Lantern Lake.</p>
       <div class="choose" role="group" aria-label="Choose a flight preview">
-        <button data-route="mill" aria-pressed="true"><img loading="lazy" src="./play/assets/mill.png" alt="">Mill Run</button>
-        <button data-route="cherry" aria-pressed="false"><img loading="lazy" src="./play/assets/cherry.png" alt="">Cherry Orchard</button>
-        <button data-route="lake" aria-pressed="false"><img loading="lazy" src="./play/assets/lake.png" alt="">Lantern Lake</button>
+        <button data-route="mill" aria-pressed="true"><img loading="lazy" width="212" height="212" src="/images/mill-thumb.webp" alt="">Mill Run</button>
+        <button data-route="cherry" aria-pressed="false"><img loading="lazy" width="212" height="212" src="/images/cherry-thumb.webp" alt="">Cherry Orchard</button>
+        <button data-route="lake" aria-pressed="false"><img loading="lazy" width="212" height="212" src="/images/lake-thumb.webp" alt="">Lantern Lake</button>
       </div>
     </div>
     <div class="watch">
       <figure class="frame">
-        <video id="clip" controls loop muted playsinline preload="none" poster="./media/mill.png" src="./media/mill.mp4" aria-label="Mill Run climb"></video>
+        <video id="clip" controls loop muted playsinline preload="none" poster="/images/mill-poster.webp" width="844" height="390" src="./media/mill.mp4" aria-label="Mill Run climb"></video>
       </figure>
       <a id="whole" href="./media/full-session.mp4"><svg aria-hidden="true"><use href="#play"/></svg>Watch a full round with sound</a>
     </div>
@@ -78,17 +81,25 @@
     <div class="container">
       <div class="intro">
         <h2 id="screens-title">Inside the game</h2>
-        <p>Try box breathing or set your own timing in half-second steps. Each completed flight earns 8 coins. Your first pick in the hangar costs 7.</p>
+        <p>Finish a flight and earn 8 coins. Spend 7 on your first ride, visor or sparkling trail. What will Kito fly tomorrow?</p>
       </div>
       <div class="album">
-        <a href="./media/routes.png"><img src="./media/routes.png" loading="lazy" alt="Three floating islands on the route map"><span>Route map</span></a>
-        <a href="./media/hangar.png"><img src="./media/hangar.png" loading="lazy" alt="The hangar with vehicles to fly"><span>Vehicles</span></a>
-        <a href="./media/collectibles.png"><img src="./media/collectibles.png" loading="lazy" alt="A trail preview in the hangar"><span>Collectibles</span></a>
-        <a href="./media/night.png"><img src="./media/night.png" loading="lazy" alt="Flight cues in low red light"><span>Night mode</span></a>
+        <a href="./media/routes.png"><img width="844" height="390" src="/images/routes-shot.webp" loading="lazy" alt="Three floating islands on the route map"><span>Route map</span></a>
+        <a href="./media/hangar.png"><img width="844" height="390" src="/images/hangar-shot.webp" loading="lazy" alt="The hangar with vehicles to fly"><span>Vehicles</span></a>
+        <a href="./media/collectibles.png"><img width="844" height="390" src="/images/collectibles-shot.webp" loading="lazy" alt="A trail preview in the hangar"><span>Collectibles</span></a>
+        <a href="./media/night.png"><img width="844" height="390" src="/images/night-shot.webp" loading="lazy" alt="Flight cues in low red light"><span>Night mode</span></a>
       </div>
     </div>
   </section>
 
+  <section id="routines" class="container patterns" aria-labelledby="pick">
+    <div>
+      <h2 id="pick">Which breathing game should I play?</h2>
+      <p>Try Easy for a minute without holds, or Box for four equal phases. You can also set your own rhythm in half-second steps. Pick a flight to see the timing before you start.</p>
+      <div class="links"><a href="/play/#custom">Build a custom timer</a><a href="/guides/breathing-patterns/">Compare all six</a></div>
+    </div>
+    <div class="pattern-list"><!-- routine links --></div>
+  </section>
   <section id="guides" class="container guides" aria-labelledby="learn">
     <div class="guide-intro">
       <h2 id="learn">Breathing guides</h2>
@@ -100,9 +111,19 @@
     <h2 id="questions">Before you fly</h2>
     <div>
       <details open>
-        <summary>How do I play lung.work?</summary>
-        <p>Turn your phone sideways and tap Start. Follow Kito up as you breathe in and down as you breathe out. Kito steers and collects items automatically. The first flight is six rounds with no breath holds.</p>
+        <summary>How does a breathing game work?</summary>
+        <p>Pick a routine, turn your phone sideways and press Start. Kito flies the path and collects items automatically. Follow the climbs and glides at a comfortable pace. On a computer you can play in a window or go fullscreen.</p>
         <div class="links"><a href="/play/#easy">Preview the one-minute timer</a></div>
+      </details>
+      <details>
+        <summary>How can I make breathwork a daily habit?</summary>
+        <p>Start with a flight after something you already do, like making coffee. Pin a favourite routine to your home screen. Each completed flight earns coins, and your map progress stays on this device. The Android beta can remind you up to four times a day.</p>
+        <div class="links"><a href="/guides/quiet-breathing-reminders/">Set up a daily reminder</a></div>
+      </details>
+      <details>
+        <summary>Can my AI assistant make a breathing timer?</summary>
+        <p>Yes. Ask for a pattern and a duration, like “Give me three rounds of box breathing.” The lung.work skill turns your request into a link. You can review the timing before you start.</p>
+        <div class="links"><a href="/agents/">Install the agent skill</a></div>
       </details>
       <details>
         <summary>Does it track my breathing?</summary>
@@ -122,13 +143,13 @@
     </div>
   </section>
   <section id="get" aria-labelledby="invite" class="container">
-    <img src="./play/assets/ride1.svg" alt="">
+    <img src="./play/assets/ride1.svg" alt="" width="132" height="87" loading="lazy">
     <div>
       <h2 id="invite">Time for a flight?</h2>
-      <p>Play the full game in your browser. For reminders from <span data-fox>Kito</span>, download the Android app. Choose up to four daily times. You can also let your phone adjust them as it learns when you fly.</p>
+      <p>Play the full game in your browser. For offline flights and optional reminders from <span data-fox>Kito</span>, get the beta APK for Android 12 and up.</p>
       <div class="buttons">
-        <a class="btn gold" href="./lung-work.apk" download><svg aria-hidden="true"><use href="#download"/></svg>Download APK</a>
-        <a class="btn" href="./play/"><svg aria-hidden="true"><use href="#play"/></svg>Play in browser</a>
+        <a class="btn gold" href="./play/"><svg aria-hidden="true"><use href="#play"/></svg>Play in browser</a>
+          <a class="btn" download href="./lung-work.apk"><svg aria-hidden="true"><use href="#download"/></svg>Download APK</a>
       </div>
       <p class="local">Reminders stay quiet from 10 pm to 8 am. Learning happens on your phone.</p>
       <div class="links"><a href="/privacy/">Privacy notice</a><a href="/eula/">Beta terms</a></div>
@@ -151,28 +172,28 @@
           <button class="btn gold" id="copy" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 2h13v4h-2V4H5v12h2v2H3zm5 6h13v14H8zm2 2v10h9V10z"/></svg><span>Copy prompt</span></button>
           <span class="sr-only" id="copy-status" role="status"></span>
         </div>
-        <p id="prompt">Download the codebase from <a href="https://github.com/therohitdas/lung.work"><span>https://github.com/<wbr>therohitdas/lung.work</span></a>
+        <p id="prompt">Download the codebase from <span class="repo-url">https://github.com/<wbr>therohitdas/lung.work</span>
 Customise this app for me.</p>
       </div>
     </div>
   </div>
   <div class="container base">
-    <div>
-      <a class="logo" href="#top">lung<i>.</i>work</a>
-      <p>lung.work is in beta and isn’t on Google Play. Download the APK or build your own copy for personal use.</p>
-      <div class="links"><a href="./lung-work.apk" download>Download APK</a><a href="https://github.com/therohitdas/lung.work#android">Build it yourself</a></div>
-      <p>For general wellbeing only. This game provides no medical advice or breathing assessment.</p>
+    <div class="credits">
+      <a class="logo" href="#top"><img src="./play/assets/fox.svg" width="42" height="42" alt=""><span>lung<i>.</i>work</span></a>
+      <p>Made by Rohit Das</p>
+      <a class="btn creator" data-link="x" href="https://x.com/therohitdas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h6.5l5 7L20 2h2l-7.6 8.4L22 22h-6.5l-5.4-7.7L3 22H1l8.2-9.1zm3 1.6 11.5 16.8H19L7.5 3.6z" fill-rule="evenodd"/></svg>@therohitdas</a>
     </div>
-    <div>
-      <nav aria-label="Project links">
-        <a data-link="feedback" hidden>Send feedback</a>
-        <a data-link="x" hidden>Follow on X</a>
-      </nav>
-      <nav aria-label="Policies">
-        <a href="/safety/">Safety</a>
-        <a href="/privacy/">Privacy</a>
-        <a href="/eula/">EULA</a>
-      </nav>
+    <nav aria-label="Explore"><strong>Explore</strong>
+      <a href="/play/">Play in browser</a><a href="/guides/">Guides</a><a href="/agents/">Agent skill</a>
+    </nav>
+    <nav aria-label="Project"><strong>Project</strong>
+      <a href="https://github.com/therohitdas/lung.work">GitHub</a><a href="./lung-work.apk" download>Download APK</a><a data-link="feedback" hidden>Feedback on X</a>
+    </nav>
+    <nav aria-label="Policies"><strong>About</strong>
+      <a href="/safety/">Safety</a><a href="/privacy/">Privacy</a><a href="/eula/">EULA</a>
+    </nav>
+    <div class="beta"><p>lung.work is in beta and isn’t on Google Play. Download the APK or build your own copy for personal use.</p>
+      <p>For general wellbeing only. The game provides no medical advice or breathing assessment.</p>
     </div>
   </div>
 </footer>

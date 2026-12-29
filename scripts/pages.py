@@ -12,12 +12,20 @@ stamp = '<time datetime="2026-12-29">29 December 2026</time>'
 guides = json.loads(Path('scripts/guides.json').read_text())
 notes = json.loads(Path('app/notices.js').read_text().split('=', 1)[1])
 paths = ['/', '/play/']
+presets = [
+    ('easy','Easy','1:00','4 in · 6 out'),
+    ('box','Box','1:04','4 · 4 · 4 · 4'),
+    ('478','4–7–8','1:16','4 in · 7 hold · 8 out'),
+    ('grc','GRC','2:00','5 · 3 · 5 · 2'),
+    ('even','Even','5:00','5 in · 5 out'),
+    ('669','6–6–9','5:15','6 in · 6 hold · 9 out')
+]
 cover = 'guide-easy.png'
 publisher = {'@type': 'Organization', 'name': 'lung.work', 'url': base + '/'}
 game = {'@type': 'VideoGame', 'name': 'lung.work', 'url': base + '/play/',
         'image': base + '/media/' + cover, 'gamePlatform': ['Web browser', 'Android 12+'],
         'isAccessibleForFree': True, 'license': base + '/eula/',
-        'description': 'A breathing game with a one-minute flight, box breathing and custom timers.',
+        'description': 'A free gamified breathwork app with six breathing patterns, custom timers and daily flights with Kito.',
         'author': {'@type': 'Person', 'name': 'Rohit Das', 'url': 'https://x.com/therohitdas'}}
 references = {
     'privacy': [('Cloudflare privacy policy', 'https://www.cloudflare.com/privacypolicy/'),
@@ -45,7 +53,7 @@ def metadata(path, title, description, schema, image=cover):
 
 def cards(items):
     return ''.join(f"""<a href="/guides/{row['slug']}/">
-      <img loading="lazy" src="/media/{row['image']}" alt="">
+      <img loading="lazy" width="368" height="170" src="/images/{Path(row['image']).stem}-thumb.webp" alt="">
       <span><strong>{escape(row['title'])}</strong><small>{escape(row['description'])}</small></span>
     </a>""" for row in items)
 
@@ -73,7 +81,7 @@ def page(path, title, desc, body, schema, image=cover):
 <main>{body}</main>
 <footer><div class="container">
   <a class="logo" href="/">lung<i>.</i>work</a>
-  <nav aria-label="More"><a href="/#source">Code</a><a href="/safety/">Safety</a><a href="/privacy/">Privacy</a><a href="/eula/">EULA</a><a href="https://x.com/therohitdas">Contact</a></nav>
+  <nav aria-label="More"><a href="/agents/">Agent skill</a><a href="/#source">Code</a><a href="/safety/">Safety</a><a href="/privacy/">Privacy</a><a href="/eula/">EULA</a><a href="https://x.com/therohitdas">@therohitdas</a></nav>
 </div></footer>
 </body></html>
 """)
@@ -87,7 +95,9 @@ for path, schema in [('/', {'@type': 'WebSite', 'name': 'lung.work', 'url': base
     desc = unescape(re.search('<meta name="description" content="([^"]+)"', text)[1])
     extra = metadata(path,title,desc,schema)
     if path == '/':
-        text = text.replace('<!-- guide links -->',cards(guides[:3])).replace('<!-- search metadata -->',extra)
+        patterns = ''.join(f'<a href="/play/?preset={key}"><strong>{label}</strong><small>{span}</small><span>{rhythm}</span></a>'
+                           for key,label,span,rhythm in presets)
+        text = text.replace('<!-- routine links -->',patterns).replace('<!-- guide links -->',cards(guides[:3])).replace('<!-- search metadata -->',extra)
     else:
         text = text.replace('</head>',extra+'\n</head>')
     file.write_text(text)
@@ -107,12 +117,16 @@ for row in guides:
     <h1>{escape(title)}</h1><p class="byline">lung.work · {stamp} · Game guide</p>
     {lead}</p>
     <a href="{row['action']}" class="btn gold">{escape(row['cta'])}</a>
-    <figure><img src="/media/{image}" alt="{escape(row['caption'])}"><figcaption>{escape(row['caption'])}</figcaption></figure>
+    <figure><img src="/images/{Path(image).stem}-shot.webp" width="1080" height="499" alt="{escape(row['caption'])}"><figcaption>{escape(row['caption'])}</figcaption></figure>
     {rest}
-    <aside><h2>More from lung.work</h2><a href="/safety/">Breathing safety</a><a href="/guides/">See all five guides</a></aside>
+    <aside><h2>More from lung.work</h2><a href="/safety/">Breathing safety</a><a href="/guides/">See all guides</a></aside>
     </article>"""
     page(path,title,desc,body,{'@type':'Article','headline':title,'description':desc,'author':publisher,
          'image':base+'/media/'+image,'datePublished':date,'mainEntityOfPage':base+path},image)
+
+page('/agents/', 'Install the lung.work breathing game skill',
+     'Give your AI assistant a skill to share playable box breathing, custom timers and one-minute flights. Includes installation instructions and URL parameters.',
+     Path('site/agents.html').read_text(), {'@type':'WebPage','name':'lung.work agent skill','url':base+'/agents/'})
 
 for slug,note in notes.items():
     title,desc = note['title'],note['description']
