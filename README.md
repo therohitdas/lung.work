@@ -8,6 +8,7 @@ Take Kito the flying fox out for a flight. Follow the rising path as you breathe
 
 ## Play
 
+- Your first flight starts with **Easy**. Breathe in for 4 seconds and out for 6, with no holds. Six rounds take one minute after the countdown. Existing players keep their pinned timing.
 - Turn the phone sideways. Tap **Routines** to try a preset, change rounds or create your own. Tap **Pin to home** for the default. Timing controls use half-second increments. Set either hold to zero to omit it.
 - A completed flight earns 8 coins. The first item you choose costs 7. Later prices range from 24 to 120. Pickups add animation, sound and a session count. The wallet reward stays fixed across routines.
 - Mill Run is open immediately. Cherry Orchard unlocks at 3 completed flights and Lantern Lake at 7. An existing beta save keeps its last selected route, equipment and wallet.

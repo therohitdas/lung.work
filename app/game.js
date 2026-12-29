@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s), main=$('#main'), dialog=$('#dialog')
 const native=window.Pilot
 const defaults=[
- ['6 · 6 · 9',6,6,9,0,15],['Box',4,4,4,4,4],['Easy',4,0,6,0,12],
+ ['6 · 6 · 9',6,6,9,0,15],['Box',4,4,4,4,4],['Easy',4,0,6,0,6],
  ['Even',5,0,5,0,30],['GRC',5,3,5,2,8],['4 · 7 · 8',4,7,8,0,4]
 ]
 const names=['Breathe in','Hold','Breathe out','Rest']
@@ -19,7 +19,9 @@ const study=!!window.audition
 const saveKey='windmill.1'
 let saved={},storageOK=true
 if(!study)try{saved=JSON.parse(localStorage.getItem(saveKey)||'{}')||{}}catch{storageOK=false}
-let state={routines:defaults.map(r=>r.slice()),index:0,coins:0,days:[],sessions:0,legacyMap:0,owned:[0],ride:0,gear:0,trail:0,night:false,map:0,cues:true,effects:true,items:true,muted:false,mix:16,ui:80,pickups:84,guide:90,music:'propeller',reduced:matchMedia('(prefers-reduced-motion: reduce)').matches}
+// Start fresh players on Easy. Saved routine arrays and pins keep their original order.
+const easyIndex=defaults.findIndex(r=>r[0]==='Easy')
+let state={routines:defaults.map(r=>r.slice()),index:easyIndex,coins:0,days:[],sessions:0,legacyMap:0,owned:[0],ride:0,gear:0,trail:0,night:false,map:0,cues:true,effects:true,items:true,muted:false,mix:16,ui:80,pickups:84,guide:90,music:'propeller',reduced:matchMedia('(prefers-reduced-motion: reduce)').matches}
 for(const key of Object.keys(state))if(key in saved)state[key]=saved[key]
 if((saved.revision||0)<3&&saved.music!=='off')state.music='propeller'
 // Keep the route already selected on a beta install without unlocking other routes early.
