@@ -1,0 +1,50 @@
+<article class="flight-guide box-page technique">
+  <div class="box-wrap">
+    <h1>$title <em>$accent</em></h1>
+    <p class="box-lead">$lead</p>
+    <div class="box-deck" id="flight">
+      <figure>$visual<figcaption>$caption</figcaption></figure>
+      <section class="box-controls" aria-label="Set up your flight" id="setup" data-preset="$key" data-patterns="$patterns">
+        <div class="box-adjust" hidden>
+          <div class="box-counters">$rounds
+            <button id="edit-time" aria-controls="parts" aria-expanded="false">Edit timing</button>
+          </div>
+          <div id="parts" hidden>
+            <div class="box-counters">$fields</div>
+            <p>Use 0.5-second steps. Set Hold or Rest to 0 to skip it.</p>
+          </div>
+          <div class="box-times" role="group" aria-label="Choose a duration">$buttons</div>
+          <div class="box-options">
+            <label><input id="muted" type="checkbox">Mute</label>
+            <label><input id="night" type="checkbox">Night mode</label>
+            <button id="reset-time">Reset</button>
+          </div>
+        </div>
+        <ol class="box-phases" aria-label="Your flight timing">$rhythm</ol>
+        <div class="box-actions">
+          <a id="box-play" class="btn gold" href="/play/?preset=$key"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7z"/></svg><span>Play $label · $duration</span></a>
+          <button id="box-copy" hidden aria-live="polite">Copy link</button>
+        </div>
+        <p id="box-status" role="status">$status</p>
+        <noscript><p>Open the game to change rounds or edit a copy.</p></noscript>
+      </section>
+    </div>
+    <p class="box-hint">On your phone, turn sideways and tap <strong>Start</strong>. Play free in your browser without an account or a microphone.</p>
+    <nav class="box-jump" aria-label="On this page">$nav<a href="#questions">FAQs</a></nav>
+  </div>
+  <div class="reading box-story">
+    $story
+    <section id="questions">
+      <h2>Common questions</h2>
+      $questions
+      <details>
+        <summary>Can I share my timer with a friend?</summary>
+        <p>Yes. Set your timing and tap <strong>Copy link</strong>. Your friend gets the same rhythm, rounds and any Mute or Night mode options you switched on. They can start whenever they’re ready. Your progress stays private.</p>
+      </details>
+      <div class="box-picks"><a href="#flight">↑ Back to the timer</a><a href="/guides/breathing-patterns/">Compare all 6 patterns →</a></div>
+      <p class="byline">lung.work · $stamp</p>
+    </section>
+  </div>
+</article>
+<script defer src="/play/share.js"></script>
+<script defer src="/box.js"></script>

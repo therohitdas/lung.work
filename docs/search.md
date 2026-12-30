@@ -32,7 +32,7 @@ Avoid promising relief, sleep or medical outcomes. Describe what actually happen
 
 ## Editing and testing
 
-Use Python 3.9+ for the static build. Edit the landing page in site/, the six preset guides in scripts/routines.json, the comparison in scripts/compare.json, stress and bedtime in scripts/breaks.json, support articles in scripts/guides.json, and shared offline policy text in app/notices.js. Keep the latter a single JSON object assigned to window.FlightNotes. Update effective dates, screenshots, links and LICENSE.md when the content changes. Rebuild the APK if the contents of app/ change. Run the following with the first command block in a separate terminal.
+Use Python 3.9+ for the static build. Edit the landing page in site/, timer titles and session choices in scripts/routines.json, the Box guide in site/box.html, the other 5 walkthroughs in site/techniques/, the comparison in scripts/compare.json, stress and bedtime in scripts/breaks.json, support articles in scripts/guides.json, and shared offline policy text in app/notices.js. Keep the latter a single JSON object assigned to window.FlightNotes. Update effective dates, screenshots, links and LICENSE.md when the content changes. Rebuild the APK if the contents of app/ change. Run the following with the first command block in a separate terminal.
 
 ```sh
 npm run build
@@ -40,11 +40,13 @@ python3 -m http.server 8151 --bind 127.0.0.1 --directory dist/site
 ```
 
 ```sh
-node tests/site.cjs
-SITE_URL=https://lung.work node tests/site.cjs
+npm run test:site
+SITE_URL=https://lung.work npm run test:site
 ```
 
-The test checks the sitemap, metadata, page widths, local references, prompt success and fallback, and preset previews. It uses a disposable browser with a simulated clipboard. Check actual index coverage separately. Update the expected page count and guide list when adding articles.
+The tests check the sitemap, metadata, page widths, local references, prompt fallback and preset previews. They also follow timer shortcuts through the game’s URL parser, start custom flights, and run the animated lessons with a simulated clock. The browser profile and clipboard are disposable. Check actual index coverage separately. Update the expected page count and guide list when adding articles.
+
+The 5 interval guides share the layout in `site/techniques/timer.html`. Each guide supplies a walkthrough, timer cards, questions and research links. Keep the `$lesson`, `$timers` and `<!-- questions -->` markers in its HTML. The builder in `scripts/techniques.py` uses the phase lengths from `scripts/pages.py` to draw a matching route and calculate durations. In the browser, `site/box.js` handles both the square and these routes. Keep a real `/play/` URL on every `data-flight` link so it works without JavaScript.
 
 ## Playable links and agent discovery
 

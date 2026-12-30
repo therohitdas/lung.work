@@ -1,4 +1,5 @@
 """Generate crawlable guide and policy pages in the staged release, without a CMS."""
+from techniques import technique_page
 import hashlib
 import json
 import re
@@ -36,6 +37,7 @@ for key, name, duration, rhythm in presets:
     by_key[key].update(image='flight-'+key+'.webp', action='/play/?preset='+key,
                        cta=f'Play {name} · {duration}', label=name, duration=duration,
                        caption=f'{timing[4]} rounds · {sum(timing[:4])} seconds per round · Adjust before you start')
+timer_patterns = {key:dict(times=values[:4],rounds=values[4],label=by_key[key]['label']) for key,values in phases.items()}
 compare.update(image='flight-easy.webp',caption='Easy has two cues. Follow Kito up as you breathe in and down as you breathe out.',
                action='/play/?preset=easy',cta='Play Easy · 1:00')
 guides = [compare,*breaks,*[by_key[key] for key,*_ in presets],*guides]
@@ -102,10 +104,10 @@ def cards(items):
 
 def page(path, title, desc, body, schema, image=cover):
     paths.append(path)
-    is_box = path == guide_link(by_key['box'])
-    box_style = ('<link rel="stylesheet" href="/box.css">\n  '
-                 '<link rel="preload" as="image" href="/images/flight-box.webp" fetchpriority="high">\n  ') if is_box else ''
-    play_href = '#flight' if is_box else '/play/'
+    timer = any(path == guide_link(item) for item in routines)
+    timer_style = ('<link rel="stylesheet" href="/box.css">\n  '
+                 f'<link rel="preload" as="image" href="/images/{image}" fetchpriority="high">\n  ') if timer else ''
+    play_href = '#flight' if timer else '/play/'
     directory = root / path.strip('/')
     directory.mkdir(parents=True, exist_ok=True)
     title += ' | lung.work'
@@ -119,7 +121,7 @@ def page(path, title, desc, body, schema, image=cover):
   <link rel="icon" href="/play/assets/fox.svg" type="image/svg+xml">
   <link rel="preload" href="/play/assets/title.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site.css">
-  {box_style}{metadata(path,title,desc,schema,image)}
+  {timer_style}{metadata(path,title,desc,schema,image)}
 </head><body class="page">
 <header class="container">
   <a class="logo" href="/"><img src="/play/assets/fox.svg" width="42" height="42" alt=""><span>lung<i>.</i>work</span></a>
@@ -181,11 +183,6 @@ for row in guides:
     path=guide_link(row)
     title,desc,image=row['title'],row['description'],row['image']
     key=row.get('preset')
-    timing=''
-    if key:
-        steps=''.join(f'<li>{phase}<strong>{seconds}s</strong></li>' for phase,seconds in
-                      zip(['Inhale','Hold','Exhale','Rest'],phases[key]) if seconds)
-        timing=f'<ol class="breath-steps" aria-label="One round">{steps}</ol>'
     table=compare_table() if row is compare else ''
     special=row in breaks or row is compare or key
     stamp_text=new_stamp if special else stamp
@@ -201,16 +198,19 @@ for row in guides:
         clip='/media/'+Path(image).stem+'.mp4'
         assert (root/clip[1:]).stat().st_size > 1000
         clip_title='One round of '+('Easy in night mode' if image=='flight-night.webp' else row.get('label','Easy'))+' with Kito'
-        if key=='box':
-            clip_title='Box breathing exercise (4-4-4-4) with Kito'
+        if key:
+            clip_title=row['video_title']
         visual=f'''<div class="round-preview">
             <video controls muted playsinline preload="none" poster="/images/{image}" width="844" height="390" aria-label="{clip_title}" src="{clip}"></video>
             <button type="button" hidden><span><b aria-hidden="true">▶</b> Watch a round · {seconds}s</span></button>
           </div><script defer src="/guide-video.js"></script>'''
-    if row.get('template'):
-        body=Path(row['template']).read_text().replace('<!-- game clip -->',visual)
+    if key:
+        if key=='box':
+            body=Path(row['template']).read_text().replace('<!-- game clip -->',visual)
+        else:
+            body=technique_page(row,visual,timer_patterns,new_stamp)
         title=row['search_title']
-        desc=row['search_description']
+        desc=row.get('search_description',row['description'])
     else:
         body=f"""<article class="flight-guide">
       <div class="guide-top">
@@ -223,7 +223,6 @@ for row in guides:
           <figure>{visual}
           <figcaption>{escape(row['caption'])}</figcaption></figure>
         </div>
-        {timing}
       </div>
       <div class="prose reading">
         <p class="byline">lung.work · {stamp_text}</p>
@@ -240,9 +239,12 @@ for row in guides:
         schema['video']={'@type':'VideoObject','name':clip_title,'description':row['caption'],
                          'thumbnailUrl':image_url(image),'contentUrl':base+clip,
                          'uploadDate':today,'duration':f'PT{seconds}S'}
-    if key=='box':
-        schema['about']=[{'@type':'Thing','name':'Box breathing','alternateName':['Square breathing','4-4-4-4 breathing']},schema['about']]
-        schema['video']['description']='Follow Kito through 1 round of square breathing. Breathe in, hold, breathe out and rest for 4 seconds each.'
+    if key:
+        subject={'@type':'Thing','name':row.get('subject','Box breathing')}
+        if key=='box':
+            subject['alternateName']=['Square breathing','4-4-4-4 breathing']
+        schema['about']=[subject,schema['about']]
+        schema['video']['description']=row['video_description']
     if references_in_body:
         schema['citation']=references_in_body
     page(path,title,desc,body,schema,image)

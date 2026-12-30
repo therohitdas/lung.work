@@ -1,4 +1,4 @@
-/* Only the Box guide loads this sheet. */
+/* Shared by the six playable technique guides. */
 .page { background:radial-gradient(ellipse 70% 530px at 22% 0,#10455c77,transparent),linear-gradient(#052e44, #031729 750px) }
 .page:has(.flight-guide) header { padding:clamp(12px,2vw,26px) 0 }
 .box-wrap, .page header.container { width:min(91%,1130px); margin-inline:auto }
@@ -160,3 +160,29 @@
 .box-toggle a:not([hidden]) { min-height:48px; display:inline-flex; align-items:center }
 .box-toggle a:hover { color:var(--gold) }
 .box-hint { margin-top:4px }
+.technique .box-counters { align-items:end }
+#edit-time { background:#143e56; color:var(--mint); border:1px solid #668ea3; border-radius:8px; min-height:48px; font:23px/1 Jersey,sans-serif }
+#edit-time[aria-expanded=true] { border-color:var(--mint) }
+#parts { margin-top:18px }
+#parts p { margin:12px 0 0; font-size:14px }
+#reset-time { padding:0 4px; min-height:48px; color:var(--mint); font-size:15px; text-decoration:underline; text-underline-offset:4px }
+.technique .box-options { align-items:center }
+.technique .box-hint { margin-top:25px }
+.path-demo { flex-basis:244px; width:min(244px,100%) }
+.path-demo .box-track div { position:static; display:flex; gap:12px; align-items:center; margin-top:10px }
+.path-demo .box-track b { font-size:38px }
+@media(max-width:470px) {
+  #edit-time { min-height:44px }
+  .technique .box-actions { gap:6px }
+  .technique #box-play { font-size:clamp(19px,5.85vw,25px) }
+  .technique .box-hint { margin-top:20px }
+}
+
+.technique .counts { white-space:nowrap }
+.technique :is(h1,h2,h3) { text-wrap:balance }
+.technique .box-times button.long { font-size:17px; padding-inline:0 }
+#reset-time { font-family:inherit; min-width:48px }
+@media (max-width:365px) {
+  .technique .box-times button.long { font-size:15px }
+  .technique .box-step input { font-size:19px }
+}

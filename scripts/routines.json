@@ -2,10 +2,39 @@
   {
     "preset": "easy",
     "slug": "one-minute-breathing",
-    "title": "One-minute breathing exercise with Kito",
-    "description": "Follow a 4-second climb and a 6-second glide. Try one minute without holds, see what researchers tested and adjust the pace if you need to.",
-    "lead": "Breathe in for 4 seconds and out for 6, with no holds. Six rounds of Easy take exactly one minute after the three-second countdown.",
-    "body": "<h2>Got a minute between calls?</h2>\n<p>Easy has just two cues. Choose it for a quick break when you want to follow the screen without counting. On a fresh install, you’ll see <strong>Start 1:00</strong> on the home screen. Otherwise, open <strong>Routines</strong> and choose <strong>Easy</strong>.</p>\n<h2>Follow the first ten seconds</h2>\n<ol>\n<li>Turn your phone sideways and settle into a comfortable seat. Let the countdown pass while you breathe normally.</li>\n<li>When <strong>Breathe in</strong> appears, follow Kito up the slope for 4 seconds. Keep the breath gentle, as the <a href=\"https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/\">NHS breathing guide</a> suggests.</li>\n<li>At the crest, switch to <strong>Breathe out</strong> for the 6-second glide. The next climb starts right away. Kito collects the berries and coins automatically.</li>\n</ol>\n<h2>Does a single minute make a difference?</h2>\n<p>In <a href=\"https://www.jmir.org/2025/1/e69582/\">a 2025 study by Schwerdtfeger and colleagues</a>, 60 people used an app to follow the same 4-in, 6-out rhythm for one minute at a time. On average, participants reported less stress and fewer repetitive thoughts afterwards.</p>\n<p>The researchers varied when prompts arrived. Some sessions included hand movements, and there was no comparison with simply taking a minute off. That leaves open how much the breathing itself contributed. The study used a different app.</p>\n<h2>What if I finish breathing out early?</h2>\n<p>Take your next breath when you need it. If you feel uncomfortable or dizzy, <a href=\"https://asph.nhs.uk/relaxation-breathing-and-mindful-movement\">stop and breathe normally</a>. Tap <strong>Pause</strong>, then <strong>End session</strong>.</p>\n<p>For another one-minute option, <a href=\"/play/?preset=even&amp;rounds=6\">six rounds of Even</a> split each ten-second stretch down the middle. The <a href=\"/guides/equal-breathing-timer/\">Even guide</a> explains how that changes the flight.</p>"
+    "title": "1-minute breathing exercise (4–6)",
+    "description": "Take a 60-second breathing break with a free visual timer. Breathe in for 4 seconds and out for 6, with no holds. Try a silent round before a call.",
+    "lead": "Breathe in as Kito climbs for 4 seconds and out as he glides for 6. Take 6 breaths in a minute, with no holds.",
+    "search_title": "1-Minute Breathing Exercise (Free 4-6 Timer)",
+    "heading": "1-minute breathing",
+    "accent": "exercise",
+    "subject": "4–6 breathing",
+    "video_title": "4–6 breathing with Kito · 1 guided round",
+    "video_description": "Watch Kito climb for 4 seconds and glide for 6. The next breath starts as soon as he reaches the bottom.",
+    "sessions": [
+      [
+        3,
+        "A quick pause"
+      ],
+      [
+        6,
+        "Before a call"
+      ],
+      [
+        12,
+        "Between tasks"
+      ],
+      [
+        30,
+        "A longer break"
+      ]
+    ],
+    "sections": {
+      "steps": "How to start",
+      "time": "Timer",
+      "stress": "Stress",
+      "pace": "Change pace"
+    }
   },
   {
     "preset": "box",
@@ -15,38 +44,156 @@
     "lead": "Breathe in for 4 seconds, hold for 4, breathe out for 4 and pause for 4. That’s 16 seconds per round, or 1 minute 4 seconds for 4 rounds.",
     "template": "site/box.html",
     "search_title": "Free Box Breathing Timer (4-4-4-4)",
-    "search_description": "Practice box breathing with a free visual timer. Follow Kito through a 4-4-4-4 breathing exercise, change the pace or skip the holds. No sign-up needed."
+    "search_description": "Practice box breathing with a free visual timer. Follow Kito through a 4-4-4-4 breathing exercise, change the pace or skip the holds. No sign-up needed.",
+    "video_title": "Box breathing exercise (4-4-4-4) with Kito",
+    "video_description": "Follow Kito through 1 round of square breathing. Breathe in, hold, breathe out and rest for 4 seconds each."
   },
   {
     "preset": "478",
     "slug": "4-7-8-breathing-timer",
-    "title": "4–7–8 breathing timer",
-    "description": "Find the seven-second hold in a 4–7–8 cycle, preview one round and see what a study of this pattern actually measured about sleep.",
-    "lead": "Breathe in for 4 seconds, hold for 7, then breathe out for 8. The next inhale follows straight away. Four 19-second rounds take 1 minute 16 seconds.",
-    "body": "<h2>One pause and a long glide</h2>\n<p>Choose 4–7–8 if you already feel comfortable with a pause after breathing in and want the glide to last twice as long as the climb. For an evening flight, the moon button switches the game to low red light.</p>\n<h2>How do I read the numbers?</h2>\n<p>lung.work uses one second per count. On the <a href=\"/play/?preset=478&amp;rounds=1\">single-round preview</a>, follow these three landmarks after the countdown.</p>\n<ul>\n<li><strong>First 4 seconds.</strong> Breathe in gently as Kito climbs.</li>\n<li><strong>Next 7 seconds.</strong> The level stretch at the top is the hold. Let it go early if you need to.</li>\n<li><strong>Last 8 seconds.</strong> Breathe out as Kito drifts down. There’s no second hold at the bottom.</li>\n</ul>\n<h2>Does 4–7–8 help you fall asleep?</h2>\n<p>A <a href=\"https://pubmed.ncbi.nlm.nih.gov/35822447/\">study of 43 healthy young adults</a> compared people with and without sleep deprivation. In both groups, average heart rate and systolic blood pressure were lower just after the breathing practice than before it.</p>\n<p>Everyone did three sets of six cycles, with a minute of normal breathing between sets. The study measured immediate changes in the heart and circulation. It didn’t track how quickly participants fell asleep. A four-round flight is also a much shorter exercise.</p>\n<h2>What if the hold feels too long?</h2>\n<p>There’s no need to wait for Kito. <a href=\"https://asph.nhs.uk/relaxation-breathing-and-mindful-movement\">Stop and breathe normally</a> if you feel dizzy or uncomfortable. If you like a longer exhale but would rather skip the hold, <a href=\"/guides/one-minute-breathing/\">Easy</a> pairs a 4-second climb with a 6-second glide.</p>"
+    "title": "4–7–8 breathing for sleep",
+    "description": "Follow a free 4-7-8 breathing timer for bedtime. Try 4 rounds in quiet night mode, learn the technique or shorten the counts while keeping the same ratio.",
+    "lead": "Breathe in for 4 counts, hold for 7 and breathe out for 8. Let Kito keep count while you wind down.",
+    "search_title": "Free 4-7-8 Breathing Timer for Sleep",
+    "heading": "4–7–8 breathing",
+    "accent": "timer",
+    "subject": "4–7–8 breathing",
+    "video_title": "4–7–8 breathing with Kito · 1 guided round",
+    "video_description": "Watch the path level off for the hold. The glide down lasts twice as long as the climb.",
+    "sessions": [
+      [
+        1,
+        "Learn the rhythm"
+      ],
+      [
+        2,
+        "A shorter practice"
+      ],
+      [
+        3,
+        "About a minute"
+      ],
+      [
+        4,
+        "Bedtime routine"
+      ]
+    ],
+    "sections": {
+      "steps": "How to do it",
+      "pace": "Shorter counts",
+      "time": "Rounds",
+      "sleep": "Sleep"
+    }
   },
   {
     "preset": "even",
     "slug": "equal-breathing-timer",
-    "title": "Equal breathing timer for 5 in, 5 out",
-    "description": "Try five seconds in and five seconds out with no pauses. Compare one minute of Even with Easy and learn what six breaths per minute means.",
-    "lead": "Breathe in for 5 seconds and out for 5. Even has no holds. That’s six breaths per minute, or 30 rounds in the full five-minute flight.",
-    "body": "<h2>Pick a rhythm you can follow by sight</h2>\n<p>Even is useful when you’d like to stop counting and watch the path. Each climb takes exactly as long as the glide back down. There’s no flat stretch to remember at either end.</p>\n<p>In <strong>Routines</strong>, choose <strong>Even</strong>. Look for <strong>In 5s</strong> and <strong>Out 5s</strong>. Follow Kito up as you breathe in, then let the breath out on the descent. You can mute the game with the speaker button and keep the visual cue.</p>\n<h2>How long should I set the timer for?</h2>\n<p>Choose by the time you have. The three-second countdown comes before the timer.</p>\n<ul>\n<li><a href=\"/play/?preset=even&amp;rounds=6\">6 rounds</a> take one minute.</li>\n<li><a href=\"/play/?preset=even&amp;rounds=12\">12 rounds</a> take two minutes.</li>\n<li>The default 30 rounds take five minutes.</li>\n</ul>\n<h2>Is 5–5 better than 4–6?</h2>\n<p><a href=\"https://pubmed.ncbi.nlm.nih.gov/39864026/\">Marchant and colleagues</a> tested both rhythms alongside square breathing and 4–7–8 in 84 college students. The six-breaths-per-minute patterns produced larger increases in some measures of heart rate variability, the variation in time between heartbeats.</p>\n<p>The researchers found no meaningful change in mood or blood pressure across the patterns. They also observed mild overbreathing at six breaths per minute. A bigger change on a heart monitor doesn’t tell you which rhythm will feel better.</p>\n<h2>Can I compare them for myself?</h2>\n<p>Both Even and <a href=\"/guides/one-minute-breathing/\">Easy</a> take ten seconds per round. Easy gives one second of the climb to the glide. Keep each breath comfortable and <a href=\"https://asph.nhs.uk/relaxation-breathing-and-mindful-movement\">stop and breathe normally if you feel dizzy or strained</a>.</p>"
+    "title": "Equal breathing timer (5–5)",
+    "description": "Breathe in for 5 seconds and out for 5 with a free equal breathing timer. Try 6 breaths per minute, change the pace and learn how it relates to HRV.",
+    "lead": "Breathe in for 5 seconds and out for 5. Follow Kito up and back down at the same pace, with no pauses.",
+    "search_title": "5-5 Equal Breathing Timer (6 Breaths per Minute)",
+    "heading": "Equal breathing",
+    "accent": "timer",
+    "subject": "5–5 equal breathing",
+    "video_title": "5–5 equal breathing with Kito · 1 guided round",
+    "video_description": "Follow Kito through 1 smooth, 10-second round. He changes direction at the top without stopping.",
+    "sessions": [
+      [
+        6,
+        "Find your pace"
+      ],
+      [
+        12,
+        "A short break"
+      ],
+      [
+        30,
+        "5-minute practice"
+      ],
+      [
+        60,
+        "10-minute practice"
+      ]
+    ],
+    "sections": {
+      "steps": "5 in, 5 out",
+      "time": "Timer",
+      "hrv": "HRV",
+      "pace": "Compare rhythms"
+    }
   },
   {
     "preset": "grc",
     "slug": "grc-breathing-timer",
-    "title": "GRC breathing timer for 5–3–5–2",
-    "description": "Use the GRC flight path to tell a three-second hold from a two-second rest. See how this two-minute timer differs from box breathing.",
-    "lead": "Breathe in for 5 seconds, hold for 3, breathe out for 5 and rest for 2. Each GRC round takes 15 seconds. Eight rounds take two minutes.",
-    "body": "<h2>Same slopes, different pauses</h2>\n<p>This route is inspired by the <a href=\"https://www.grc.com/breathe.htm\">Gibson Research Corporation breathing pacer</a>. Choose it if you like matching your inhale to your exhale but want shorter pauses between them. The two flat stretches have different lengths.</p>\n<h2>Follow one lap of the path</h2>\n<p>In the <a href=\"/play/?preset=grc&amp;rounds=1\">15-second preview</a>, watch the words above Kito. If you lose count, the higher flat stretch always lasts one second longer than the lower one.</p>\n<ol>\n<li>Breathe in on the climb for 5 seconds.</li>\n<li>At the top, <strong>Hold</strong> marks 3 seconds after breathing in.</li>\n<li>Let the breath out over the 5-second descent.</li>\n<li>At the bottom, <strong>Rest</strong> marks 2 seconds before the next inhale.</li>\n</ol>\n<h2>What’s the point of the lower pause?</h2>\n<p>Some people prefer a distinct break before the next climb. In <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC5319881/\">a crossover study of 40 students</a>, 68% found a rhythm with a rest after exhaling easier to follow than one with continuous breathing.</p>\n<p>That study compared 4 seconds in, 2 out and 4 at rest with 5 in and 5 out. Several timings changed together, and neither pattern included GRC’s upper hold. The students’ preference can’t tell us the ideal pause length for GRC.</p>\n<h2>What if I keep mixing up Hold and Rest?</h2>\n<p><a href=\"/guides/box-breathing-timer/\">Box</a> gives both pauses the same length. <a href=\"/guides/equal-breathing-timer/\">Even</a> keeps the five-second slopes and drops both pauses. If you feel uncomfortable or dizzy, <a href=\"https://asph.nhs.uk/relaxation-breathing-and-mindful-movement\">stop and breathe normally</a>.</p>"
+    "title": "GRC breathing pacer (5–3–5–2)",
+    "description": "Try a free GRC-inspired breathing timer. Follow Kito through 5-3-5-2 breathing at 4 breaths per minute, learn the 2 pauses or adjust each interval.",
+    "lead": "Breathe in for 5 seconds, hold for 3, breathe out for 5 and rest for 2. Kito shows you where each pause belongs.",
+    "search_title": "GRC Breathing Pacer (Free 5-3-5-2 Timer)",
+    "heading": "GRC breathing",
+    "accent": "timer",
+    "subject": "GRC-inspired 5–3–5–2 breathing",
+    "video_title": "GRC-inspired 5–3–5–2 breathing with Kito · 1 guided round",
+    "video_description": "Watch the 2 flat stretches. Kito spends 3 seconds at the top and 2 seconds at the bottom.",
+    "sessions": [
+      [
+        1,
+        "Try the pauses"
+      ],
+      [
+        4,
+        "A minute to try it"
+      ],
+      [
+        8,
+        "Full GRC flight"
+      ],
+      [
+        20,
+        "A longer practice"
+      ]
+    ],
+    "sections": {
+      "steps": "How it works",
+      "time": "Timer",
+      "origin": "Original pacer",
+      "pace": "Change pauses"
+    }
   },
   {
     "preset": "669",
     "slug": "6-6-9-breathing-timer",
     "title": "6–6–9 breathing timer",
-    "description": "Preview the unusual 6–6–9 pattern with a single hold. Check where the nine seconds go and how to shorten a flight without changing its rhythm.",
-    "lead": "In lung.work, 6–6–9 means breathe in for 6 seconds, hold for 6 and breathe out for 9. One round takes 21 seconds. Fifteen rounds take 5 minutes 15 seconds.",
-    "body": "<h2>Check the pattern before you fly</h2>\n<p>Choose this timer if you’re looking for these particular intervals and already find them comfortable. If you’ve been given a three-number routine, check which part of the breath each number describes. Here the two sixes come first, and all nine seconds belong to the exhale.</p>\n<h2>Where does Kito change direction?</h2>\n<p>On the <a href=\"/play/?preset=669&amp;rounds=1\">one-round preview</a>, the first six seconds take Kito up the slope as you breathe in. The next six carry the fox across the top during the hold. When the cue changes to <strong>Breathe out</strong>, Kito starts the long descent. There’s no pause at the bottom.</p>\n<h2>Can I make it shorter?</h2>\n<p>Changing the round count leaves every breath the same length. <a href=\"/play/?preset=669&amp;rounds=3\">Three rounds take 1:03</a>. Five take 1:45. If a single breath feels too long, switch patterns instead. <a href=\"/guides/one-minute-breathing/\">Easy</a> keeps a longer exhale while removing the hold.</p>\n<h2>Is there evidence for this exact ratio?</h2>\n<p>We couldn’t verify a trial testing this specific 6–6–9 sequence. A related <a href=\"https://pubmed.ncbi.nlm.nih.gov/36871835/\">12-week randomized trial with 100 adults</a> compared two approaches to slow breathing. One group matched the inhale and exhale, and the other breathed out for longer. Participants reported lower anxiety scores overall. The difference between the two groups wasn’t statistically significant. That study gives no reason to push for a nine-second exhale.</p>\n<p>Skip a hold whenever you need to. If you feel dizzy or uncomfortable, <a href=\"https://asph.nhs.uk/relaxation-breathing-and-mindful-movement\">stop and return to normal breathing</a>. Kito follows the timer and can’t tell how you’re breathing.</p>"
+    "description": "Set a free 6-6-9 breathing timer. Inhale for 6 seconds, hold for 6 and exhale for 9. Try 1 round, change the session length or adjust each phase.",
+    "lead": "Breathe in for 6 seconds, hold for 6 and breathe out for 9. All 9 seconds belong to the exhale. There’s no pause at the bottom.",
+    "search_title": "6-6-9 Breathing Timer (6 In, 6 Hold, 9 Out)",
+    "heading": "6–6–9 breathing",
+    "accent": "timer",
+    "subject": "6–6–9 breathing",
+    "video_title": "6–6–9 breathing with Kito · 1 guided round",
+    "video_description": "Follow the 6-second climb and 6-second hold, then watch Kito glide down for the full 9 seconds.",
+    "sessions": [
+      [
+        1,
+        "Check the timing"
+      ],
+      [
+        3,
+        "About a minute"
+      ],
+      [
+        5,
+        "A short flight"
+      ],
+      [
+        15,
+        "Full 6–6–9 flight"
+      ]
+    ],
+    "sections": {
+      "steps": "The 3 cues",
+      "time": "Rounds",
+      "pace": "Adjust timing",
+      "research": "Research"
+    }
   }
 ]
