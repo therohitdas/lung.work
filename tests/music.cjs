@@ -33,15 +33,27 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
    for(let t=.5;t<=30;t+=.5){
     for(const random of [0,.9,.99999]){
      const r=['h',t,0,4.5,0,4],items=makeLoot(r,()=>random)
+     let visible=0
      for(let round=0;round<4;round++){
       const hits=items.filter(q=>Math.floor(q.t/cycle(r))===round)
       if(t<3){if(hits.length)return 'short';continue}
+      if(!hits.length)continue
+      visible++
+      if(hits[0].t<round*cycle(r)+.68-1e-6||hits.some((q,i)=>i&&q.t-hits[i-1].t<.32-1e-6))return 'spacing'
       if(hits.length<5||hits.length>11)return 'size'
       const last=hits[hits.length-1]
-      if(!last.last||Math.abs(last.t+.74-t-cycle(r)*round)>1e-6||hits.some(q=>q.type!==last.type))return 'timing'
+      if(!last.last||last.t>round*cycle(r)+t-.74+1e-6||last.t<round*cycle(r)+t-1.12-1e-6||hits.some(q=>q.type!==last.type))return 'timing'
      }
+     if(t>=3&&(!visible||visible===4))return 'variety'
     }
    }
+   const single=makeLoot(['single',6,6,9,0,1],()=>.99)
+   if(single.length!==11)return 'single climb'
+   let seed=1
+   const items=makeLoot(['long',6,6,9,0,40],()=>((seed=seed*16807%2147483647)/2147483647))
+   const last=items.filter(q=>q.last)
+   if(new Set(last.map(q=>q.type)).size!==2||!last.some((q,i)=>i&&q.type===last[i-1].type))return 'type'
+   if(new Set(items.flatMap((q,i)=>q.i?[(q.t-items[i-1].t).toFixed(2)]:[])).size<5)return 'cadence'
    return 'ok'
   })
   assert.equal(result,'ok')

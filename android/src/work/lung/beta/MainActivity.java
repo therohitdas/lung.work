@@ -124,6 +124,27 @@ public final class MainActivity extends Activity {
  }
  public final class Controls {
   @JavascriptInterface public void ready(){runOnUiThread(()->{ready=true;launchWhenReady();});}
+  private final SharedPreferences player=getSharedPreferences("player",MODE_PRIVATE);
+  @JavascriptInterface public String loadPlayer(){return player.getString("save",null);}
+  @JavascriptInterface public void savePlayer(String json){
+   player.edit().putString("save",json).apply();
+  }
+  // Android chooses the actuator effect and respects system touch feedback settings.
+  @JavascriptInterface public void haptic(String kind){
+   if(kind==null)return;
+   final int effect;
+   switch(kind){
+    case "tick":effect=HapticFeedbackConstants.CLOCK_TICK;break;
+    case "tap":effect=HapticFeedbackConstants.KEYBOARD_TAP;break;
+    case "hold":case "beat":effect=HapticFeedbackConstants.VIRTUAL_KEY;break;
+    case "inhale":case "exhale":effect=HapticFeedbackConstants.CONTEXT_CLICK;break;
+    case "yum":case "win":effect=HapticFeedbackConstants.CONFIRM;break;
+    default:return;
+   }
+   runOnUiThread(()->{
+    if(resumed&&web!=null&&web.hasWindowFocus())web.performHapticFeedback(effect);
+   });
+  }
   @JavascriptInterface public void awake(boolean on){
    runOnUiThread(()->{
     if(web==null)return;

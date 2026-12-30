@@ -1,9 +1,9 @@
 {
   "name": "lung-work",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "private": true,
   "scripts": {
-    "test": "node tests/routes.cjs && node tests/screens.cjs && node tests/music.cjs && node tests/sprites.cjs && node tests/local.cjs && node tests/links.cjs && node tests/display.cjs && node tests/webmcp.cjs",
+    "test": "node tests/routes.cjs && node tests/screens.cjs && node tests/music.cjs && node tests/haptics.cjs && node tests/sprites.cjs && node tests/local.cjs && node tests/links.cjs && node tests/display.cjs && node tests/webmcp.cjs",
     "test:site": "node tests/site.cjs && node tests/box.cjs",
     "media": "node scripts/capture.cjs",
     "build": "bash scripts/site.sh"

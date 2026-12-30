@@ -18,10 +18,14 @@ const coinLabel=n=>n+(n===1?' coin':' coins')
 const study=!!window.audition
 const saveKey='windmill.1'
 let saved={},storageOK=true
-if(!study)try{saved=JSON.parse(localStorage.getItem(saveKey)||'{}')||{}}catch{storageOK=false}
+// The first Android launch after an update imports the existing WebView save.
+if(!study)try{
+ const json=native?.loadPlayer?.()??localStorage.getItem(saveKey)
+ saved=JSON.parse(json||'{}')||{}
+}catch{storageOK=false}
 // Start fresh players on Easy. Saved routine arrays and pins keep their original order.
 const easyIndex=defaults.findIndex(r=>r[0]==='Easy')
-let state={routines:defaults.map(r=>r.slice()),index:easyIndex,coins:0,days:[],sessions:0,legacyMap:0,owned:[0],ride:0,gear:0,trail:0,night:false,map:0,cues:true,effects:true,items:true,muted:false,mix:16,ui:80,pickups:84,guide:90,music:'propeller',reduced:matchMedia('(prefers-reduced-motion: reduce)').matches}
+let state={routines:defaults.map(r=>r.slice()),index:easyIndex,coins:0,days:[],sessions:0,legacyMap:0,owned:[0],ride:0,gear:0,trail:0,night:false,map:0,cues:true,effects:true,haptics:true,items:true,muted:false,mix:16,ui:80,pickups:84,guide:90,music:'propeller',reduced:matchMedia('(prefers-reduced-motion: reduce)').matches}
 for(const key of Object.keys(state))if(key in saved)state[key]=saved[key]
 if((saved.revision||0)<3&&saved.music!=='off')state.music='propeller'
 // Keep the route already selected on a beta install without unlocking other routes early.
@@ -30,9 +34,35 @@ if(!maps[state.map]||!unlocked(state.map))state.map=0
 state.revision=4
 function save(){
  if(study||!storageOK)return
- try{localStorage.setItem(saveKey,JSON.stringify(window.FlightLinks?.forSave(state)??state))}catch{storageOK=false}
+ try{
+  const json=JSON.stringify(window.FlightLinks?.forSave(state)??state)
+  if(native?.savePlayer)native.savePlayer(json)
+  else localStorage.setItem(saveKey,json)
+ }catch{storageOK=false}
 }
 save()
+// Touch feedback is independent of the audio mixer, including in muted night flights.
+// Use short individual pulses so a pause or app switch can cancel the exhale echo.
+const pulseMs={tick:8,tap:13,hold:21,beat:28,inhale:55,exhale:40,yum:24,win:45}
+let echoTimer
+function stopHaptics(){
+ clearTimeout(echoTimer)
+}
+function pulse(kind){
+ if(!state.haptics||suspended||document.hidden||study)return
+ try{
+  if(native)native.haptic?.(kind)
+  else navigator.vibrate?.(pulseMs[kind])
+ }catch{} // A device policy may block vibration. The flight still runs.
+}
+function haptic(kind='tap'){
+ pulse(kind)
+ if(kind==='exhale'&&state.haptics){
+  const id=cueID
+  stopHaptics()
+  echoTimer=setTimeout(()=>{if(playing&&!paused&&cueID===id)pulse('exhale')},145)
+ }
+}
 const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const pad=v=>String(v).padStart(2,'0'),duration=t=>Math.floor(t/60)+':'+pad(Math.floor(t%60))+(t%1?'.5':'')
 const roundLabel=n=>n+(n===1?" round":" rounds")
@@ -204,9 +234,10 @@ function settings(){
  const alert=native?JSON.parse(native.reminders()):null
  const label=alert?'Reminders · '+(alert.enabled&&alert.allowed?'On':'Off')+' ›':'Reminders on Android ›'
  panel('settings','Sound & play','<div class="settingsGrid scroll"><div>'+
-  button('Music & volume &nbsp; ›','music','gold')+check('Breathing cues','cues')+check('Sound effects','effects')+check('Show pickups','items')+
+  button('Music & volume &nbsp; ›','music','gold')+check('Cue sounds','cues')+check('Sound effects','effects')+check('Show pickups','items')+
+  check('Vibration <small>In ×1 · Out ×2</small>','haptics')+
   '</div><div>'+button(label,'alerts')+check('Red night mode','night')+check('Reduce motion','reduced')+
-  '<div class="row social">'+button('Feedback on X','feedback')+button('@therohitdas','profile')+'</div></div></div>','<div class="row">'+button('Safety & terms','notes')+button(state.muted?'Unmute':'Mute all','sound')+'</div>')
+  '<div class="row social">'+button('Feedback on X','feedback')+button('@therohitdas','profile')+'</div></div></div>','<div class="row">'+button('Safety & terms','notes')+button(state.muted?'Unmute':'Mute sound','sound')+'</div>')
 }
 const timeValue=m=>pad(Math.floor(m/60))+':'+pad(m%60)
 const clockTime=m=>((Math.floor(m/60)+11)%12+1)+':'+pad(m%60)+(m<720?' am':' pm')
@@ -268,9 +299,14 @@ function results(newRoute){
  Sprites.refresh()
  finishSfx()
  ctx=$('#party').getContext('2d');ctx.scale(2,2)
- let begin=performance.now()
+ let begin=performance.now(),beat=0
  function confetti(){
   const t=(performance.now()-begin)/1000;ctx.clearRect(0,0,W,H)
+  // Match the three medals. Never replay missed beats after backgrounding.
+  while(beat<3&&t>=beat*.32){
+   if(t-beat*.32<.12)haptic(beat===2?'win':'beat')
+   beat++
+  }
   for(let i=0;i<3;i++)burst(180+85*i,65,t-i*.32,1,i)
   if(t>=.76){
    for(let i=0;i<3;i++)burst([76,495,682][i],[165,252,158][i],t-.76,2,i)
@@ -280,10 +316,10 @@ function results(newRoute){
  confetti()
  if(study)window.audition.finish()
 }
-window.suspendFlight=()=>{suspended=true;if(playing)pause();audioOff()}
+window.suspendFlight=()=>{suspended=true;stopHaptics();if(playing)pause();audioOff()}
 window.returnToGame=()=>{suspended=false;if(!paused)audioOn()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)window.suspendFlight();else if(!native)window.returnToGame()})
-window.backAction=()=>{back();uiSfx(paused?'pause':'back')}
+window.backAction=()=>{back();haptic();uiSfx(paused?'pause':'back')}
 dialog.oncancel=e=>{e.preventDefault();window.backAction()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dialog.open){e.preventDefault();window.backAction()}})
 document.addEventListener('input',e=>{
@@ -295,6 +331,8 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
  const k=e.target.dataset.setting,v=e.target.dataset.volume
  if(k){window.FlightLinks?.changed(k);state[k]=e.target.checked;save();colors();fx('jelly0',state[k]?1.4:.75)}
+ if(k==='haptics'&&!state.haptics)stopHaptics()
+ if(e.target.matches('input:not([type=file])')&&e.isTrusted)haptic()
  if(v==='pickups')pickupSfx({i:1,type:'berry'})
  if(v==='guide')phaseSfx(0)
  if(v==='ui')uiSfx('tap')
@@ -303,6 +341,9 @@ document.addEventListener('pointerdown',audioOn)
 document.addEventListener('keydown',audioOn)
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-action]')
+ // Start already lands on the first countdown beat.
+ if(!starting&&e.target.closest('button:not(:disabled),a[href]')&&!['start','fly','again'].includes(b?.dataset.action))
+  haptic(b?.dataset.action==='buy'?'win':'tap')
  if(!b||starting)return
  lastPress=b.dataset.action
  const [k,arg]=lastPress.split(':'),n=+arg

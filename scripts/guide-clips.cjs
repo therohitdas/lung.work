@@ -27,7 +27,10 @@ async function capture(browser,key){
   Object.assign(state,sampleSave,{map,ride,trail,sessions:42,owned:[0,1,2,3,4,5,6]})
   await document.fonts.ready
   if(!linkedRoutine)throw Error('Missing preset')
-  await start(linkedRoutine)
+  // Record a flight whose first climb demonstrates a cluster.
+  const random=Math.random
+  Math.random=()=>.55
+  try{await start(linkedRoutine)}finally{Math.random=random}
   if(!playing)throw Error('Flight did not start')
   return [period,flight[1],flight[5]]
  },{sampleSave,route:routes[key]})

@@ -28,15 +28,29 @@ function burst(x,y,age,level,index){
  }
  ctx.globalAlpha=1
 }
-// Every item belongs to an ascent. Leave .74s for the final flourish, including .20s clear air.
+// Roll once per climb. Keep at least one cluster, and some clear air on longer flights.
 function makeLoot(r,random=Math.random){
- const items=[],gap=.32,stop=r[1]-.74,max=Math.min(11,1+Math.floor((stop-.68)/gap))
+ const items=[],gap=.32,stop=r[1]-.74,room=stop-.68,max=Math.min(11,1+Math.floor(room/gap))
  if(max<5)return items
- let type=study?'berry':random()<.5?'berry':'coin'
+ const climbs=Array.from({length:r[5]},()=>study||random()<.68)
+ if(!climbs.some(Boolean))climbs[Math.floor(random()*r[5])]=true
+ if(!study&&r[5]>=3&&climbs.every(Boolean))climbs[Math.floor(random()*r[5])]=false
  for(let round=0;round<r[5];round++){
+  if(!climbs[round])continue
+  const type=study?(round%2?'coin':'berry'):random()<.5?'berry':'coin'
   const count=study?Math.min(7,max):5+Math.floor(random()*(max-4))
-  for(let i=0;i<count;i++)items.push({t:round*cycle(r)+stop-(count-1-i)*gap,i,type,last:i===count-1})
-  type=type==='berry'?'coin':'berry'
+  // Work backwards from the summit. Reserve the last .74s for YUM and the
+  // first .68s for the inhale cue. Extra spacing cannot eat into either.
+  const spare=study?0:room-(count-1)*gap
+  const early=spare?random()*Math.min(.38,spare*.35):0
+  const jitter=Math.min(.22,(spare-early)/(count-1))
+  let t=round*cycle(r)+stop-early
+  const cluster=[]
+  for(let i=count-1;i>=0;i--){
+   cluster.push({t,i,type,last:i===count-1})
+   if(i)t-=gap+(jitter?jitter*random():0)
+  }
+  items.push(...cluster.reverse())
  }
  return items
 }
@@ -105,12 +119,12 @@ function frame(){
  const t=elapsed,p=phaseAt(t),id=t<0?'c'+Math.floor(t):p.round+'-'+p.i
  if(cueID!==id){
   cueID=id
-  if(t<0)fx('thud',1,.98,0,'guide')
-  else phaseSfx(p.i,flight[p.i+1])
+  if(t<0){haptic('beat');fx('thud',1,.98,0,'guide')}
+  else{haptic(['inhale','hold','exhale','hold'][p.i]);phaseSfx(p.i,flight[p.i+1])}
  }
  while(hitIndex<loot.length&&loot[hitIndex].t<=t){
   const q=loot[hitIndex++]
-  if(t-q.t<.12)pickupSfx(q)
+  if(t-q.t<.12){haptic(q.last?'yum':'tick');pickupSfx(q)}
  }
  const label=t<0?'':names[p.i]+' <b>'+remaining(p.left)+'s</b>'
  if($('#cue').innerHTML!==label)$('#cue').innerHTML=label
@@ -136,7 +150,7 @@ async function start(r=state.routines[state.index]){
 }
 function pause(){
  if(!playing||paused)return
- paused=true;cancelAnimationFrame(raf);stopHits();song?.pause();awake(false)
+ paused=true;cancelAnimationFrame(raf);stopHits();stopHaptics();song?.pause();awake(false)
  panel('pause','Paused','<div class="pauseBody"><div class="big">'+duration(Math.ceil(total-Math.max(0,elapsed)))+' left</div><p>End early to leave without coins or route progress.</p><div class="row">'+button('End session','end')+button('Resume','resume','gold')+'</div></div>')
 }
 function resume(){

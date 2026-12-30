@@ -176,12 +176,9 @@ async function capture(browser,tmp,name,run){
     // Repeat a possible playthrough instead of letting the number of pickups
     // change on each take. The game still creates, positions and scores them.
     const random=Math.random
-    let first=true
-    Math.random=()=>{
-      if(!first)return .37
-      first=false
-      return run.fruit ? .2 : .7
-    }
+    // Both rolls keep the first climb populated. They land on opposite sides
+    // of the berry/coin split and reproduce the same spacing on each take.
+    Math.random=()=>run.fruit?.37:.57
     try{await start([...defaults[0].slice(0,5),run.full?1:15])}
     finally{Math.random=random}
     if(!playing)throw Error('Could not start flight')

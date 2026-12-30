@@ -119,6 +119,7 @@ dialog .scroll:not(.routes){position:absolute;inset:20% 3% 5%;background:#061e30
 dialog label,.mixer,dialog .scroll{font-size:clamp(18px,2.8cqw,36px)}
 dialog .settingsGrid,.sliders{display:grid;grid-template-columns:1fr 1fr;gap:2cqw}
 .settingsGrid>div,.mixer,form.scroll{display:flex;flex-direction:column;gap:1.2cqw;justify-content:space-evenly}
+.settingsGrid label small{font-size:.78em;color:var(--gold)}
 .settingsGrid label,.mixer label{display:flex;align-items:center;gap:1cqw}
 input{font:inherit;color:inherit;accent-color:var(--gold);width:auto;max-width:100%;min-width:0;min-height:5.7cqw}
 input[type=checkbox]{min-height:0;width:3.5cqw;height:3.5cqw}
