@@ -38,7 +38,31 @@
     caption.textContent = exampleOnly ? 'This clip shows ' + name + '. Play opens your chosen settings.' :
       'Watch Kito fly one ' + name + ' round. He catches the coins. You just breathe.'
   }
+  // Keep the existing no-script flight links. Add a separate path straight to the game
+  // when tapping the card itself would load the timing into the editor.
+  for (const edit of document.querySelectorAll('.box-choices [data-flight], .box-picks [data-flight]')) {
+    const card = document.createElement('div')
+    card.className = 'timer-card'
+    const name = Array.from(edit.childNodes, node => node.textContent.trim()).filter(Boolean).join(' ')
+    edit.setAttribute('aria-label', name + ', adjust timing')
+    const launch = document.createElement('a')
+    launch.href = edit.href
+    launch.className = 'timer-play'
+    launch.textContent = 'Play'
+    launch.setAttribute('aria-label', 'Play ' + name)
+    edit.replaceWith(card)
+    card.append(edit, launch)
+  }
+  // Rebuild from the original targets so a muted preset stays muted when Mute is off.
+  const shortcuts = Array.from(document.querySelectorAll('.timer-play, #alternatives .box-picks > a[href^="/play/?"]'),
+    link => [link, link.href])
   function sync() {
+    for (const [link, target] of shortcuts) {
+      const url = new URL(target)
+      if (night.checked) url.searchParams.set('night', '1')
+      if (mute.checked) url.searchParams.set('mute', '1')
+      link.href = url.href
+    }
     const side = pace.valueAsNumber, count = rounds.valueAsNumber
     const valid = [pace, rounds].map(input => {
       const ok = input.validity.valid
@@ -75,14 +99,6 @@
     const [evenLink, boxLink] = document.querySelectorAll('.box-toggle a')
     evenLink.hidden = !holds.checked && side === 5
     boxLink.hidden = holds.checked && side === 4 && count === 4
-    for (const a of document.querySelectorAll('#alternatives a[href^="/play/?preset="]:not([data-flight])')) {
-      const url = new URL(a.href)
-      for (const [key, flag] of [['night', night], ['mute', mute]]) {
-        if (flag.checked) url.searchParams.set(key, '1')
-        else url.searchParams.delete(key)
-      }
-      a.href = url.href
-    }
     const name = holds.checked ? 'Box' : 'Even'
     const query = new URLSearchParams()
     if (holds.checked && side === 4) query.set('preset','box')

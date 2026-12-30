@@ -13,9 +13,9 @@ const url=base+'/guides/box-breathing-timer/'
   await page.goto(url)
   const button=page.locator('#box-play'), pace=page.locator('#pace'), rounds=page.locator('#rounds')
   const flight=async()=>new URL(await button.getAttribute('href'),base)
-  const play=async(timing,night=false,mute=false)=>{
+  const play=async(timing,night=false,mute=false,launch=button)=>{
    await page.setViewportSize({width:844,height:390})
-   await button.click()
+   await launch.click()
    await page.locator('[data-action=fly]').waitFor()
    assert.deepEqual(await page.evaluate(()=>[...selectedRoutine().slice(1),state.night,state.muted,playing]),[...timing,night,mute,false])
    await page.locator('[data-action=fly]').click()
@@ -25,6 +25,24 @@ const url=base+'/guides/box-breathing-timer/'
    await page.setViewportSize({width:390,height:844})
   }
   assert.equal((await flight()).search,'?preset=box&rounds=4')
+  const cards=page.locator('.box-choices .timer-card')
+  assert.equal(await cards.count(),5)
+  for(const [i,count] of [3,4,7,19,37].entries()){
+   const card=cards.nth(i)
+   const launch=card.locator('.timer-play')
+   assert.equal(new URL(await launch.getAttribute('href')).search,'?preset=box&rounds='+count)
+   await card.locator('[data-flight]').click()
+   assert.equal(await rounds.inputValue(),String(count))
+   assert.equal(await page.url(),url)
+  }
+  await page.locator('#muted').check()
+  await page.locator('#night').check()
+  await play([4,4,4,4,3],true,true,page.getByRole('link',{name:/^Play Before a call/}))
+  await page.locator('#muted').check()
+  await page.locator('#muted').uncheck()
+  assert.equal(new URL(await cards.first().locator('.timer-play').getAttribute('href')).search,'?preset=box&rounds=3')
+  assert.match(await page.locator('#benefits .timer-play').getAttribute('href'),/mute=1/)
+  await play([5,0,5,0,6],false,false,page.locator('#alternatives .timer-play').first())
   for(const [min,expected] of [[2,7],[5,19],[10,37],[1,4]]){
    await page.locator('[data-min="'+min+'"]').click()
    assert.equal(await rounds.inputValue(),String(expected))
