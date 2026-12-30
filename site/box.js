@@ -36,7 +36,7 @@
     video.setAttribute('aria-label','Kito demonstrating one ' + name + ' round')
     watch.querySelector('span').lastChild.textContent = (exampleOnly ? ' Example ' : ' Watch ') + name + ' · ' + duration + 's'
     caption.textContent = exampleOnly ? 'This clip shows ' + name + '. Play opens your chosen settings.' :
-      'Watch Kito fly one ' + name + ' round. He catches the coins. You just breathe.'
+      'Follow Kito the flying fox through a ' + name + ' round. Breathe in as he climbs and out as he glides.'
   }
   // Keep the existing no-script flight links. Add a separate path straight to the game
   // when tapping the card itself would load the timing into the editor.

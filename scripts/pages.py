@@ -201,6 +201,8 @@ for row in guides:
         clip='/media/'+Path(image).stem+'.mp4'
         assert (root/clip[1:]).stat().st_size > 1000
         clip_title='One round of '+('Easy in night mode' if image=='flight-night.webp' else row.get('label','Easy'))+' with Kito'
+        if key=='box':
+            clip_title='Box breathing exercise (4-4-4-4) with Kito'
         visual=f'''<div class="round-preview">
             <video controls muted playsinline preload="none" poster="/images/{image}" width="844" height="390" aria-label="{clip_title}" src="{clip}"></video>
             <button type="button" hidden><span><b aria-hidden="true">▶</b> Watch a round · {seconds}s</span></button>
@@ -240,7 +242,7 @@ for row in guides:
                          'uploadDate':today,'duration':f'PT{seconds}S'}
     if key=='box':
         schema['about']=[{'@type':'Thing','name':'Box breathing','alternateName':['Square breathing','4-4-4-4 breathing']},schema['about']]
-        schema['video']['description']='Kito climbs, holds, glides and rests for four seconds each in one complete round of box breathing.'
+        schema['video']['description']='Follow Kito through 1 round of square breathing. Breathe in, hold, breathe out and rest for 4 seconds each.'
     if references_in_body:
         schema['citation']=references_in_body
     page(path,title,desc,body,schema,image)

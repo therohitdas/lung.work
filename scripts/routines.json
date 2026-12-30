@@ -10,12 +10,12 @@
   {
     "preset": "box",
     "slug": "box-breathing-timer",
-    "title": "Box breathing timer for 4–4–4–4",
-    "description": "Follow all four sides of a box breath. Find the two pauses on Kito’s route and choose between a 16-second preview and four full rounds.",
-    "lead": "Breathe in for 4 seconds, hold for 4, breathe out for 4 and pause for 4. One box takes 16 seconds. Four boxes take 1 minute 4 seconds.",
+    "title": "Box breathing timer (4–4–4–4)",
+    "description": "Follow Kito through a 16-second round of square breathing. Set your own pace or try 3 rounds before a call.",
+    "lead": "Breathe in for 4 seconds, hold for 4, breathe out for 4 and pause for 4. That’s 16 seconds per round, or 1 minute 4 seconds for 4 rounds.",
     "template": "site/box.html",
-    "search_title": "Box breathing timer · Free 4–4–4–4 breathing game",
-    "search_description": "Try box breathing with a free visual timer. Set the pace, choose your rounds or try 5 in and 5 out without holds. Learn the steps and what research says."
+    "search_title": "Free Box Breathing Timer (4-4-4-4)",
+    "search_description": "Practice box breathing with a free visual timer. Follow Kito through a 4-4-4-4 breathing exercise, change the pace or skip the holds. No sign-up needed."
   },
   {
     "preset": "478",
