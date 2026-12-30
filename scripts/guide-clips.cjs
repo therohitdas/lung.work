@@ -1,4 +1,4 @@
-// node scripts/guide-clips.cjs [easy box even grc 478 669 night]
+// node scripts/guide-clips.cjs [easy box even grc 478 669 night box3 box5 box-night]
 // Capture a complete silent round from a real shared link, after the countdown.
 'use strict'
 const {chromium}=require('playwright-core')
@@ -9,12 +9,19 @@ const assert=require('node:assert/strict')
 const {installClock,view,game,sampleSave,width,height,fps}=require('./capture.cjs')
 const routes={
  easy:[0,0,0],box:[1,1,6],even:[2,2,5],grc:[0,3,5],
- '478':[2,0,5],'669':[1,2,6],night:[0,0,0]
+ '478':[2,0,5],'669':[1,2,6],night:[0,0,0],
+ box3:[0,0,0],box5:[1,2,5],'box-night':[1,1,6]
+}
+const queries={
+ night:'preset=easy&night=1&mute=1',
+ 'box-night':'preset=box&night=1&mute=1',
+ box3:'inhale=3&hold=3&exhale=3&rest=3&rounds=5',
+ box5:'inhale=5&hold=5&exhale=5&rest=5&rounds=3'
 }
 async function capture(browser,key){
  const page=await view(browser)
  await page.addInitScript(installClock,{})
- await page.goto(game+'?preset='+(key==='night'?'easy&night=1&mute=1':key))
+ await page.goto(game+'?'+(queries[key]||'preset='+key))
  const [seconds,inhale,rounds]=await page.evaluate(async({sampleSave,route})=>{
   const [map,ride,trail]=route
   Object.assign(state,sampleSave,{map,ride,trail,sessions:42,owned:[0,1,2,3,4,5,6]})

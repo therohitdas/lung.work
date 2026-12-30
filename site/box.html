@@ -1,0 +1,165 @@
+<article class="flight-guide box-page">
+  <div class="box-wrap">
+    <h1>Box breathing <em>timer</em></h1>
+    <p class="box-lead">Breathe in for 4 seconds, hold for 4, breathe out for 4, then rest for 4. Let Kito do the counting.</p>
+    <div class="box-deck" id="flight">
+      <figure>
+        <!-- game clip -->
+        <figcaption>Watch Kito fly one classic 4–4–4–4 round. He catches the coins. You just breathe.</figcaption>
+      </figure>
+      <section class="box-controls" aria-label="Set up your flight" id="setup">
+        <div class="box-adjust" hidden>
+          <div class="box-counters">
+            <div><label for="pace">Seconds per side</label>
+              <div class="box-step">
+                <button data-change="-1" aria-label="Decrease seconds by half a second">−</button>
+                <input id="pace" type="number" inputmode="decimal" min="0.5" max="30" step="0.5" required value="4">
+                <button data-change="1" aria-label="Increase seconds by half a second">+</button>
+              </div>
+            </div>
+            <div><label for="rounds">Rounds</label>
+              <div class="box-step">
+                <button data-change="-1" aria-label="Decrease rounds">−</button>
+                <input id="rounds" type="number" inputmode="numeric" min="1" max="100" required value="4">
+                <button data-change="1" aria-label="Increase rounds">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="box-times" role="group" aria-label="Choose the closest whole rounds">
+            <button data-min="1">1 min</button><button data-min="2">2 min</button><button data-min="5">5 min</button><button data-min="10">10 min</button>
+          </div>
+          <p id="box-note">Times use the nearest whole round.</p>
+          <div class="box-options">
+            <label><input id="holds" type="checkbox" checked>Holds</label>
+            <label><input id="muted" type="checkbox">Mute</label>
+            <label><input id="night" type="checkbox">Night mode</label>
+          </div>
+        </div>
+        <ol class="box-phases" aria-label="Your flight timing">
+          <li>Inhale <b>4s</b></li><li>Hold <b>4s</b></li><li>Exhale <b>4s</b></li><li>Rest <b>4s</b></li>
+        </ol>
+        <div class="box-actions">
+          <a id="box-play" class="btn gold" href="/play/?preset=box"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1v14l11-7z"/></svg><span>Play Box · 1:04</span></a>
+          <button id="box-copy" hidden aria-live="polite">Copy link</button>
+        </div>
+        <p id="box-status" role="status">4 rounds · 16 seconds each · 1:04 total</p>
+        <noscript><p>Open the game to change rounds or edit a copy.</p></noscript>
+      </section>
+    </div>
+    <p class="box-toggle"><a data-flight href="/play/?preset=even&amp;rounds=6">Prefer no holds? Try 5 in, 5 out</a>
+      <a data-flight hidden href="/play/?preset=box&amp;rounds=4">Back to 4–4–4–4</a></p>
+    <p class="box-hint">Free in your browser. No sign-up or microphone. On a phone, turn sideways and tap <strong>Start</strong>.</p>
+    <nav class="box-jump" aria-label="On this page">
+      <a href="#steps">How to do it</a><a href="#time">Duration</a><a href="#benefits">Benefits</a><a href="#alternatives">Other rhythms</a><a href="#questions">FAQs</a>
+    </nav>
+  </div>
+  <div class="reading box-story">
+    <section id="steps">
+      <h2>How do I do box breathing?</h2>
+      <p>Imagine tracing a square. Each side takes the same time, including the two pauses. That’s why you’ll also hear it called <strong>square breathing</strong> or <strong>4×4 breathing</strong>.</p>
+      <p>Sit comfortably, let your shoulders drop and breathe out gently. Start at the bottom left of the square and trace it clockwise, one side at a time.</p>
+      <div class="box-lesson">
+        <ol>
+          <li><strong>Breathe in</strong> through your nose for four counts as Kito climbs. Keep the breath easy.</li>
+          <li><strong>Hold</strong> for four at the top. Relax your jaw and shoulders.</li>
+          <li><strong>Breathe out</strong> slowly for four as Kito glides down.</li>
+          <li><strong>Rest</strong> for four at the bottom. This is the pause after breathing out. Start the next breath whenever you need it.</li>
+        </ol>
+        <div class="box-demo" hidden>
+          <div class="box-track">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <path d="M16 184V16H184V184Z" fill="none" stroke="#407084" stroke-width="4" stroke-dasharray="5 5"/>
+              <path id="box-trace" d="M16 184V16H184V184Z" fill="none" stroke="#86ffe2" stroke-width="5" pathLength="16" stroke-dasharray="16" stroke-dashoffset="16"/>
+              <image id="box-fox" href="/play/assets/fox.svg" width="32" height="32" x="0" y="168"/>
+            </svg>
+            <div><span id="box-cue" aria-live="polite">One round</span><b id="box-count">16s</b></div>
+          </div>
+          <button id="box-follow">▶ Follow the square</button>
+        </div>
+      </div>
+      <p><a href="https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/">The NHS suggests</a> breathing in through your nose and out through your mouth. Keep it gentle. If a pause feels forced, skip it.</p>
+      <div class="box-picks">
+        <a data-flight href="/play/?preset=box&amp;rounds=1">One box <span>0:16</span></a>
+        <a data-flight href="/play/?inhale=3&amp;hold=3&amp;exhale=3&amp;rest=3&amp;rounds=5">Shorter sides · 3–3–3–3 <span>1:00</span></a>
+      </div>
+    </section>
+    <section id="time">
+      <h2>How long should I do it?</h2>
+      <p>For a first try, <a href="https://health.clevelandclinic.org/box-breathing-benefits">Cleveland Clinic’s guide</a> suggests three to four rounds. At one second per count that’s 48 to 64 seconds. One round is enough to learn the rhythm.</p>
+      <p>Pick a flight to load its settings above. Each flight includes whole rounds. Allow three extra seconds for the countdown.</p>
+      <div class="box-choices">
+        <a data-flight href="/play/?preset=box&amp;rounds=3"><strong>Before a call</strong><span>3 rounds</span><b>0:48</b></a>
+        <a data-flight href="/play/?preset=box&amp;rounds=4"><strong>First flight</strong><span>4 rounds</span><b>1:04</b></a>
+        <a data-flight href="/play/?preset=box&amp;rounds=7"><strong>Between tasks</strong><span>7 rounds</span><b>1:52</b></a>
+        <a data-flight href="/play/?preset=box&amp;rounds=19"><strong>Five-minute break</strong><span>19 rounds</span><b>5:04</b></a>
+        <a data-flight href="/play/?preset=box&amp;rounds=37"><strong>Longer practice</strong><span>37 rounds</span><b>9:52</b></a>
+      </div>
+      <p>Want <strong>exactly five minutes</strong>? If five-second pauses already feel comfortable, <a data-flight href="/play/?inhale=5&amp;hold=5&amp;exhale=5&amp;rest=5&amp;rounds=15">15 boxes with five-second sides</a> take 5:00. For five minutes without pauses, use <a data-flight href="/play/?preset=even&amp;rounds=30">5 seconds in and 5 out</a>.</p>
+    </section>
+    <section id="benefits">
+      <h2>Does box breathing help with stress or anxiety?</h2>
+      <p>It can help some people feel calmer in the moment. If you’re rehearsing the opening line of a presentation for the tenth time, following four simple cues gives your attention somewhere else to go.</p>
+      <h3>Why are there two holds?</h3>
+      <p>One pause separates the inhale from the exhale. The other gives you a beat before you breathe in again. Equal pauses make the pattern predictable. <a href="https://health.clevelandclinic.org/box-breathing-benefits">Cleveland Clinic explains how slowing your breathing</a> can engage the part of the nervous system that helps you settle after stress. If waiting makes you tense, try <a data-flight href="/play/?preset=even&amp;rounds=6">one minute without holds</a>.</p>
+      <h3>What has research found?</h3>
+      <p>In <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947/">a randomized study of daily breathing exercises</a>, people in the box breathing group reported less anxiety and a more positive mood right after practice, on average. They practiced for five minutes a day over four weeks with timings tailored to them.</p>
+      <p><a href="https://pubmed.ncbi.nlm.nih.gov/42768274/">A review of box breathing trials</a> found mixed results. Some participants reported short-term relief, but heart rate and other physical measures varied. These studies can’t tell you how a minute with Kito will feel or predict a better exam score.</p>
+      <h3>What should I notice?</h3>
+      <p>After a few rounds, let your breathing return to its own pace. Check your jaw and shoulders. Maybe they feel looser. Maybe you just had a minute to yourself. Either is fine.</p>
+      <div class="box-picks">
+        <a data-flight href="/play/?preset=box&amp;rounds=3&amp;mute=1">Muted before a meeting <span>0:48</span></a>
+        <a href="/guides/breathing-for-stress/">More ways to take a break →</a>
+      </div>
+    </section>
+    <section id="alternatives">
+      <h2>What if four seconds feels too long?</h2>
+      <p>Try three seconds per side, or leave both pauses out. <strong>5–5</strong> means two continuous phases. <strong>5–5–5–5</strong> keeps all four sides of the box. Try equal-length flights to see which feels easier.</p>
+      <div class="box-picks">
+        <a data-flight href="/play/?preset=even&amp;rounds=6">5–5 · No holds <span>1:00</span></a>
+        <a data-flight href="/play/?inhale=5&amp;hold=5&amp;exhale=5&amp;rest=5&amp;rounds=3">5–5–5–5 · Box <span>1:00</span></a>
+      </div>
+      <h3>Box breathing or 4–7–8?</h3>
+      <p>Box repeats one count four times. <a href="/guides/4-7-8-breathing-timer/">4–7–8 breathing</a> has one longer hold after the inhale and a long exhale. If it’s the holds you dislike, try <a href="/guides/equal-breathing-timer/">equal breathing</a> or <a href="/guides/one-minute-breathing/">4 in, 6 out</a> instead.</p>
+      <div class="box-picks">
+        <a href="/play/?preset=478">Play 4–7–8 <span>1:16</span></a>
+        <a href="/play/?preset=easy">Play 4–6 <span>1:00</span></a>
+      </div>
+      <p>For unequal pauses or a rhythm someone gave you, <a href="/play/#custom">set each phase separately</a> in half-second steps.</p>
+    </section>
+    <section id="questions">
+      <h2>Questions before you fly</h2>
+      <details open>
+        <summary>Is box breathing safe for me?</summary>
+        <p>Skip holds if they’re uncomfortable. If you feel dizzy, light-headed or short of breath, <a href="https://asph.nhs.uk/relaxation-breathing-and-mindful-movement">stop and return to normal breathing</a>. In the game, tap Pause, then End session. If you have a condition that affects breathing or you’re unsure about holds, ask your clinician first.</p>
+        <p>Never practice while driving or in water. Severe difficulty breathing needs <a href="https://www.nhs.uk/symptoms/shortness-of-breath/">emergency help</a>. See our <a href="/safety/">safety guide</a>.</p>
+      </details>
+      <details>
+        <summary>Why do Navy SEALs use box breathing?</summary>
+        <p><a href="https://health.clevelandclinic.org/box-breathing-benefits">Cleveland Clinic traces the practice to yoga</a> and describes its use by Navy SEALs. Counting gives you a repeatable task under pressure. There are several military variations. For example, <a href="https://www.med.navy.mil/Portals/62/Documents/NMFA/NMCPHC/root/Documents/health-promotion-wellness/psychological-emotional-wellbeing/Combat-Tactical-Breathing.pdf">this US Navy exercise</a> uses a single pause after the inhale.</p>
+      </details>
+      <details>
+        <summary>Can I do it quietly before bed?</summary>
+        <p>Load <a data-flight href="/play/?preset=box&amp;rounds=4&amp;night=1&amp;mute=1">four muted rounds in red night mode</a>. The game keeps the visual cues. For less movement, turn on Reduce motion and switch off Show pickups in Sound &amp; play. If the screen keeps you awake, set it aside and count by yourself. See <a href="/guides/breathing-before-sleep/">breathing before sleep</a>.</p>
+      </details>
+      <details>
+        <summary>How do I make it a daily habit?</summary>
+        <p>Pick a moment that already happens every day, like waiting for the kettle. Start with <a data-flight href="/play/?preset=box&amp;rounds=3">three rounds once a day</a> and see if you like it. To keep your timing, open the flight, choose Edit a copy, save it and pin it in My routines. The <a href="/guides/android-breathing-game/">Android beta</a> also works offline and offers <a href="/guides/quiet-breathing-reminders/">optional reminders</a>.</p>
+      </details>
+      <details>
+        <summary>What if I miss a cue or a coin?</summary>
+        <p>Take the breath you need and rejoin on the next climb. Kito steers and collects the coins automatically. Finishing flights earns gear and opens new maps. The timer never measures or scores your breathing.</p>
+      </details>
+      <details>
+        <summary>Can I share my timer?</summary>
+        <p>Choose a pace and select Copy link above. The link includes your timing and any mute or night options you selected here. Your saved progress stays on this device. The person opening the link decides when to start.</p>
+      </details>
+      <div class="box-picks">
+        <a href="#flight">↑ Back to the timer</a>
+        <a href="/guides/breathing-patterns/">Compare all six patterns →</a>
+      </div>
+      <p class="byline">lung.work · 30 December 2026</p>
+    </section>
+  </div>
+</article>
+<script defer src="/play/share.js"></script>
+<script defer src="/box.js"></script>

@@ -102,6 +102,10 @@ def cards(items):
 
 def page(path, title, desc, body, schema, image=cover):
     paths.append(path)
+    is_box = path == guide_link(by_key['box'])
+    box_style = ('<link rel="stylesheet" href="/box.css">\n  '
+                 '<link rel="preload" as="image" href="/images/flight-box.webp" fetchpriority="high">\n  ') if is_box else ''
+    play_href = '#flight' if is_box else '/play/'
     directory = root / path.strip('/')
     directory.mkdir(parents=True, exist_ok=True)
     title += ' | lung.work'
@@ -115,11 +119,11 @@ def page(path, title, desc, body, schema, image=cover):
   <link rel="icon" href="/play/assets/fox.svg" type="image/svg+xml">
   <link rel="preload" href="/play/assets/title.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site.css">
-  {metadata(path,title,desc,schema,image)}
+  {box_style}{metadata(path,title,desc,schema,image)}
 </head><body class="page">
 <header class="container">
   <a class="logo" href="/"><img src="/play/assets/fox.svg" width="42" height="42" alt=""><span>lung<i>.</i>work</span></a>
-  <nav aria-label="Main"><a href="/guides/">Guides</a><a href="/play/">Play →</a></nav>
+  <nav aria-label="Main"><a href="/guides/">Guides</a><a href="{play_href}">Play →</a></nav>
 </header>
 <main>{body}</main>
 <footer><div class="container">
@@ -186,7 +190,6 @@ for row in guides:
     special=row in breaks or row is compare or key
     stamp_text=new_stamp if special else stamp
     published=date if row['slug'] in ('one-minute-breathing','box-breathing-timer','breathing-patterns') or not special else today
-    references_in_body=list(dict.fromkeys(re.findall(r'href="(https://[^"]+)"',row['body'])))
     if row is compare:
         related=['one-minute-breathing','box-breathing-timer','equal-breathing-timer']
     else:
@@ -202,7 +205,12 @@ for row in guides:
             <video controls muted playsinline preload="none" poster="/images/{image}" width="844" height="390" aria-label="{clip_title}" src="{clip}"></video>
             <button type="button" hidden><span><b aria-hidden="true">▶</b> Watch a round · {seconds}s</span></button>
           </div><script defer src="/guide-video.js"></script>'''
-    body=f"""<article class="flight-guide">
+    if row.get('template'):
+        body=Path(row['template']).read_text().replace('<!-- game clip -->',visual)
+        title=row['search_title']
+        desc=row['search_description']
+    else:
+        body=f"""<article class="flight-guide">
       <div class="guide-top">
         <p class="crumb"><a href="/">Home</a> / <a href="/guides/">Breathing guides</a></p>
         <div class="guide-hero">
@@ -221,6 +229,7 @@ for row in guides:
         <aside><h2>More breathing guides</h2>{also}<a href="/safety/">Breathing safety</a><a href="/guides/">All guides</a></aside>
       </div>
     </article>"""
+    references_in_body=list(dict.fromkeys(re.findall(r'href="(https://[^"]+)"',body)))
     schema={'@type':'Article','headline':title,'description':desc,'author':publisher,'publisher':publisher,
             'image':image_url(image),'datePublished':published,'dateModified':today,
             'mainEntityOfPage':base+path,'inLanguage':'en','isAccessibleForFree':True,
@@ -229,6 +238,9 @@ for row in guides:
         schema['video']={'@type':'VideoObject','name':clip_title,'description':row['caption'],
                          'thumbnailUrl':image_url(image),'contentUrl':base+clip,
                          'uploadDate':today,'duration':f'PT{seconds}S'}
+    if key=='box':
+        schema['about']=[{'@type':'Thing','name':'Box breathing','alternateName':['Square breathing','4-4-4-4 breathing']},schema['about']]
+        schema['video']['description']='Kito climbs, holds, glides and rests for four seconds each in one complete round of box breathing.'
     if references_in_body:
         schema['citation']=references_in_body
     page(path,title,desc,body,schema,image)
